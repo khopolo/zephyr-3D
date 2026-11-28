@@ -14,5 +14,8 @@
   "dependencies": {
     "astro": "^7.4.13",
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "supabase": "^3.4.0"
   }
 }
