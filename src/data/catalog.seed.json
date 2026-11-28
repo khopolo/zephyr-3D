@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "product", "slug": "safespace", "name": "SafeSpace", "category": "App", "icon": "shield-star", "accent": "gold",
+    "tagline": "One press. Five seconds. Help on the way.",
+    "description": "A personal safety app built for South Africa. Trigger an alert in seconds and your trusted contacts get your location straight away.\n\nSchedule check-ins for journeys and late nights; if you don't check in, SafeSpace raises the alarm for you.",
+    "features": ["One-tap emergency alert", "Scheduled safety check-ins", "Live location sharing with trusted contacts"],
+    "price_label": null, "featured": true, "sort_order": 10
+  },
+  {
+    "kind": "product", "slug": "shiftmate", "name": "ShiftMate SA", "category": "App", "icon": "calendar-clock", "accent": "gold",
+    "tagline": "Track. Calculate. Know your pay.",
+    "description": "Shift tracking for South African workers. Log your hours and see estimated earnings, including overtime and public holidays.",
+    "features": ["Fast shift logging", "Estimated earnings in ZAR", "Overtime and public-holiday rates"],
+    "price_label": "Free · Pro R39.99/month or R299.99/year", "featured": true, "sort_order": 20
+  },
+  {
+    "kind": "product", "slug": "docuflow", "name": "DocuFlow AI", "category": "Business Software", "icon": "doc-ai", "accent": "gold",
+    "tagline": "Work smarter with AI-powered documents.",
+    "description": "Draft, summarise and organise business documents with AI assistance.",
+    "features": ["Smart templates", "Summaries in seconds", "Export to PDF and Word"],
+    "price_label": null, "featured": true, "sort_order": 30
+  },
+  {
+    "kind": "product", "slug": "cvforge", "name": "CVForge", "category": "App", "icon": "cv", "accent": "violet",
+    "tagline": "Create standout CVs with ease.",
+    "description": "Modern, level-based CV templates. Edit your details any time and download a polished PDF.",
+    "features": ["Templates for every career stage", "Fully editable information", "Download a polished PDF"],
+    "price_label": "R15 once-off to save and download", "featured": true, "sort_order": 40
+  },
+  {
+    "kind": "product", "slug": "echolock", "name": "ECHOLOCK", "category": "Game", "icon": "gamepad", "accent": "violet",
+    "tagline": "Play. Solve. Escape.",
+    "description": "Two timelines. One escape. A sci-fi puzzle game where your actions in one timeline unlock the other.",
+    "features": ["Dual-timeline puzzle mechanics", "Plays in your browser", "More games coming from Zephyr Game Studio"],
+    "price_label": null, "featured": true, "sort_order": 50
+  },
+  {
+    "kind": "product", "slug": "fieldnotes", "name": "Fieldnotes", "category": "App", "icon": "notes", "accent": "amber",
+    "tagline": "Capture. Organise. Remember.",
+    "description": "Quick notes that stay organised — capture ideas on the go and find them when you need them.",
+    "features": ["Fast capture", "Tags and folders", "Search everything"],
+    "price_label": null, "featured": true, "sort_order": 60
+  },
+  {
+    "kind": "service", "slug": "it-consulting", "name": "IT Consulting", "category": "IT Services", "icon": "consulting", "accent": "gold",
+    "tagline": "Clear technology advice for your business.",
+    "description": "We look at how your business runs today and recommend practical technology that saves time and money — no jargon, no unnecessary spend.",
+    "features": ["Technology audits", "Roadmaps and budgeting", "Vendor and tool selection"],
+    "price_label": null, "featured": true, "sort_order": 10
+  },
+  {
+    "kind": "service", "slug": "custom-development", "name": "Custom Development", "category": "IT Services", "icon": "code", "accent": "gold",
+    "tagline": "Software built around the way you work.",
+    "description": "Web apps, mobile apps and integrations designed for your exact needs, from first sketch to launch and beyond.",
+    "features": ["Web and mobile apps", "APIs and integrations", "Design, build and launch"],
+    "price_label": null, "featured": true, "sort_order": 20
+  },
+  {
+    "kind": "service", "slug": "business-software", "name": "Business Software", "category": "Business Solutions", "icon": "software", "accent": "gold",
+    "tagline": "The right tools, set up properly.",
+    "description": "We help you choose, set up and connect business software — accounting, CRM, HR and more — so your team can get on with the work.",
+    "features": ["Setup and configuration", "Data migration", "Staff training"],
+    "price_label": null, "featured": true, "sort_order": 30
+  },
+  {
+    "kind": "service", "slug": "workflow-automation", "name": "Workflow Automation", "category": "Business Solutions", "icon": "automation", "accent": "gold",
+    "tagline": "Let repetitive tasks run themselves.",
+    "description": "We find the manual, repetitive steps in your day and automate them — invoices, reports, reminders, approvals.",
+    "features": ["Process mapping", "Automated documents and reports", "Notifications and approvals"],
+    "price_label": null, "featured": true, "sort_order": 40
+  },
+  {
+    "kind": "service", "slug": "digital-transformation", "name": "Digital Transformation", "category": "Business Solutions", "icon": "transform", "accent": "gold",
+    "tagline": "Move from paper and spreadsheets to systems that scale.",
+    "description": "A step-by-step plan to modernise how your business works, delivered at a pace your team can keep up with.",
+    "features": ["Strategy and planning", "Cloud migration", "Change support for your team"],
+    "price_label": null, "featured": true, "sort_order": 50
+  },
+  {
+    "kind": "service", "slug": "ongoing-support", "name": "Ongoing Support", "category": "IT Services", "icon": "support", "accent": "gold",
+    "tagline": "Real people, real support.",
+    "description": "Dependable help when you need it — maintenance, updates and a team that already knows your setup.",
+    "features": ["Help desk", "Maintenance and updates", "Monitoring and backups"],
+    "price_label": null, "featured": true, "sort_order": 60
+  }
+]

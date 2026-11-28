@@ -1,0 +1,42 @@
+---
+// Business Solutions: services with category "Business Solutions", plus business-software products.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ItemCard from '../components/ItemCard.astro';
+import { getCatalog } from '../lib/catalog';
+const all = await getCatalog();
+const services = all.filter((i) => i.kind === 'service' && i.category?.toLowerCase() === 'business solutions');
+const tools = all.filter((i) => i.kind === 'product' && i.category?.toLowerCase() === 'business software');
+const steps = [
+  ['Discover', 'We learn how your business runs today and where time and money are lost.'],
+  ['Plan', 'A clear, costed plan, with the quick wins first.'],
+  ['Build & set up', 'We implement, connect and test the systems, without disrupting your day.'],
+  ['Support', 'Training for your team and ongoing support as you grow.'],
+];
+---
+<Base title="Business Solutions — Zephyr Consulting" description="Business software, workflow automation and digital transformation for South African businesses.">
+  <PageHero eyebrow="BUSINESS SOLUTIONS" title="Technology that works as hard as you do"
+    intro="Practical systems for small and growing businesses: less admin, better information, happier customers."
+    crumbs={[{ href: '', label: 'Business Solutions' }]}>
+    <div class="ctas" style="margin-top:22px"><a class="btn p" href="/contact/?topic=General%20enquiry">Book a free consultation <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+  </PageHero>
+
+  {services.length > 0 && (
+    <section class="band" style="padding-top:0"><div class="wrap">
+      <h2 class="cat-h">Solutions</h2>
+      <div class="prods">{services.map((i) => <ItemCard item={i} />)}</div>
+    </div></section>
+  )}
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <h2 class="cat-h">How we work</h2>
+    <ol class="steps">{steps.map(([t, d], i) => <li class="panel"><span class="num">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </div></section>
+
+  {tools.length > 0 && (
+    <section class="band" style="padding-top:0"><div class="wrap">
+      <h2 class="cat-h">Our business software</h2>
+      <div class="prods">{tools.map((i) => <ItemCard item={i} />)}</div>
+    </div></section>
+  )}
+</Base>

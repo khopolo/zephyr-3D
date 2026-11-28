@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { getServices, byCategory } from '../../lib/catalog';
+const groups = byCategory(await getServices(), 'More services');
+---
+<Base title="Services — Zephyr Consulting" description="IT consulting, custom development, business software, automation and ongoing support from Zephyr Consulting.">
+  <PageHero eyebrow="OUR SERVICES" title="Expert IT Services for Business Growth"
+    intro="From consulting to custom development, we provide practical technology solutions that help you work smarter."
+    crumbs={[{ href: '', label: 'Services' }]}>
+    <div class="ctas" style="margin-top:22px"><a class="btn p" href="/contact/?topic=General%20enquiry">Talk to us <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+  </PageHero>
+  {groups.map(([cat, items]) => (
+    <section class="band" style="padding-top:0">
+      <div class="wrap">
+        {groups.length > 1 && <h2 class="cat-h">{cat}</h2>}
+        <div class="prods">{items.map((i) => <ItemCard item={i} />)}</div>
+      </div>
+    </section>
+  ))}
+</Base>

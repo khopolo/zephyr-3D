@@ -1,0 +1,18 @@
+---
+// Contact form. Topics come from the live catalogue; ?topic=<name> preselects one (set by ui.js).
+import { getCatalog } from '../lib/catalog';
+const items = await getCatalog();
+const topics = ['General enquiry', ...items.map((i) => i.name), 'Support', 'Licence help'];
+---
+<form id="cform" class="panel">
+  <div class="row">
+    <label>Full name<input name="n" required autocomplete="name" /></label>
+    <label>Email<input name="e" type="email" required autocomplete="email" /></label>
+  </div>
+  <label>I'm interested in
+    <select name="t" id="topic">{[...new Set(topics)].map((t) => <option>{t}</option>)}</select>
+  </label>
+  <label>Message<textarea name="m" rows="5" required></textarea></label>
+  <button class="btn p" type="submit" style="justify-self:start">Send message <svg aria-hidden="true"><use href="#arr"/></svg></button>
+  <div class="ok" id="ok" role="status"></div>
+</form>

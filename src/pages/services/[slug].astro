@@ -1,0 +1,20 @@
+---
+// One page per published service, generated from the catalogue.
+import Base from '../../layouts/Base.astro';
+import ItemDetail from '../../components/ItemDetail.astro';
+import { getServices, relatedTo, type CatalogItem } from '../../lib/catalog';
+
+export async function getStaticPaths() {
+  const items = await getServices();
+  return items.map((item) => ({
+    params: { slug: item.slug },
+    props: { item, related: relatedTo(item, items) },
+
+  }));
+}
+interface Props { item: CatalogItem; related: CatalogItem[] }
+const { item, related } = Astro.props;
+---
+<Base title={`${item.name} — Zephyr Consulting`} description={item.tagline ?? `${item.name} from Zephyr Consulting.`}>
+  <ItemDetail item={item} related={related} />
+</Base>

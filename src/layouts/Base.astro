@@ -5,6 +5,19 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Overlays from '../components/Overlays.astro';
 import logo from '../assets/zephyr-logo.png';
+import { getCatalog, itemHref } from '../lib/catalog';
+
+// Site search index: every catalogue item plus the main pages. Embedded as JSON (a few KB).
+const searchIndex = [
+  ...(await getCatalog()).map((i) => ({ n: i.name, s: i.tagline ?? (i.kind === 'product' ? 'Product' : 'Service'), k: i.kind === 'product' ? 'Product' : 'Service', h: itemHref(i) })),
+  { n: 'All products', s: 'Apps, software and games', k: 'Page', h: '/products/' },
+  { n: 'All services', s: 'IT consulting, development and support', k: 'Page', h: '/services/' },
+  { n: 'Game Studio', s: 'Our games', k: 'Page', h: '/game-studio/' },
+  { n: 'Business Solutions', s: 'Software, automation and transformation', k: 'Page', h: '/business-solutions/' },
+  { n: 'About Zephyr', s: 'Our story', k: 'Page', h: '/about/' },
+  { n: 'Support Centre', s: 'FAQs, tickets and licence help', k: 'Page', h: '/support/' },
+  { n: 'Contact', s: 'Talk to us', k: 'Page', h: '/contact/' },
+];
 
 interface Props { title?: string; description?: string }
 const {
@@ -68,6 +81,7 @@ const ogUrl = new URL(og.src, Astro.site);
   <main><slot /></main>
   <Footer />
   <Overlays />
+  <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex).replace(/</g, '\\u003c')} />
 
   <script>
     import '../scripts/ui.js';

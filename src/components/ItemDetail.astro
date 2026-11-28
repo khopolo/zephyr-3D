@@ -1,0 +1,57 @@
+---
+// Detail page body shared by /products/[slug] and /services/[slug].
+import type { CatalogItem } from '../lib/catalog';
+import { paragraphs } from '../lib/catalog';
+import PageHero from './PageHero.astro';
+import ItemIcon from './ItemIcon.astro';
+import ItemCard from './ItemCard.astro';
+
+interface Props { item: CatalogItem; related: CatalogItem[] }
+const { item, related } = Astro.props;
+const isProduct = item.kind === 'product';
+const section = isProduct ? { href: '/products/', label: 'Products' } : { href: '/services/', label: 'Services' };
+const enquire = `/contact/?topic=${encodeURIComponent(item.name)}`;
+const external = !!item.cta_url;
+---
+<PageHero
+  eyebrow={item.category ?? (isProduct ? 'Product' : 'Service')}
+  title={item.name}
+  intro={item.tagline ?? undefined}
+  crumbs={[section, { href: '', label: item.name }]}
+  tone={item.accent === 'violet' ? 'violet' : 'gold'}
+/>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap detail">
+    <article class="panel prose">
+      <div class="detail-ico"><ItemIcon item={item} size={72} uid={`d-${item.slug}`} /></div>
+      {paragraphs(item.description).map((p) => <p>{p}</p>)}
+      {item.features.length > 0 && (
+        <>
+          <h2>{isProduct ? 'Features' : "What's included"}</h2>
+          <ul class="ticks">{item.features.map((f) => <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg>{f}</li>)}</ul>
+        </>
+      )}
+    </article>
+    <aside class="panel side">
+      {item.price_label && (<><div class="tag">PRICING</div><p class="price">{item.price_label}</p></>)}
+      <div class="ctas">
+        {external
+          ? <a class="btn p" href={item.cta_url} rel="noopener" target="_blank">{item.cta_label ?? `Get ${item.name}`} <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          : <a class="btn p" href={enquire}>{item.cta_label ?? (isProduct ? `Get ${item.name}` : 'Request this service')} <svg aria-hidden="true"><use href="#arr"/></svg></a>}
+        <a class="btn" href={enquire}>Ask a question</a>
+      </div>
+      <p class="fine">We reply within one business day.</p>
+    </aside>
+  </div>
+</section>
+
+{related.length > 0 && (
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow">{isProduct ? 'MORE PRODUCTS' : 'MORE SERVICES'}</div>
+      <h2 class="sec-t">You might also like</h2>
+      <div class="prods">{related.map((r) => <ItemCard item={r} uid={`r-${r.slug}`} />)}</div>
+    </div>
+  </section>
+)}

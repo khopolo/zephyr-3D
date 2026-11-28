@@ -1,0 +1,47 @@
+---
+// Game Studio: any product with category "Game" appears here automatically.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ItemCard from '../components/ItemCard.astro';
+import { getProducts, itemHref } from '../lib/catalog';
+const games = (await getProducts()).filter((p) => p.category?.toLowerCase() === 'game');
+const lead = games[0];
+---
+<Base title="Game Studio — Zephyr Consulting" description="Zephyr Game Studio: ECHOLOCK and our growing collection of games.">
+  <PageHero tone="violet" eyebrow="ZEPHYR GAME STUDIO" title="Step Into Our Game World"
+    intro="Original games designed and built in South Africa, starting with ECHOLOCK."
+    crumbs={[{ href: '', label: 'Game Studio' }]} />
+
+  {lead && (
+    <section class="band" style="padding-top:0">
+      <div class="wrap">
+        <div class="panel game studio-lead">
+          <svg class="mech" viewBox="0 0 300 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            <defs><linearGradient id="arm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5cff"/><stop offset="1" stop-color="#1a0f4a"/></linearGradient></defs>
+            <path d="M70 260c0-70 30-110 80-118 50 8 80 48 80 118z" fill="url(#arm2)"/>
+            <path d="M150 40c40 0 62 30 62 66 0 22-10 40-26 50h-72c-16-10-26-28-26-50 0-36 22-66 62-66z" fill="url(#arm2)" stroke="#b49bff" stroke-width="2"/>
+            <path d="M104 96h92l-10 22h-72z" fill="#f5c84c"/><path d="M104 96h92l-4 8h-84z" fill="#fff1c9"/>
+            <path d="M200 170l50 20-10 70h-30zM100 170l-50 20 10 70h30z" fill="#2a1c6e" stroke="#8f7bff" stroke-width="2"/>
+          </svg>
+          <div class="copy">
+            <div class="tag">FEATURED GAME</div>
+            <h2>{lead.name}</h2>
+            {lead.tagline && <p>{lead.tagline}</p>}
+            <a class="btn v" href={itemHref(lead)}>Explore {lead.name} <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          </div>
+          <div class="wordmark" aria-hidden="true">{lead.name}</div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow">ALL GAMES</div>
+      <h2 class="sec-t">More games are on the way</h2>
+      {games.length
+        ? <div class="prods">{games.map((g) => <ItemCard item={g} />)}</div>
+        : <p class="lead" style="text-align:center">Our first titles are in development. Follow us for news.</p>}
+    </div>
+  </section>
+</Base>

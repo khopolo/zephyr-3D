@@ -1,9 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroScene from '../components/HeroScene.astro';
+import ItemCard from '../components/ItemCard.astro';
 import { Image } from 'astro:assets';
-import { products, services, features, productIcon } from '../data/site.js';
+import { features } from '../data/site.js';
+import { getProducts, getServices, itemHref } from '../lib/catalog';
 import logo from '../assets/zephyr-logo.png';
+
+// Home shows featured items (falls back to the first few if none are marked featured).
+const products = await getProducts();
+const services = await getServices();
+const pick = <T extends { featured: boolean }>(xs: T[], n: number) => (xs.some((x) => x.featured) ? xs.filter((x) => x.featured) : xs).slice(0, n);
+const homeProducts = pick(products, 6);
+const homeServices = pick(services, 6);
+const game = products.find((p) => p.category?.toLowerCase() === 'game');
 ---
 <Base>
   <section class="hero" id="home">
@@ -12,9 +22,9 @@ import logo from '../assets/zephyr-logo.png';
         <h1>Technology That Moves Your Business <em>Forward.</em></h1>
         <p>From intelligent software and digital products to tailored IT solutions, Zephyr Consulting helps individuals and businesses turn technology into practical results.</p>
         <div class="ctas">
-          <a class="btn p" href="#products"><svg class="ico" aria-hidden="true"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2M9 12l3 3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/></svg>Explore Our Products <svg aria-hidden="true"><use href="#arr"/></svg></a>
-          <a class="btn" href="#services"><svg class="ico" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Discover Our Services</a>
-          <a class="btn" href="#contact"><svg class="ico" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>Let's Work Together</a>
+          <a class="btn p" href="/products/"><svg class="ico" aria-hidden="true"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2M9 12l3 3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/></svg>Explore Our Products <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="btn" href="/services/"><svg class="ico" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Discover Our Services</a>
+          <a class="btn" href="/contact/"><svg class="ico" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>Let's Work Together</a>
         </div>
       </div>
       <HeroScene />
@@ -27,16 +37,8 @@ import logo from '../assets/zephyr-logo.png';
     <div class="wrap">
       <div class="eyebrow">OUR PRODUCTS</div>
       <h2 class="sec-t"><b>Innovative Solutions</b> for a Smarter Tomorrow</h2>
-      <div class="prods">
-        {products.map((p) => (
-          <article class="pc">
-            <Fragment set:html={productIcon(p)} />
-            <h3>{p.n}</h3>
-            <p>{p.t}</p>
-            <button data-p={p.id}>Learn More <svg width="16" height="16" aria-hidden="true"><use href="#arr"/></svg></button>
-          </article>
-        ))}
-      </div>
+      <div class="prods">{homeProducts.map((p) => <ItemCard item={p} uid={`h-${p.slug}`} />)}</div>
+      {products.length > homeProducts.length && <div class="ctas" style="justify-content:center;margin-top:26px"><a class="btn" href="/products/">View all products <svg aria-hidden="true"><use href="#arr"/></svg></a></div>}
     </div>
   </section>
 
@@ -45,22 +47,22 @@ import logo from '../assets/zephyr-logo.png';
       <div class="panel">
         <div class="tag">OUR SERVICES</div>
         <div class="svc">
-          <div><h2>Expert IT Services for Business Growth</h2><p>From consulting to custom development, we provide practical technology solutions that help you work smarter.</p><a class="btn p" href="#contact">Explore Services <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
-          <ul>{services.map((s) => <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg>{s}</li>)}</ul>
+          <div><h2>Expert IT Services for Business Growth</h2><p>From consulting to custom development, we provide practical technology solutions that help you work smarter.</p><a class="btn p" href="/services/">Explore Services <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+          <ul>{homeServices.map((s) => <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg><a href={itemHref(s)}>{s.name}</a></li>)}</ul>
         </div>
       </div>
       <div class="panel game" id="studio">
         <svg class="mech" viewBox="0 0 300 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-          <defs><linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a7dff"/><stop offset="1" stop-color="#0b1650"/></linearGradient></defs>
-          <path d="M40 40l40 30M260 30l-30 40M70 20l20 40" stroke="#a6b8ff" stroke-width="2" opacity=".5"/>
+          <defs><linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5cff"/><stop offset="1" stop-color="#1a0f4a"/></linearGradient></defs>
+          <path d="M40 40l40 30M260 30l-30 40M70 20l20 40" stroke="#b49bff" stroke-width="2" opacity=".5"/>
           <path d="M70 260c0-70 30-110 80-118 50 8 80 48 80 118z" fill="url(#arm)"/>
-          <path d="M150 40c40 0 62 30 62 66 0 22-10 40-26 50h-72c-16-10-26-28-26-50 0-36 22-66 62-66z" fill="url(#arm)" stroke="#8fb4ff" stroke-width="2"/>
-          <path d="M104 96h92l-10 22h-72z" fill="#f5c84c"/><path d="M104 96h92l-4 8h-84z" fill="#d4f4ff"/>
-          <path d="M150 40v40" stroke="#8fb4ff" stroke-width="3"/>
-          <path d="M200 170l50 20-10 70h-30zM100 170l-50 20 10 70h30z" fill="#16286e" stroke="#5f86ff" stroke-width="2"/>
+          <path d="M150 40c40 0 62 30 62 66 0 22-10 40-26 50h-72c-16-10-26-28-26-50 0-36 22-66 62-66z" fill="url(#arm)" stroke="#b49bff" stroke-width="2"/>
+          <path d="M104 96h92l-10 22h-72z" fill="#f5c84c"/><path d="M104 96h92l-4 8h-84z" fill="#fff1c9"/>
+          <path d="M150 40v40" stroke="#b49bff" stroke-width="3"/>
+          <path d="M200 170l50 20-10 70h-30zM100 170l-50 20 10 70h30z" fill="#2a1c6e" stroke="#8f7bff" stroke-width="2"/>
         </svg>
-        <div class="copy"><div class="tag">GAME STUDIO</div><h2>Step Into Our Game World</h2><p>Discover ECHOLOCK and our growing collection of games.</p><button class="btn v" data-p="echolock">Visit Game Studio <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
-        <div class="wordmark" aria-hidden="true">ECHOLOCK</div>
+        <div class="copy"><div class="tag">GAME STUDIO</div><h2>Step Into Our Game World</h2><p>Discover {game?.name ?? 'our games'} and our growing collection of games.</p><a class="btn v" href="/game-studio/">Visit Game Studio <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+        {game && <div class="wordmark" aria-hidden="true">{game.name}</div>}
       </div>
     </div>
   </section>
@@ -82,28 +84,17 @@ import logo from '../assets/zephyr-logo.png';
       </div>
       <div class="panel help" id="help">
         <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 70a40 40 0 0 1 80 0" fill="none" stroke="#e0a91b" stroke-width="7"/><rect x="10" y="62" width="22" height="38" rx="9" fill="#3a2a10" stroke="#f0c45a" stroke-width="2"/><rect x="88" y="62" width="22" height="38" rx="9" fill="#3a2a10" stroke="#f0c45a" stroke-width="2"/><path d="M99 100c0 10-14 14-30 14" fill="none" stroke="#f0c45a" stroke-width="3"/><circle cx="66" cy="114" r="4" fill="#f5c84c"/></svg>
-        <div><h3>Need Help?</h3><p>Our support team is here to assist you.</p><a class="btn p" href="#contact">Visit Support Centre <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+        <div><h3>Need Help?</h3><p>Our support team is here to assist you.</p><a class="btn p" href="/support/">Visit Support Centre <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="contact" style="background:linear-gradient(180deg,transparent,rgba(224,169,27,.08))">
-    <div class="wrap contact">
-      <div>
-        <div class="tag">CONTACT</div>
-        <h2>Let's build something that works for you.</h2>
-        <p style="color:#d8cab0">Tell us what you need — a product question, a custom build, or support with a licence — and we'll get back to you within one business day.</p>
-        <dl><div><dt>Email</dt><dd>info@zephyrconsulting.co.za</dd></div><div><dt>Website</dt><dd>zephyrconsulting.co.za</dd></div><div><dt>Hours</dt><dd>Mon – Fri, 08:00 – 17:00 SAST</dd></div></dl>
-      </div>
-      <div class="panel">
-        <form id="cform">
-          <div class="row"><label>Full name<input name="n" required autocomplete="name" /></label><label>Email<input name="e" type="email" required autocomplete="email" /></label></div>
-          <label>I'm interested in<select name="t" id="topic"><option>General enquiry</option><option>IT Consulting</option><option>Custom Development</option><option>Support</option></select></label>
-          <label>Message<textarea name="m" rows="4" required></textarea></label>
-          <button class="btn p" type="submit" style="justify-self:start">Send message <svg aria-hidden="true"><use href="#arr"/></svg></button>
-          <div class="ok" id="ok" role="status"></div>
-        </form>
-      </div>
+  <section class="band cta-band" id="contact">
+    <div class="wrap">
+      <div class="tag">CONTACT</div>
+      <h2>Let's build something that works for you.</h2>
+      <p class="lead">A product question, a custom build or support with a licence: we'll get back to you within one business day.</p>
+      <div class="ctas" style="justify-content:center"><a class="btn p" href="/contact/">Get in touch <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="btn" href="/support/">Support centre</a></div>
     </div>
   </section>
 </Base>

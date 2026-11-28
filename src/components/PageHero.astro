@@ -1,0 +1,24 @@
+---
+// Header band for inner pages: breadcrumb, eyebrow, title, intro.
+interface Props { eyebrow?: string; title: string; intro?: string; crumbs?: { href: string; label: string }[]; tone?: 'gold' | 'violet' }
+const { eyebrow, title, intro, crumbs = [], tone = 'gold' } = Astro.props;
+---
+<section class:list={['page-hero', tone]}>
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        {crumbs.map((c, i) => (
+          <>
+            <span aria-hidden="true">/</span>
+            {i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}
+          </>
+        ))}
+      </nav>
+    )}
+    {eyebrow && <div class="tag">{eyebrow}</div>}
+    <h1>{title}</h1>
+    {intro && <p class="lead">{intro}</p>}
+    <slot />
+  </div>
+</section>

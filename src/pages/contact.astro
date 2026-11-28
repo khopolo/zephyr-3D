@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { contact } from '../data/site.js';
+---
+<Base title="Contact — Zephyr Consulting" description="Contact Zephyr Consulting about a product, a custom build or support.">
+  <PageHero eyebrow="CONTACT" title="Let's build something that works for you."
+    intro="Tell us what you need, whether that's a product question, a custom build or support with a licence. We'll get back to you within one business day."
+    crumbs={[{ href: '', label: 'Contact' }]} />
+  <section class="band" style="padding-top:0">
+    <div class="wrap contact">
+      <dl>
+        <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+        <div><dt>Website</dt><dd>{contact.site}</dd></div>
+        <div><dt>Hours</dt><dd>{contact.hours}</dd></div>
+        <div><dt>Based in</dt><dd>South Africa · working with clients everywhere</dd></div>
+      </dl>
+      <ContactForm />
+    </div>
+  </section>
+</Base>

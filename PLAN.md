@@ -82,7 +82,15 @@ What's missing: the 3D, real pages per product/service, a working contact form, 
 - [ ] ECHOLOCK 3D accent in the Game Studio panel (waiting on real key art)
 - [ ] Measure on a real mid-range Android (target 60 fps)
 
-### Phase 2 — Pages and content
+### Phase 2 — Pages and content (in progress, branch `phase-2-cms-pages`)
+- [x] **Supabase catalogue (no-code products and services):** `catalog_items` table with RLS (public reads published rows only).
+      The site reads it at build time and generates `/products/<slug>/` and `/services/<slug>/` pages, listings, nav
+      dropdowns, search and contact topics. Build fails safely if Supabase is unreachable. Guide: `docs/CATALOGUE.md`
+- [x] Multi-page site: Home, About, Services, Products, Game Studio, Business Solutions, Support (FAQ, ticket, licence), Contact
+- [ ] Connect the real Supabase project, then set up the host deploy hook and the Supabase webhook for auto-publish
+- [ ] Legal pages (privacy/POPIA, terms, refunds, subscriptions, licence). The footer links go to Contact for now.
+
+Original Phase 2 notes:
 - Content collections for products, services and legal text
 - A page for each product: hero, features, pricing (ShiftMate Pro R39.99/m · R299.99/y, CVForge R15 once-off),
   screenshots, store links

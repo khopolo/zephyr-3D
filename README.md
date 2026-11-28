@@ -13,11 +13,36 @@ npm run build     # static output in dist/
 npm run preview
 ```
 
+## Products & services come from Supabase
+
+Products and services are managed in a Supabase table, with no code needed. Each published row becomes its own
+page (`/products/<slug>/` or `/services/<slug>/`) and appears in the listings, nav, search and contact form.
+A Supabase webhook triggers a rebuild on every change.
+**See [docs/CATALOGUE.md](docs/CATALOGUE.md)** for the editor guide and one-time setup.
+
+Without `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` set, the site builds from `src/data/catalog.seed.json`.
+
+## Pages
+
+| Route | Source |
+|---|---|
+| `/` | Home: 3D hero, featured products/services |
+| `/products/`, `/products/<slug>/` | Supabase (`kind = product`) |
+| `/services/`, `/services/<slug>/` | Supabase (`kind = service`) |
+| `/game-studio/` | Products with category `Game` |
+| `/business-solutions/` | Services with category `Business Solutions` and products with category `Business Software` |
+| `/about/`, `/support/`, `/contact/` | Static pages |
+
 ## Structure
 
 ```
+supabase/migrations/          catalog_items table + RLS
+supabase/seed.sql            Starter rows (generated: npm run seed:sql)
+docs/CATALOGUE.md            How to manage products & services
 src/
-  pages/index.astro          Home page (all v0 sections)
+  lib/catalog.ts             Reads Supabase at build (fallback: data/catalog.seed.json)
+  pages/                     index, about, support, contact, game-studio, business-solutions,
+                             products/[slug], services/[slug] (+ listing pages)
   layouts/Base.astro         <head>, SVG symbols, header/footer/dialogs
   components/
     Header.astro  Footer.astro  Overlays.astro
