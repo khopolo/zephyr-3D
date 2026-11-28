@@ -1,10 +1,11 @@
 ---
 import { products } from '../data/site.js';
+import Logo from './Logo.astro';
 const chev = '<svg class="ico" style="width:14px" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 ---
 <header>
   <div class="wrap nav">
-    <a class="logo" href="/#home" aria-label="Zephyr Consulting home"><svg aria-hidden="true"><use href="#logoZ"/></svg><span><b>ZEPHYR</b><small>CONSULTING</small><i>A gentle breeze of wealth</i></span></a>
+    <Logo />
     <ul class="menu" id="menu">
       <li><a href="/#home" class="on">Home</a></li>
       <li><a href="/#why">About</a></li>

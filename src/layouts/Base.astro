@@ -1,15 +1,19 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Overlays from '../components/Overlays.astro';
+import logo from '../assets/zephyr-logo.png';
 
 interface Props { title?: string; description?: string }
 const {
   title = 'Zephyr Consulting — Technology That Moves Your Business Forward',
-  description = 'Zephyr Consulting is a South African technology studio: intelligent software, digital products, IT consulting and the Zephyr Game Studio.',
+  description = 'Zephyr Consulting is a South African technology studio: intelligent software, digital products, IT consulting and the Zephyr Game Studio. A gentle breeze of wealth.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: logo, width: 1200, height: 1200, format: 'jpeg', quality: 82 });
+const ogUrl = new URL(og.src, Astro.site);
 ---
 <!doctype html>
 <html lang="en-ZA">
@@ -19,22 +23,43 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta name="theme-color" content="#030a1f" />
+  <meta name="theme-color" content="#0b0906" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
   <!-- Shared SVG gradients + symbols -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset=".45" stop-color="#1e7bff"/><stop offset="1" stop-color="#0a2a8a"/></linearGradient>
-    <linearGradient id="zs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3ea8"/><stop offset="1" stop-color="#03102f"/></linearGradient>
-    <symbol id="logoZ" viewBox="0 0 66 50"><path d="M6 4h56L28 38h32l-6 8H2l34-34H10z" fill="url(#zg)"/><path d="M6 4h56l-4 4H10z" fill="#9fe4ff" opacity=".6"/></symbol>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#f2b705"/><stop offset="1" stop-color="#a86b05"/></linearGradient>
+    <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#b87806"/></linearGradient>
+    <clipPath id="abd"><ellipse cx="50" cy="63" rx="11" ry="17"/></clipPath>
+    <!-- Wasp mark, drawn top-down after the official logo -->
+    <symbol id="wasp" viewBox="0 0 100 100">
+      <g fill="#f3e3c3" fill-opacity=".5" stroke="#c99a3a" stroke-width="1.3" stroke-linejoin="round">
+        <path d="M44 34C30 20 10 15 4 21c-3 7 18 15 41 19z"/><path d="M56 34c14-14 34-19 40-13 3 7-18 15-41 19z"/>
+        <path d="M45 42C30 44 13 52 12 58c2 6 21-1 34-12z"/><path d="M55 42c15 2 32 10 33 16-2 6-21-1-34-12z"/>
+      </g>
+      <g fill="none" stroke="#2a1a06" stroke-width="2.2" stroke-linecap="round">
+        <path d="M47 21C42 12 35 8 27 6M53 21c5-9 12-13 20-15"/>
+        <path d="M43 34l-9-5-2-8M57 34l9-5 2-8M42 39l-12 4-3 12M58 39l12 4 3 12M44 44l-9 10-2 22M56 44l9 10 2 22"/>
+      </g>
+      <ellipse cx="50" cy="24" rx="7" ry="5.6" fill="#1a1206"/>
+      <ellipse cx="45.5" cy="23" rx="2.6" ry="3" fill="#3a2a10"/><ellipse cx="54.5" cy="23" rx="2.6" ry="3" fill="#3a2a10"/>
+      <ellipse cx="50" cy="36.5" rx="8.5" ry="8" fill="url(#gold)"/>
+      <path d="M46 31h8l-1.5 9h-5z" fill="#1a1206"/>
+      <ellipse cx="50" cy="45.5" rx="2.6" ry="2.2" fill="#1a1206"/>
+      <ellipse cx="50" cy="63" rx="11" ry="17" fill="url(#goldV)"/>
+      <g clip-path="url(#abd)" fill="#1a1206"><rect x="35" y="51" width="30" height="3.4"/><rect x="35" y="58" width="30" height="3.8"/><rect x="35" y="65.5" width="30" height="4"/><rect x="35" y="73" width="30" height="8"/></g>
+      <path d="M48 79.5L50 85l2-5.5z" fill="#1a1206"/>
+    </symbol>
     <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs></svg>

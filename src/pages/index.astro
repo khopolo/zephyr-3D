@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroScene from '../components/HeroScene.astro';
+import { Image } from 'astro:assets';
 import { products, services, features, productIcon } from '../data/site.js';
+import logo from '../assets/zephyr-logo.png';
 ---
 <Base>
   <section class="hero" id="home">
@@ -18,7 +20,7 @@ import { products, services, features, productIcon } from '../data/site.js';
       <HeroScene />
       <a class="down" href="#products" aria-label="Scroll to products"><svg class="ico" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
-    <svg class="arc" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q400 10 1200 40" fill="none" stroke="#2fc9ff" stroke-width="2" opacity=".7"/></svg>
+    <svg class="arc" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q400 10 1200 40" fill="none" stroke="#f5c84c" stroke-width="2" opacity=".7"/></svg>
   </section>
 
   <section class="band" id="products">
@@ -53,7 +55,7 @@ import { products, services, features, productIcon } from '../data/site.js';
           <path d="M40 40l40 30M260 30l-30 40M70 20l20 40" stroke="#a6b8ff" stroke-width="2" opacity=".5"/>
           <path d="M70 260c0-70 30-110 80-118 50 8 80 48 80 118z" fill="url(#arm)"/>
           <path d="M150 40c40 0 62 30 62 66 0 22-10 40-26 50h-72c-16-10-26-28-26-50 0-36 22-66 62-66z" fill="url(#arm)" stroke="#8fb4ff" stroke-width="2"/>
-          <path d="M104 96h92l-10 22h-72z" fill="#2fc9ff"/><path d="M104 96h92l-4 8h-84z" fill="#d4f4ff"/>
+          <path d="M104 96h92l-10 22h-72z" fill="#f5c84c"/><path d="M104 96h92l-4 8h-84z" fill="#d4f4ff"/>
           <path d="M150 40v40" stroke="#8fb4ff" stroke-width="3"/>
           <path d="M200 170l50 20-10 70h-30zM100 170l-50 20 10 70h30z" fill="#16286e" stroke="#5f86ff" stroke-width="2"/>
         </svg>
@@ -63,8 +65,9 @@ import { products, services, features, productIcon } from '../data/site.js';
     </div>
   </section>
 
-  <section class="band" style="padding-top:0" id="why">
+  <section class="band parch" id="why">
     <div class="wrap why">
+      <Image class="brand-art" src={logo} alt="Zephyr Consulting logo: a golden wasp among ants, with the words A gentle breeze of Wealth" widths={[340, 680]} sizes="(max-width: 900px) 260px, 340px" format="webp" quality={80} loading="lazy" />
       <div>
         <div class="tag">WHY CHOOSE ZEPHYR</div>
         <h2>Innovation. Support. Results.</h2>
@@ -78,18 +81,18 @@ import { products, services, features, productIcon } from '../data/site.js';
         </div>
       </div>
       <div class="panel help" id="help">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 70a40 40 0 0 1 80 0" fill="none" stroke="#3a7dff" stroke-width="7"/><rect x="10" y="62" width="22" height="38" rx="9" fill="#1a3b8a" stroke="#5fc4ff" stroke-width="2"/><rect x="88" y="62" width="22" height="38" rx="9" fill="#1a3b8a" stroke="#5fc4ff" stroke-width="2"/><path d="M99 100c0 10-14 14-30 14" fill="none" stroke="#5fc4ff" stroke-width="3"/><circle cx="66" cy="114" r="4" fill="#2fc9ff"/></svg>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 70a40 40 0 0 1 80 0" fill="none" stroke="#e0a91b" stroke-width="7"/><rect x="10" y="62" width="22" height="38" rx="9" fill="#3a2a10" stroke="#f0c45a" stroke-width="2"/><rect x="88" y="62" width="22" height="38" rx="9" fill="#3a2a10" stroke="#f0c45a" stroke-width="2"/><path d="M99 100c0 10-14 14-30 14" fill="none" stroke="#f0c45a" stroke-width="3"/><circle cx="66" cy="114" r="4" fill="#f5c84c"/></svg>
         <div><h3>Need Help?</h3><p>Our support team is here to assist you.</p><a class="btn p" href="#contact">Visit Support Centre <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="contact" style="background:linear-gradient(180deg,transparent,rgba(30,123,255,.08))">
+  <section class="band" id="contact" style="background:linear-gradient(180deg,transparent,rgba(224,169,27,.08))">
     <div class="wrap contact">
       <div>
         <div class="tag">CONTACT</div>
         <h2>Let's build something that works for you.</h2>
-        <p style="color:#c4d3ef">Tell us what you need — a product question, a custom build, or support with a licence — and we'll get back to you within one business day.</p>
+        <p style="color:#d8cab0">Tell us what you need — a product question, a custom build, or support with a licence — and we'll get back to you within one business day.</p>
         <dl><div><dt>Email</dt><dd>info@zephyrconsulting.co.za</dd></div><div><dt>Website</dt><dd>zephyrconsulting.co.za</dd></div><div><dt>Hours</dt><dd>Mon – Fri, 08:00 – 17:00 SAST</dd></div></dl>
       </div>
       <div class="panel">
