@@ -177,7 +177,7 @@ function makeWasp() {
     wasp.add(side);
   });
   wasp.userData.flappers = flappers;
-  wasp.scale.setScalar(0.62);
+  wasp.scale.setScalar(0.74);
   return wasp;
 }
 
@@ -371,7 +371,7 @@ function verticalFade(rgb, alpha) {
 /** Column of light rising from the pedestal around the Z. */
 function makeLightColumn() {
   const mat = new THREE.MeshBasicMaterial({
-    map: verticalFade('255,205,110', 0.2), transparent: true, depthWrite: false,
+    map: verticalFade('255,205,110', 0.09), transparent: true, depthWrite: false,
     side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
   });
   const g = new THREE.Group();
@@ -475,7 +475,7 @@ export function initHero(canvas, { reducedMotion = false, onReady } = {}) {
   const emblem = new THREE.Group();
   const wasp = makeWasp();
   emblem.add(wasp);
-  emblem.position.y = 2.4;
+  emblem.position.y = 2.55;
   scene.add(emblem);
 
   const orbit = neonRing(3.4, 0.012, GOLD, 2);
@@ -527,7 +527,7 @@ export function initHero(canvas, { reducedMotion = false, onReady } = {}) {
   // Post-processing: bloom for the neon look.
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.45, 0.5, 0.86);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.5, 0.88);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
@@ -571,7 +571,7 @@ export function initHero(canvas, { reducedMotion = false, onReady } = {}) {
   function pose(t) {
     const s = scrollCur;
     // Wasp hovers: gentle bob and sway, wings beat (fore and hind slightly out of phase).
-    emblem.position.y = 2.4 + Math.sin(t * 1.6) * 0.1 + s * 0.3;
+    emblem.position.y = 2.55 + Math.sin(t * 1.6) * 0.1 + s * 0.3;
     emblem.rotation.y = Math.sin(t * 0.35) * 0.28 + cur.x * 0.35 + s * Math.PI * 0.6;
     emblem.rotation.x = cur.y * 0.08 - 0.08;
     emblem.rotation.z = Math.sin(t * 0.8) * 0.03;
