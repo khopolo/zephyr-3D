@@ -22,8 +22,10 @@ src/
   components/
     Header.astro  Footer.astro  Overlays.astro
     HeroScene.astro          3D stage: SVG fallback + lazy WebGL boot
+    Logo.astro               Wasp mark + script wordmark
+  assets/zephyr-logo.png     Official logo (optimised to WebP/JPEG at build)
   scripts/
-    hero3d.js                Three.js scene (chrome Z, pedestal, panels, bloom)
+    hero3d.js                Three.js scene (wasp, ants, pedestal, panels, bloom)
     ui.js                    Nav, modals, search, forms
   data/site.js               Products, services, features (one source of truth)
   styles/global.css          Design tokens + styles from v0
