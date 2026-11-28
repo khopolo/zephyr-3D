@@ -1,0 +1,17 @@
+---
+const x = '<svg class="ico" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+---
+<div class="ov" id="pov" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="dlg"><button class="ib x" data-close aria-label="Close"><Fragment set:html={x} /></button><div id="pbody"></div></div>
+</div>
+<div class="ov" id="sov" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="dlg"><button class="ib x" data-close aria-label="Close"><Fragment set:html={x} /></button><h3>Search</h3>
+    <input id="q" type="search" placeholder="Products, services, support…" aria-label="Search the site" style="width:100%" /><div class="res" id="res"></div></div>
+</div>
+<div class="ov" id="aov" role="dialog" aria-modal="true" aria-label="Sign in">
+  <div class="dlg"><button class="ib x" data-close aria-label="Close"><Fragment set:html={x} /></button><h3>Customer portal</h3>
+    <p style="color:var(--mut)">Sign in to manage your products, licences and downloads.</p>
+    <form id="lform"><label>Email<input type="email" required autocomplete="email" /></label><label>Password<input type="password" required autocomplete="current-password" /></label>
+      <button class="btn p" type="submit">Sign in</button>
+      <div class="ok" id="lok" role="status">Customer accounts are coming soon. For now, please use the contact form and we'll help you directly.</div></form></div>
+</div>

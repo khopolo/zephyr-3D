@@ -1,0 +1,65 @@
+---
+// 3D hero stage. The v0 SVG scene renders immediately (no JS) and stays as the fallback.
+// Three.js is dynamically imported only when WebGL is available, then fades in over the SVG.
+---
+<div class="scene" id="scene" aria-hidden="true">
+   <svg viewBox="0 0 600 520">
+    <defs>
+     <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2fc9ff" stop-opacity=".8"/><stop offset="1" stop-color="#1e7bff" stop-opacity="0"/></radialGradient>
+     <linearGradient id="plat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3b7a"/><stop offset="1" stop-color="#050f2b"/></linearGradient>
+     <linearGradient id="pan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fff" stop-opacity=".45"/><stop offset="1" stop-color="#0a2a7a" stop-opacity=".15"/></linearGradient>
+    </defs>
+    <g fill="#0a2257" opacity=".75"><rect x="20" y="230" width="34" height="200"/><rect x="60" y="180" width="26" height="250"/><rect x="92" y="250" width="40" height="180"/><rect x="470" y="200" width="30" height="230"/><rect x="505" y="150" width="36" height="280"/><rect x="548" y="240" width="40" height="190"/></g>
+    <g fill="#5fb6ff" opacity=".5"><rect x="66" y="200" width="3" height="3"/><rect x="74" y="230" width="3" height="3"/><rect x="514" y="180" width="3" height="3"/><rect x="526" y="220" width="3" height="3"/><rect x="480" y="260" width="3" height="3"/></g>
+    <ellipse cx="300" cy="420" rx="250" ry="48" fill="url(#glow)" opacity=".5"/>
+    <ellipse cx="300" cy="418" rx="230" ry="40" fill="none" stroke="#2fc9ff" stroke-width="3" opacity=".9"/>
+    <ellipse cx="300" cy="400" rx="170" ry="30" fill="url(#plat)" stroke="#3aa0ff" stroke-width="2"/>
+    <rect x="130" y="390" width="340" height="12" fill="#081a45"/>
+    <ellipse cx="300" cy="388" rx="170" ry="30" fill="#0c2560" stroke="#5fd0ff" stroke-width="2"/>
+    <ellipse cx="300" cy="372" rx="130" ry="22" fill="url(#plat)" stroke="#3aa0ff" stroke-width="2"/>
+    <ellipse cx="300" cy="362" rx="130" ry="22" fill="#0e2c70" stroke="#7fdcff" stroke-width="2.5"/>
+    <ellipse cx="300" cy="362" rx="90" ry="14" fill="url(#glow)"/>
+    <ellipse cx="300" cy="200" rx="250" ry="70" fill="none" stroke="#2fc9ff" stroke-width="2" opacity=".55" transform="rotate(-14 300 200)"/>
+    <g class="zf">
+     <path d="M205 120h210l-6 34-122 150h120l-8 40H190l6-36 120-148H200z" fill="url(#zs)" transform="translate(16 14)"/>
+     <path d="M205 120h210l-6 34-122 150h120l-8 40H190l6-36 120-148H200z" fill="url(#zg)" stroke="#bdeeff" stroke-width="2"/>
+     <path d="M205 120h210l-3 16H202z" fill="#d4f4ff" opacity=".8"/>
+     <path d="M409 154L287 304h-30l140-164z" fill="#071a52" opacity=".55"/>
+    </g>
+    <g stroke="#5fc4ff" stroke-width="2" fill="url(#pan)">
+     <g transform="translate(70 50) skewY(-8)"><rect width="96" height="110" rx="8"/><path d="M30 64a14 14 0 0 1 4-28 18 18 0 0 1 34 6 11 11 0 0 1-2 22z" fill="none" stroke="#bfe9ff"/><rect x="42" y="62" width="14" height="12" rx="2" fill="none" stroke="#bfe9ff"/></g>
+     <g transform="translate(110 200) skewY(-8)"><rect width="88" height="90" rx="8"/><path d="M32 30L18 45l14 15M56 30l14 15-14 15M50 26l-12 38" fill="none" stroke="#bfe9ff" stroke-width="4"/></g>
+     <g transform="translate(450 40) skewY(8)"><rect width="84" height="110" rx="8"/><path d="M18 90V70M34 90V55M50 90V42M66 90V28" stroke="#bfe9ff" stroke-width="8"/></g>
+     <g transform="translate(410 190) skewY(8)"><rect width="96" height="116" rx="8"/><path d="M48 24l26 10v20c0 18-12 30-26 36-14-6-26-18-26-36V34z" fill="none" stroke="#bfe9ff" stroke-width="3"/><rect x="40" y="52" width="16" height="13" rx="2" fill="none" stroke="#bfe9ff" stroke-width="3"/></g>
+    </g>
+   </svg>
+ <canvas id="hero3d"></canvas>
+</div>
+
+<script>
+  const scene = document.getElementById('scene');
+  const canvas = document.getElementById('hero3d') as HTMLCanvasElement | null;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = (navigator as any).connection?.saveData === true;
+
+  function hasWebGL() {
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch { return false; }
+  }
+
+  async function boot() {
+    if (!scene || !canvas || saveData || !hasWebGL()) return;
+    try {
+      const { initHero } = await import('../scripts/hero3d.js');
+      initHero(canvas, { reducedMotion, onReady: () => scene.classList.add('gl') });
+    } catch (err) {
+      console.warn('[zephyr] 3D hero unavailable, keeping SVG fallback', err);
+    }
+  }
+
+  // Let the page paint first, then load the 3D.
+  if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1500 });
+  else setTimeout(boot, 300);
+</script>

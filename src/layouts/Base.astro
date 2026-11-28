@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Overlays from '../components/Overlays.astro';
+
+interface Props { title?: string; description?: string }
+const {
+  title = 'Zephyr Consulting — Technology That Moves Your Business Forward',
+  description = 'Zephyr Consulting is a South African technology studio: intelligent software, digital products, IT consulting and the Zephyr Game Studio.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#030a1f" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Shared SVG gradients + symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset=".45" stop-color="#1e7bff"/><stop offset="1" stop-color="#0a2a8a"/></linearGradient>
+    <linearGradient id="zs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3ea8"/><stop offset="1" stop-color="#03102f"/></linearGradient>
+    <symbol id="logoZ" viewBox="0 0 66 50"><path d="M6 4h56L28 38h32l-6 8H2l34-34H10z" fill="url(#zg)"/><path d="M6 4h56l-4 4H10z" fill="#9fe4ff" opacity=".6"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs></svg>
+
+  <Header />
+  <main><slot /></main>
+  <Footer />
+  <Overlays />
+
+  <script>
+    import '../scripts/ui.js';
+  </script>
+</body>
+</html>

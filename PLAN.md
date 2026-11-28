@@ -1,0 +1,105 @@
+# Zephyr 3D — Website Build Plan
+
+**Goal:** turn the single-file "Zephyr Consulting" prototype (`reference/zephyr-consulting-v0.html`, mockup in
+`reference/mockup-technology-forward.png`) into the production website for **zephyrconsulting.co.za**. The signature
+feature is a real-time **3D hero**: a chrome "Z" floating on a lit pedestal, with holo panels and a night skyline.
+
+---
+
+## 1. What we start from
+
+The v0 prototype already settles the brand and layout, so we keep them as they are:
+
+| Area | Decided in v0 |
+|---|---|
+| Voice | Confident, futuristic South African tech studio. Tagline: *"A gentle breeze of wealth"* |
+| Colour | Midnight `#030a1f`, electric blue `#1e7bff`, cyan `#2fc9ff`, violet `#7b3cff` (Game Studio) |
+| Type | Exo 2 (400–800, italic 800) |
+| Sections | Nav → Hero → Products (6) → Services + Game Studio → Why Zephyr + Help → Contact → Footer |
+| Products | SafeSpace, ShiftMate SA, DocuFlow AI, CVForge, ECHOLOCK, Fieldnotes |
+| Behaviour | Product modals, site search, dropdown nav, mobile menu, contact form (demo), portal sign-in (stub) |
+
+What's missing: the 3D, real pages per product/service, a working contact form, legal pages, SEO, hosting.
+
+## 2. Tech stack
+
+| Concern | Choice | Why |
+|---|---|---|
+| Framework | **Astro** (static-first) | Sends no JS by default, so pages stay fast. 3D loads as an island only where it's used. Multi-page and good for SEO. |
+| 3D | **Three.js** (lazy-loaded) | Full control over materials, bloom and performance. Loads only on the hero, after first paint. |
+| Styling | Plain CSS with design tokens (CSS variables from v0) | The v0 CSS is already clean, so a framework would add weight for no gain. |
+| Content | Astro content collections (Markdown/JSON) | Products, services and legal pages can be edited without touching layout code. |
+| Forms | Serverless endpoint + transactional email (Resend or similar) to `info@zephyrconsulting.co.za` | No third-party form branding. Includes spam protection (honeypot + Turnstile). |
+| Hosting | **Vercel** or **Cloudflare Pages** (decide in Phase 5) | Free tier, previews on every PR, edge CDN near SA (JNB PoP on Cloudflare). |
+| Repo / CI | GitHub `zephyr-3D` + GitHub Actions (build, lint, Lighthouse) | |
+
+## 3. Site map
+
+```
+/                      Home (3D hero + all v0 sections)
+/products              Product overview
+/products/[slug]       safespace · shiftmate · docuflow · cvforge · echolock · fieldnotes
+/services              IT Consulting, Custom Dev, Business Software, Automation, Digital Transformation, Support
+/business-solutions    Packages for SMEs
+/game-studio           ECHOLOCK + upcoming titles (violet sub-brand)
+/about                 Story, team, values
+/support               Support centre, FAQ, licence help, log a ticket
+/contact               Form + details
+/legal/privacy         POPIA-compliant privacy policy
+/legal/terms  /legal/refunds  /legal/subscriptions  /legal/licence
+```
+
+## 4. Phases
+
+### Phase 0 — Foundation ✅ (this commit)
+- [x] Create the GitHub repo `zephyr-3D`, Astro project and reference files
+- [x] Port the v0 design 1:1 into an Astro layout, components and a data file
+- [x] First Three.js hero: extruded bevelled chrome Z, stacked pedestal with neon rings, orbit ring, 4 holo panels,
+      skyline, particles, bloom, pointer parallax
+- [x] Fallbacks: the original SVG scene shows until WebGL is ready (and stays if WebGL is missing). Respects
+      `prefers-reduced-motion`. Pauses when off-screen or the tab is hidden.
+
+### Phase 1 — 3D polish
+- Match the mockup more closely: glassy panels with icon glyphs, light shafts, reflective floor, skyline windows
+- Scroll choreography: the Z turns and the camera eases toward the products as you scroll
+- Optional: replace the procedural Z with a modelled GLB (Blender), Draco-compressed, under 300 KB
+- Performance budget: 3D chunk under 200 KB gz, 60 fps on a mid-range Android, DPR capped at 2,
+  auto-downgrade (no bloom) on weak GPUs
+- Small 3D accents elsewhere: ECHOLOCK mech in the Game Studio panel, tilt-on-hover product cards
+- Fix nav crowding between 1180 and 1500px (inherited from v0: "Business Solutions" and "Support" run together). Use tighter
+  spacing or move the hamburger breakpoint up.
+
+### Phase 2 — Pages and content
+- Content collections for products, services and legal text
+- A page for each product: hero, features, pricing (ShiftMate Pro R39.99/m · R299.99/y, CVForge R15 once-off),
+  screenshots, store links
+- Game Studio sub-site in the violet theme, with the ECHOLOCK trailer and screenshots
+- About, Support (FAQ and ticket form), Business Solutions
+
+### Phase 3 — Functionality
+- Contact and ticket forms go to email (serverless function), with validation and spam protection
+- Search across all pages (build-time index, e.g. Pagefind)
+- *Later / optional:* customer portal (Supabase auth) for licences and downloads, and payments via PayFast or Yoco
+
+### Phase 4 — Quality
+- Accessibility: WCAG 2.2 AA, keyboard and focus, modal focus trap, colour contrast
+- SEO: per-page meta, Open Graph images, `sitemap.xml`, `robots.txt`, schema.org `Organization` and `SoftwareApplication`
+- Lighthouse 90+ on all four categories (mobile), checked in CI
+- Cross-browser and device testing (Chrome, Safari iOS, Samsung Internet, Firefox)
+
+### Phase 5 — Launch
+- Choose the host, connect `zephyrconsulting.co.za` (DNS at the .co.za registrar), HTTPS
+- Privacy-friendly analytics (Plausible, Umami or Cloudflare Web Analytics)
+- Set up email DNS (SPF/DKIM/DMARC) for form delivery
+- Go-live checklist, then a 404 page, redirects and uptime monitoring
+
+## 5. Decisions needed from the owner
+1. **Hosting:** Vercel or Cloudflare Pages?
+2. **Form email provider:** Resend (recommended) or another?
+3. Are the **customer portal and payments** in v1, or after launch?
+4. **Assets:** real ECHOLOCK key art, product screenshots, team photos, and a final logo SVG
+5. **Legal copy:** who supplies or approves the POPIA privacy policy and terms?
+
+## 6. Working agreement
+- `main` is always deployable. Each piece of work goes on a branch and gets a PR with a preview deploy.
+- Track work as GitHub Issues, one per checklist item above, grouped into milestones Phase 1–5.

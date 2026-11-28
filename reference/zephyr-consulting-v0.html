@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zephyr Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, futuristic SA tech studio — the brand's own night-blue look
+   IDEA: a glowing product showroom; the Z stands on a lit pedestal
+   PICTURE: SVG chrome Z on a ring platform, floating holo panels, city skyline
+   COLOUR and TYPE: midnight #030a1f, electric blue #1e7bff, cyan #2fc9ff, violet for the game studio; Exo 2
+   LAYOUT: nav, hero, product row, services + game studio split, why + help, contact, footer */
+:root{color-scheme:dark;--bg:#030a1f;--bg2:#06122e;--card:rgba(10,28,70,.55);--line:rgba(80,150,255,.28);--ink:#eaf2ff;--mut:#9fb3d9;--blue:#1e7bff;--cyan:#2fc9ff;--vio:#7b3cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(8,20,50,.6);font-weight:600;font-size:15px;transition:.2s}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(47,201,255,.35)}
+.btn.p{background:linear-gradient(180deg,#2a8bff,#1460e6);border-color:#4aa3ff;box-shadow:0 0 22px rgba(30,123,255,.5)}
+.btn.v{background:linear-gradient(180deg,#8a4dff,#5b23d6);border-color:#a17bff}
+.btn svg{width:18px;height:18px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(3,10,31,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(80,150,255,.15)}
+.nav{display:flex;align-items:center;gap:20px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo svg{width:52px;height:40px}
+.logo b{display:block;font-size:22px;letter-spacing:.12em;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:.2em;color:var(--ink);margin-top:2px}
+.logo i{display:block;font-size:11px;font-style:normal;color:var(--mut)}
+.menu{display:flex;gap:4px;margin:0 auto;list-style:none;padding:0}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:500;white-space:nowrap;background:none;border:1px solid transparent}
+.menu>li>a.on{background:rgba(30,123,255,.18);border-color:var(--blue);box-shadow:0 0 14px rgba(30,123,255,.4)}
+.menu>li>a:hover,.menu>li>button:hover{color:var(--cyan)}
+.drop{position:absolute;top:100%;left:0;min-width:210px;padding:8px;margin:6px 0 0;list-style:none;background:#071634;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.5);display:none}
+.menu li.open .drop{display:block}
+.drop a{display:block;padding:9px 12px;border-radius:8px;font-size:14px}
+.drop a:hover{background:rgba(30,123,255,.18)}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:none;border:1px solid transparent}
+.ib:hover{border-color:var(--line)}
+.burger{display:none}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 72% 40%,rgba(30,123,255,.35),transparent 70%),linear-gradient(180deg,#030a1f,#04112c 70%,#030a1f)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:24px;min-height:600px;padding-top:32px;padding-bottom:60px}
+.hero h1{font-size:clamp(40px,5.6vw,66px);font-weight:700}
+.hero h1 em{color:var(--cyan);font-style:italic;font-weight:800;text-shadow:0 0 30px rgba(47,201,255,.5)}
+.hero p{font-size:17px;color:#cfdcf5;max-width:30em;margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.scene{position:relative;aspect-ratio:1.15;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.zf{animation:float 6s ease-in-out infinite;transform-origin:center}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.zf{animation:none}html{scroll-behavior:auto}}
+.down{position:absolute;left:50%;bottom:18px;translate:-50% 0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:rgba(3,10,31,.6)}
+.arc{position:absolute;left:0;right:0;bottom:0;height:80px;pointer-events:none}
+/* sections */
+.band{padding:clamp(40px,5vw,72px) 0}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;font-size:13px;letter-spacing:.06em;color:var(--mut)}
+.eyebrow:before,.eyebrow:after{content:"";width:60px;height:1px;background:var(--line)}
+.sec-t{text-align:center;font-size:clamp(28px,3.4vw,40px);font-weight:600;margin:10px 0 32px}
+.sec-t b{font-weight:800}
+.prods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 14px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.25s}
+.pc:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 0 28px rgba(30,123,255,.35)}
+.pc>svg{width:54px;height:54px;margin-bottom:12px;filter:drop-shadow(0 0 10px rgba(47,201,255,.45))}
+.pc h3{font-size:19px;font-weight:700}
+.pc p{font-size:14px;color:var(--mut);margin:8px 0 14px;flex:1}
+.pc button{background:none;border:0;font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:0 8px}
+.pc button:hover{color:var(--cyan)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px}
+.panel{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(10,30,75,.75),rgba(5,14,38,.9));padding:30px}
+.tag{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--cyan)}
+.panel h2{font-size:clamp(26px,2.6vw,32px);font-weight:700;margin:10px 0 14px}
+.panel p{color:#c4d3ef;margin:0 0 22px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:center}
+.svc ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.svc li{display:flex;gap:10px;align-items:center}
+.svc li svg{color:var(--cyan);flex:none}
+.game{border-color:rgba(140,90,255,.55);background:radial-gradient(80% 90% at 80% 50%,rgba(123,60,255,.45),transparent),linear-gradient(135deg,#120a3d,#070a24)}
+.game .tag{color:#b89aff}
+.game .copy{position:relative;z-index:1;max-width:52%}
+.game svg.mech{position:absolute;right:-10px;top:0;height:100%;width:58%}
+.wordmark{position:absolute;right:24px;bottom:22px;font-size:clamp(26px,3vw,40px);font-weight:800;font-style:italic;letter-spacing:.02em;color:#dfe8ff;text-shadow:0 0 18px rgba(140,180,255,.8);z-index:1}
+.why{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.why h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin:10px 0 24px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.feat{display:flex;gap:12px;padding:0 16px;border-left:1px solid var(--line)}
+.feat:first-child{border:0;padding-left:0}
+.feat svg{width:34px;height:34px;flex:none;color:var(--blue)}
+.feat b{display:block;font-size:16px}
+.feat span{font-size:14px;color:var(--mut)}
+.help{display:flex;gap:18px;align-items:center}
+.help>svg{width:110px;flex:none}
+.help h3{font-size:24px;margin-bottom:6px}
+.help p{margin:0 0 14px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.contact h2{font-size:clamp(28px,3.2vw,40px);font-weight:700;margin:10px 0 14px}
+.contact dl{margin:22px 0 0;display:grid;gap:12px}
+.contact dt{font-size:13px;color:var(--mut)}.contact dd{margin:0;font-weight:600}
+form{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(3,10,31,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,201,255,.2)}
+.ok{display:none;padding:14px;border-radius:12px;background:rgba(47,201,255,.12);border:1px solid var(--cyan)}
+/* footer */
+footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#030a1f,#020717)}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:30px 0}
+.links{text-align:center;font-size:14px}
+.links p{margin:0 0 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}
+.links a{padding:2px 12px;border-left:1px solid var(--line)}
+.links p a:first-child{border:0}
+.links .sm a{font-size:13px;color:var(--mut)}
+.soc{display:flex;gap:6px;align-items:center}
+.soc a{width:40px;height:40px;display:grid;place-items:center;border-radius:10px}
+.soc a:hover{background:rgba(30,123,255,.18)}
+.flag{display:flex;gap:8px;align-items:center;font-size:14px;padding-left:16px;border-left:1px solid var(--line)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:18px 0 26px;font-size:13px;color:var(--mut);border-top:1px solid rgba(80,150,255,.12)}
+.legal b{color:var(--ink)}
+/* modal + search */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(1,5,18,.75);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.ov.show{display:grid}
+.dlg{width:min(560px,100%);max-height:90vh;overflow:auto;background:#071634;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 0 60px rgba(30,123,255,.3)}
+.dlg h3{font-size:28px;margin:6px 0 10px}
+.dlg ul{padding-left:20px;color:#c4d3ef}
+.dlg .x{float:right}
+.res a{display:block;padding:10px 12px;border-radius:10px}.res a:hover{background:rgba(30,123,255,.18)}
+.res{margin-top:12px;display:grid;gap:2px}
+/* responsive */
+@media(max-width:1180px){.menu{display:none}.burger{display:grid}
+ .menu.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:#040e28;padding:12px max(4vw,16px) 20px;border-bottom:1px solid var(--line)}
+ .menu.open .drop{position:static;box-shadow:none;margin:0 0 0 12px}
+ .prods{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.feat:nth-child(3){border:0;padding-left:0}}
+@media(max-width:1180px){.foot{grid-template-columns:minmax(0,1fr);justify-items:center}}
+@media(max-width:900px){.hero .wrap,.split,.why,.contact{grid-template-columns:minmax(0,1fr)}.hero .wrap{min-height:0}.scene{max-width:560px;margin:0 auto}.foot{grid-template-columns:minmax(0,1fr);justify-items:center}}
+@media(max-width:600px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{grid-template-columns:minmax(0,1fr)}.game .copy{max-width:100%}.game svg.mech{opacity:.35;width:100%}.wordmark{position:static;display:block;margin-top:18px}.feats{grid-template-columns:minmax(0,1fr)}.feat{border:0;padding:0}.row{grid-template-columns:minmax(0,1fr)}.help>svg{width:80px}.tools .btn{display:none}.logo b{font-size:18px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset=".45" stop-color="#1e7bff"/><stop offset="1" stop-color="#0a2a8a"/></linearGradient>
+ <linearGradient id="zs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3ea8"/><stop offset="1" stop-color="#03102f"/></linearGradient>
+ <symbol id="logoZ" viewBox="0 0 66 50"><path d="M6 4h56L28 38h32l-6 8H2l34-34H10z" fill="url(#zg)"/><path d="M6 4h56l-4 4H10z" fill="#9fe4ff" opacity=".6"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path d="M7 12.5l3.2 3L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#home" aria-label="Zephyr Consulting home"><svg><use href="#logoZ"/></svg><span><b>ZEPHYR</b><small>CONSULTING</small><i>A gentle breeze of wealth</i></span></a>
+  <ul class="menu" id="menu">
+   <li><a href="#home" class="on">Home</a></li>
+   <li><a href="#why">About</a></li>
+   <li><button aria-expanded="false">Services <svg class="ico" style="width:14px"><path d="M6 9l6 6 6-6"/></svg></button>
+    <ul class="drop"><li><a href="#services">IT Consulting</a></li><li><a href="#services">Custom Development</a></li><li><a href="#services">Workflow Automation</a></li><li><a href="#services">Ongoing Support</a></li></ul></li>
+   <li><button aria-expanded="false">Products <svg class="ico" style="width:14px"><path d="M6 9l6 6 6-6"/></svg></button>
+    <ul class="drop" id="pdrop"></ul></li>
+   <li><a href="#studio">Game Studio</a></li>
+   <li><a href="#services">Business Solutions</a></li>
+   <li><button aria-expanded="false">Support <svg class="ico" style="width:14px"><path d="M6 9l6 6 6-6"/></svg></button>
+    <ul class="drop"><li><a href="#help">Support Centre</a></li><li><a href="#contact">Log a ticket</a></li><li><a href="#contact">Licence help</a></li></ul></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="tools">
+   <button class="ib" id="sbtn" aria-label="Search"><svg class="ico"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+   <button class="ib" id="abtn" aria-label="Account"><svg class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+   <a class="btn p" href="#contact">Get Started <svg><use href="#arr"/></svg></a>
+   <button class="ib burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg class="ico"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap">
+  <div>
+   <h1>Technology That Moves Your Business <em>Forward.</em></h1>
+   <p>From intelligent software and digital products to tailored IT solutions, Zephyr Consulting helps individuals and businesses turn technology into practical results.</p>
+   <div class="ctas">
+    <a class="btn p" href="#products"><svg class="ico"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2M9 12l3 3M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/></svg>Explore Our Products <svg><use href="#arr"/></svg></a>
+    <a class="btn" href="#services"><svg class="ico"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Discover Our Services</a>
+    <a class="btn" href="#contact"><svg class="ico"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>Let's Work Together</a>
+   </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+   <svg viewBox="0 0 600 520">
+    <defs>
+     <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2fc9ff" stop-opacity=".8"/><stop offset="1" stop-color="#1e7bff" stop-opacity="0"/></radialGradient>
+     <linearGradient id="plat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3b7a"/><stop offset="1" stop-color="#050f2b"/></linearGradient>
+     <linearGradient id="pan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fff" stop-opacity=".45"/><stop offset="1" stop-color="#0a2a7a" stop-opacity=".15"/></linearGradient>
+    </defs>
+    <g fill="#0a2257" opacity=".75"><rect x="20" y="230" width="34" height="200"/><rect x="60" y="180" width="26" height="250"/><rect x="92" y="250" width="40" height="180"/><rect x="470" y="200" width="30" height="230"/><rect x="505" y="150" width="36" height="280"/><rect x="548" y="240" width="40" height="190"/></g>
+    <g fill="#5fb6ff" opacity=".5"><rect x="66" y="200" width="3" height="3"/><rect x="74" y="230" width="3" height="3"/><rect x="514" y="180" width="3" height="3"/><rect x="526" y="220" width="3" height="3"/><rect x="480" y="260" width="3" height="3"/></g>
+    <ellipse cx="300" cy="420" rx="250" ry="48" fill="url(#glow)" opacity=".5"/>
+    <ellipse cx="300" cy="418" rx="230" ry="40" fill="none" stroke="#2fc9ff" stroke-width="3" opacity=".9"/>
+    <ellipse cx="300" cy="400" rx="170" ry="30" fill="url(#plat)" stroke="#3aa0ff" stroke-width="2"/>
+    <rect x="130" y="390" width="340" height="12" fill="#081a45"/>
+    <ellipse cx="300" cy="388" rx="170" ry="30" fill="#0c2560" stroke="#5fd0ff" stroke-width="2"/>
+    <ellipse cx="300" cy="372" rx="130" ry="22" fill="url(#plat)" stroke="#3aa0ff" stroke-width="2"/>
+    <ellipse cx="300" cy="362" rx="130" ry="22" fill="#0e2c70" stroke="#7fdcff" stroke-width="2.5"/>
+    <ellipse cx="300" cy="362" rx="90" ry="14" fill="url(#glow)"/>
+    <ellipse cx="300" cy="200" rx="250" ry="70" fill="none" stroke="#2fc9ff" stroke-width="2" opacity=".55" transform="rotate(-14 300 200)"/>
+    <g class="zf">
+     <path d="M205 120h210l-6 34-122 150h120l-8 40H190l6-36 120-148H200z" fill="url(#zs)" transform="translate(16 14)"/>
+     <path d="M205 120h210l-6 34-122 150h120l-8 40H190l6-36 120-148H200z" fill="url(#zg)" stroke="#bdeeff" stroke-width="2"/>
+     <path d="M205 120h210l-3 16H202z" fill="#d4f4ff" opacity=".8"/>
+     <path d="M409 154L287 304h-30l140-164z" fill="#071a52" opacity=".55"/>
+    </g>
+    <g stroke="#5fc4ff" stroke-width="2" fill="url(#pan)">
+     <g transform="translate(70 50) skewY(-8)"><rect width="96" height="110" rx="8"/><path d="M30 64a14 14 0 0 1 4-28 18 18 0 0 1 34 6 11 11 0 0 1-2 22z" fill="none" stroke="#bfe9ff"/><rect x="42" y="62" width="14" height="12" rx="2" fill="none" stroke="#bfe9ff"/></g>
+     <g transform="translate(110 200) skewY(-8)"><rect width="88" height="90" rx="8"/><path d="M32 30L18 45l14 15M56 30l14 15-14 15M50 26l-12 38" fill="none" stroke="#bfe9ff" stroke-width="4"/></g>
+     <g transform="translate(450 40) skewY(8)"><rect width="84" height="110" rx="8"/><path d="M18 90V70M34 90V55M50 90V42M66 90V28" stroke="#bfe9ff" stroke-width="8"/></g>
+     <g transform="translate(410 190) skewY(8)"><rect width="96" height="116" rx="8"/><path d="M48 24l26 10v20c0 18-12 30-26 36-14-6-26-18-26-36V34z" fill="none" stroke="#bfe9ff" stroke-width="3"/><rect x="40" y="52" width="16" height="13" rx="2" fill="none" stroke="#bfe9ff" stroke-width="3"/></g>
+    </g>
+   </svg>
+  </div>
+  <a class="down" href="#products" aria-label="Scroll to products"><svg class="ico"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <svg class="arc" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q400 10 1200 40" fill="none" stroke="#2fc9ff" stroke-width="2" opacity=".7"/></svg>
+</section>
+
+<section class="band" id="products">
+ <div class="wrap">
+  <div class="eyebrow">OUR PRODUCTS</div>
+  <h2 class="sec-t"><b>Innovative Solutions</b> for a Smarter Tomorrow</h2>
+  <div class="prods" id="prods"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" id="services">
+ <div class="wrap split">
+  <div class="panel">
+   <div class="tag">OUR SERVICES</div>
+   <div class="svc">
+    <div><h2>Expert IT Services for Business Growth</h2><p>From consulting to custom development, we provide practical technology solutions that help you work smarter.</p><a class="btn p" href="#contact">Explore Services <svg><use href="#arr"/></svg></a></div>
+    <ul id="svcl"></ul>
+   </div>
+  </div>
+  <div class="panel game" id="studio">
+   <svg class="mech" viewBox="0 0 300 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs><linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a7dff"/><stop offset="1" stop-color="#0b1650"/></linearGradient></defs>
+    <path d="M40 40l40 30M260 30l-30 40M70 20l20 40" stroke="#a6b8ff" stroke-width="2" opacity=".5"/>
+    <path d="M70 260c0-70 30-110 80-118 50 8 80 48 80 118z" fill="url(#arm)"/>
+    <path d="M150 40c40 0 62 30 62 66 0 22-10 40-26 50h-72c-16-10-26-28-26-50 0-36 22-66 62-66z" fill="url(#arm)" stroke="#8fb4ff" stroke-width="2"/>
+    <path d="M104 96h92l-10 22h-72z" fill="#2fc9ff"/><path d="M104 96h92l-4 8h-84z" fill="#d4f4ff"/>
+    <path d="M150 40v40" stroke="#8fb4ff" stroke-width="3"/>
+    <path d="M200 170l50 20-10 70h-30zM100 170l-50 20 10 70h30z" fill="#16286e" stroke="#5f86ff" stroke-width="2"/>
+   </svg>
+   <div class="copy"><div class="tag">GAME STUDIO</div><h2>Step Into Our Game World</h2><p>Discover ECHOLOCK and our growing collection of games.</p><button class="btn v" data-p="echolock">Visit Game Studio <svg><use href="#arr"/></svg></button></div>
+   <div class="wordmark">ECHOLOCK</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" id="why">
+ <div class="wrap why">
+  <div>
+   <div class="tag">WHY CHOOSE ZEPHYR</div>
+   <h2>Innovation. Support. Results.</h2>
+   <div class="feats" id="feats"></div>
+  </div>
+  <div class="panel help" id="help">
+   <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 70a40 40 0 0 1 80 0" fill="none" stroke="#3a7dff" stroke-width="7"/><rect x="10" y="62" width="22" height="38" rx="9" fill="#1a3b8a" stroke="#5fc4ff" stroke-width="2"/><rect x="88" y="62" width="22" height="38" rx="9" fill="#1a3b8a" stroke="#5fc4ff" stroke-width="2"/><path d="M99 100c0 10-14 14-30 14" fill="none" stroke="#5fc4ff" stroke-width="3"/><circle cx="66" cy="114" r="4" fill="#2fc9ff"/></svg>
+   <div><h3>Need Help?</h3><p>Our support team is here to assist you.</p><a class="btn p" href="#contact">Visit Support Centre <svg><use href="#arr"/></svg></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="contact" style="background:linear-gradient(180deg,transparent,rgba(30,123,255,.08))">
+ <div class="wrap contact">
+  <div>
+   <div class="tag">CONTACT</div>
+   <h2>Let's build something that works for you.</h2>
+   <p style="color:#c4d3ef">Tell us what you need — a product question, a custom build, or support with a licence — and we'll get back to you within one business day.</p>
+   <dl><div><dt>Email</dt><dd>info@zephyrconsulting.co.za</dd></div><div><dt>Website</dt><dd>zephyrconsulting.co.za</dd></div><div><dt>Hours</dt><dd>Mon – Fri, 08:00 – 17:00 SAST</dd></div></dl>
+  </div>
+  <div class="panel">
+   <form id="cform">
+    <div class="row"><label>Full name<input name="n" required autocomplete="name"></label><label>Email<input name="e" type="email" required autocomplete="email"></label></div>
+    <label>I'm interested in<select name="t" id="topic"><option>General enquiry</option><option>IT Consulting</option><option>Custom Development</option><option>Support</option></select></label>
+    <label>Message<textarea name="m" rows="4" required></textarea></label>
+    <button class="btn p" type="submit" style="justify-self:start">Send message <svg><use href="#arr"/></svg></button>
+    <div class="ok" id="ok" role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <a class="logo" href="#home"><svg><use href="#logoZ"/></svg><span><b>ZEPHYR</b><small>CONSULTING</small><i>A gentle breeze of wealth</i></span></a>
+  <nav class="links" aria-label="Footer">
+   <p><a href="#home">Home</a><a href="#why">About</a><a href="#services">Services</a><a href="#products">Products</a><a href="#studio">Game Studio</a><a href="#services">Business Solutions</a><a href="#help">Support</a><a href="#contact">Contact</a></p>
+   <p class="sm"><a href="#contact">Privacy Policy</a><a href="#contact">Terms &amp; Conditions</a><a href="#contact">Refund Policy</a><a href="#contact">Subscription Terms</a><a href="#contact">Product Licence Terms</a></p>
+  </nav>
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center">
+   <div><div style="font-size:13px;margin-bottom:4px">Follow Us</div><div class="soc">
+    <a href="https://youtube.com" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="#dfe8ff"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17 5 12 5 12 5s-5 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.8 1.8 12 1.8 12s0 2.2.2 3.8c.2 1.6 1 2.6 2.6 2.8C7 19 12 19 12 19s5 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.6.2-3.8.2-3.8s0-2.2-.2-3.8zM10 15V9l5 3z"/></svg></a>
+    <a href="https://facebook.com" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="#dfe8ff"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.6 2.1 15.5 2 14.3 2 11.8 2 10 3.6 10 6.4V8H7.5v3.3H10V22h4V11.3h2.8L17.2 8z"/></svg></a>
+    <a href="https://x.com" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="#dfe8ff"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+    <a href="https://linkedin.com" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="#dfe8ff"><path d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 8.5h3V21H3zM9 8.5h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.3 4.2 5.4V21h-3v-6.5c0-1.6 0-3.5-2.1-3.5s-2.4 1.6-2.4 3.4V21H9z"/></svg></a>
+   </div></div>
+   <div class="flag"><svg width="28" height="19" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#002395"/><rect width="30" height="10" fill="#de3831"/><path d="M0 0l12 10L0 20z" fill="#fff"/><path d="M0 2.4L9.2 10 0 17.6z" fill="#ffb612"/><path d="M0 4l7.3 6L0 16z" fill="#000"/><path d="M12 10L0 0h4l11 7.6H30v4.8H15L4 20H0z" fill="#fff"/><path d="M0 1.4L13 10 0 18.6V16l9.3-6L0 4zM2 0l13.6 8.8H30v2.4H15.6L2 20z" fill="#007a4d"/></svg>South Africa</div>
+  </div>
+ </div>
+ <div class="wrap legal"><span>© 2026 Zephyr Consulting (Pty) Ltd. All rights reserved.</span><b>Your Business. Our Support.</b></div>
+</footer>
+
+<div class="ov" id="pov" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="dlg"><button class="ib x" data-close aria-label="Close"><svg class="ico"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="pbody"></div></div></div>
+<div class="ov" id="sov" role="dialog" aria-modal="true" aria-label="Search"><div class="dlg"><button class="ib x" data-close aria-label="Close"><svg class="ico"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>Search</h3><input id="q" type="search" placeholder="Products, services, support…" style="width:100%"><div class="res" id="res"></div></div></div>
+<div class="ov" id="aov" role="dialog" aria-modal="true" aria-label="Sign in"><div class="dlg"><button class="ib x" data-close aria-label="Close"><svg class="ico"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>Customer portal</h3><p style="color:var(--mut)">Sign in to manage your products, licences and downloads.</p><form id="lform"><label>Email<input type="email" required autocomplete="email"></label><label>Password<input type="password" required autocomplete="current-password"></label><button class="btn p" type="submit">Sign in</button><div class="ok" id="lok" role="status">Customer accounts are coming soon. For now, please use the contact form and we'll help you directly.</div></form></div></div>
+
+<script>
+{
+const P=[
+ {id:'safespace',n:'SafeSpace',t:'One press. Five seconds. Help on the way.',c:['#5fd0ff','#1e7bff'],ic:'<path d="M27 6l17 6v12c0 12-8 20-17 24-9-4-17-12-17-24V12z"/><path d="M27 17l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z" fill="#fff" stroke="none"/>',d:'A personal safety app built for South Africa. Trigger an alert in seconds and your trusted contacts get your location straight away.',f:['One-tap emergency alert','Scheduled safety check-ins','Live location sharing with trusted contacts']},
+ {id:'shiftmate',n:'ShiftMate SA',t:'Track. Calculate. Know your pay.',c:['#5fd0ff','#1e7bff'],ic:'<rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 18h32M16 6v8M32 6v8"/><circle cx="38" cy="38" r="9" fill="#06122e"/><path d="M38 33v5l3 2"/>',d:'Shift tracking for South African workers. Log your hours and see estimated earnings, including overtime and public holidays.',f:['Fast shift logging','Estimated earnings in ZAR','Pro: R39.99/month or R299.99/year']},
+ {id:'docuflow',n:'DocuFlow AI',t:'Work smarter with AI-powered documents.',c:['#5fd0ff','#1e7bff'],ic:'<path d="M12 6h20l10 10v30H12z"/><path d="M32 6v10h10M18 24h16M18 31h12"/><circle cx="38" cy="40" r="8" fill="#06122e"/><path d="M35 43l3-7 3 7M36 41h4"/>',d:'Draft, summarise and organise business documents with AI assistance.',f:['Smart templates','Summaries in seconds','Export to PDF and Word']},
+ {id:'cvforge',n:'CVForge',t:'Create standout CVs with ease.',c:['#c39bff','#7b3cff'],ic:'<path d="M12 6h20l10 10v30H12z"/><path d="M32 6v10h10"/><text x="27" y="36" font-size="13" font-weight="800" text-anchor="middle" fill="#fff" stroke="none" font-family="Exo 2">CV</text>',d:'Modern, level-based CV templates. Edit your details any time and download a polished PDF.',f:['Templates for every career stage','Fully editable information','R15 once-off to save and download your PDF']},
+ {id:'echolock',n:'ECHOLOCK',t:'Play. Solve. Escape.',c:['#5fd0ff','#1e7bff'],ic:'<path d="M14 18h26a8 8 0 0 1 8 8l-2 12a5 5 0 0 1-9 2l-3-5H20l-3 5a5 5 0 0 1-9-2L6 26a8 8 0 0 1 8-8z"/><path d="M16 25v8M12 29h8"/><circle cx="35" cy="27" r="2" fill="#fff"/><circle cx="39" cy="31" r="2" fill="#fff"/>',d:'Two timelines. One escape. A sci-fi puzzle game where your actions in one timeline unlock the other.',f:['Dual-timeline puzzle mechanics','Plays in your browser','More games coming from Zephyr Game Studio']},
+ {id:'fieldnotes',n:'Fieldnotes',t:'Capture. Organise. Remember.',c:['#ffd27a','#f5a623'],ic:'<rect x="12" y="8" width="28" height="38" rx="3"/><path d="M18 18h16M18 25h16M18 32h10"/><path d="M40 12v30" stroke-width="5"/>',d:'Quick notes that stay organised — capture ideas on the go and find them when you need them.',f:['Fast capture','Tags and folders','Search everything']}
+];
+const S=['IT Consulting','Custom Development','Business Software','Workflow Automation','Digital Transformation','Ongoing Support'];
+const F=[
+ ['Cutting-Edge Technology','Modern solutions for modern business.','<path d="M19 3L7 19h8l-2 12 12-16h-8z" fill="currentColor" stroke="none"/>'],
+ ['Secure &amp; Reliable','Your data and business, our priority.','<path d="M17 3l11 4v8c0 8-5 13-11 16C11 28 6 23 6 15V7z"/><path d="M12 16l4 4 6-7"/>'],
+ ['Dedicated Support','Real people, real support.','<path d="M6 20v-3a11 11 0 0 1 22 0v3"/><rect x="4" y="19" width="6" height="9" rx="2"/><rect x="24" y="19" width="6" height="9" rx="2"/>'],
+ ['Scalable Solutions','Grow at your own pace.','<path d="M6 30V22M13 30V17M20 30V12M27 30V6"/>']
+];
+const $=s=>document.querySelector(s);
+const icon=(p)=>`<svg viewBox="0 0 54 54" fill="none" stroke="url(#g-${p.id})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g-${p.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c[0]}"/><stop offset="1" stop-color="${p.c[1]}"/></linearGradient></defs>${p.ic}</svg>`;
+$('#prods').innerHTML=P.map(p=>`<article class="pc">${icon(p)}<h3>${p.n}</h3><p>${p.t}</p><button data-p="${p.id}">Learn More <svg width="16" height="16"><use href="#arr"/></svg></button></article>`).join('');
+$('#pdrop').innerHTML=P.map(p=>`<li><a href="#products" data-p="${p.id}">${p.n}</a></li>`).join('');
+$('#svcl').innerHTML=S.map(s=>`<li><svg width="22" height="22"><use href="#chk"/></svg>${s}</li>`).join('');
+$('#feats').innerHTML=F.map(f=>`<div class="feat"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${f[2]}</svg><div><b>${f[0]}</b><span>${f[1]}</span></div></div>`).join('');
+
+let last=null;
+const open=(o)=>{last=document.activeElement;o.classList.add('show');const f=o.querySelector('input,button');f&&f.focus()};
+const close=()=>{document.querySelectorAll('.ov.show').forEach(o=>o.classList.remove('show'));last&&last.focus()};
+const showP=(id)=>{const p=P.find(x=>x.id===id);if(!p)return;
+ $('#pbody').innerHTML=`${icon(p)}<h3 id="pt">${p.n}</h3><p style="color:var(--cyan);margin:0 0 10px">${p.t}</p><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn p" href="#contact" data-close data-topic="${p.n}">Get ${p.n} <svg><use href="#arr"/></svg></a>`;
+ open($('#pov'))};
+document.addEventListener('click',e=>{
+ const pb=e.target.closest('[data-p]');if(pb){e.preventDefault();closeMenu();showP(pb.dataset.p);return}
+ const c=e.target.closest('[data-close]');if(c){const t=c.dataset.topic;close();if(t)setTopic(t);return}
+ if(e.target.classList.contains('ov'))close();
+ const dd=e.target.closest('.menu>li>button');
+ document.querySelectorAll('.menu>li.open').forEach(li=>{if(!dd||li!==dd.parentElement){li.classList.remove('open');li.firstElementChild.setAttribute('aria-expanded','false')}});
+ if(dd){const li=dd.parentElement;const on=li.classList.toggle('open');dd.setAttribute('aria-expanded',on)}
+ if(e.target.closest('.menu a:not([data-p])'))closeMenu();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();closeMenu()}});
+const setTopic=(t)=>{const s=$('#topic');if(![...s.options].some(o=>o.text===t))s.add(new Option(t));s.value=t};
+const menu=$('#menu'),bg=$('#burger');
+function closeMenu(){menu.classList.remove('open');bg.setAttribute('aria-expanded','false')}
+bg.addEventListener('click',()=>{const on=menu.classList.toggle('open');bg.setAttribute('aria-expanded',on)});
+$('#sbtn').addEventListener('click',()=>{open($('#sov'));render('')});
+$('#abtn').addEventListener('click',()=>open($('#aov')));
+const IDX=[...P.map(p=>({n:p.n,s:p.t,p:p.id})),...S.map(s=>({n:s,s:'Service',h:'#services'})),{n:'Game Studio',s:'ECHOLOCK and more',h:'#studio'},{n:'Support Centre',s:'Get help',h:'#help'},{n:'Contact',s:'Talk to us',h:'#contact'}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(q){q=q.trim().toLowerCase();const r=IDX.filter(i=>!q||(i.n+' '+i.s).toLowerCase().includes(q));
+ $('#res').innerHTML=r.length?r.map(i=>i.p?`<a href="#products" data-p="${i.p}"><b>${i.n}</b> <span style="color:var(--mut)">— ${i.s}</span></a>`:`<a href="${i.h}" data-close><b>${i.n}</b> <span style="color:var(--mut)">— ${i.s}</span></a>`).join(''):`<p style="color:var(--mut)">No results for “${esc(q)}”.</p>`}
+$('#q').addEventListener('input',e=>render(e.target.value));
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const n=e.target.n.value.trim().split(' ')[0];const ok=$('#ok');ok.textContent=`Thanks, ${n}. This demo form isn't connected to an inbox yet — once it's live, messages will go to info@zephyrconsulting.co.za.`;ok.style.display='block';e.target.reset()});
+$('#lform').addEventListener('submit',e=>{e.preventDefault();$('#lok').style.display='block'});
+const links=[...document.querySelectorAll('.menu>li>a')];
+const secs=['home','products','services','studio','why','contact'].map(id=>document.getElementById(id));
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+}
+</script>
+</body>
+</html>
