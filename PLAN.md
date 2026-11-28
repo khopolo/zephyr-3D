@@ -59,15 +59,18 @@ What's missing: the 3D, real pages per product/service, a working contact form, 
 - [x] Fallbacks: the original SVG scene shows until WebGL is ready (and stays if WebGL is missing). Respects
       `prefers-reduced-motion`. Pauses when off-screen or the tab is hidden.
 
-### Phase 1 — 3D polish
-- Match the mockup more closely: glassy panels with icon glyphs, light shafts, reflective floor, skyline windows
-- Scroll choreography: the Z turns and the camera eases toward the products as you scroll
-- Optional: replace the procedural Z with a modelled GLB (Blender), Draco-compressed, under 300 KB
-- Performance budget: 3D chunk under 200 KB gz, 60 fps on a mid-range Android, DPR capped at 2,
-  auto-downgrade (no bloom) on weak GPUs
-- Small 3D accents elsewhere: ECHOLOCK mech in the Game Studio panel, tilt-on-hover product cards
-- Fix nav crowding between 1180 and 1500px (inherited from v0: "Business Solutions" and "Support" run together). Use tighter
-  spacing or move the hamburger breakpoint up.
+### Phase 1 — 3D polish (in progress, branch `phase-1-3d-polish`)
+- [x] Match the mockup more closely: light column, glowing floor grid, skyline with instanced lit windows and glowing roof edges
+- [x] Scroll choreography: as the hero scrolls away, the Z turns, the panels spread out, and the camera rises and pulls back
+- [x] Adaptive quality: weak devices start without bloom at DPR 1.25. If frame times average below ~40 fps,
+      bloom drops first, then resolution
+- [x] Fix: the animation no longer jumps when the hero scrolls back into view (time only advances while running)
+- [x] Tilt-on-hover product cards with a glare highlight (fine pointers only, respects reduced motion)
+- [x] Fix nav crowding: wider header container, tighter items, "Get Started" hidden from 1241 to 1499px, hamburger at 1240px or below
+- [ ] Brand decision: the new wasp logo vs the chrome Z (affects the hero model and palette)
+- [ ] Optional: replace the procedural Z with a modelled GLB (Blender), Draco-compressed, under 300 KB
+- [ ] ECHOLOCK 3D accent in the Game Studio panel (waiting on real key art)
+- [ ] Measure on a real mid-range Android (target 60 fps)
 
 ### Phase 2 — Pages and content
 - Content collections for products, services and legal text

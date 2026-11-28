@@ -124,9 +124,16 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#030a1
 .res a{display:block;padding:10px 12px;border-radius:10px}.res a:hover{background:rgba(30,123,255,.18)}
 .res{margin-top:12px;display:grid;gap:2px}
 /* responsive */
-@media(max-width:1180px){.menu{display:none}.burger{display:grid}
+/* Nav sizing (Phase 1). The 8 menu items need ~780px, so the header gets a wider container than the page,
+   tighter item padding, and "Get Started" (same target as Contact) hides until the nav has room. */
+header .wrap{max-width:1440px}
+.menu>li>a,.menu>li>button{padding:8px 9px}
+@media(min-width:1241px) and (max-width:1499px){.tools .btn{display:none}}
+@media(max-width:1240px){.menu{display:none}.burger{display:grid}
  .menu.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:#040e28;padding:12px max(4vw,16px) 20px;border-bottom:1px solid var(--line)}
- .menu.open .drop{position:static;box-shadow:none;margin:0 0 0 12px}
+ .menu.open>li>a,.menu.open>li>button{padding:12px}
+ .menu.open .drop{position:static;box-shadow:none;margin:0 0 0 12px}}
+@media(max-width:1180px){
  .prods{grid-template-columns:repeat(3,minmax(0,1fr))}
  .feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.feat:nth-child(3){border:0;padding-left:0}}
 @media(max-width:1180px){.foot{grid-template-columns:minmax(0,1fr);justify-items:center}}
@@ -140,3 +147,10 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#030a1
 .scene svg{transition:opacity .6s ease}
 .scene.gl svg{opacity:0}
 @media(max-width:900px){.scene canvas{inset:-4%;width:108%;height:108%}}
+/* Product cards: 3D tilt + glare on hover (driven by ui.js; only for fine pointers without reduced motion) */
+.pc{position:relative;transform-style:preserve-3d}
+.pc.tilt{transition:transform .12s ease-out,border-color .25s,box-shadow .25s;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.pc.tilt>svg{transform:translateZ(30px)}
+.pc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+ background:radial-gradient(220px circle at var(--gx,50%) var(--gy,50%),rgba(127,220,255,.18),transparent 60%)}
+.pc.tilt::after{opacity:1}

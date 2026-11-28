@@ -88,6 +88,22 @@ $('#cform')?.addEventListener('submit', (e) => {
   e.target.reset();
 });
 
+// ---- product card tilt (fine pointer + motion allowed) ----
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.pc').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--ry', `${(px - 0.5) * 14}deg`);
+      card.style.setProperty('--rx', `${(0.5 - py) * 12}deg`);
+      card.style.setProperty('--gx', `${px * 100}%`);
+      card.style.setProperty('--gy', `${py * 100}%`);
+      card.classList.add('tilt');
+    });
+    card.addEventListener('pointerleave', () => card.classList.remove('tilt'));
+  });
+}
+
 // ---- active nav link ----
 const links = [...document.querySelectorAll('.menu>li>a')];
 const secs = ['home', 'products', 'services', 'studio', 'why', 'contact'].map((id) => document.getElementById(id)).filter(Boolean);
