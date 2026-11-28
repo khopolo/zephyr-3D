@@ -1,6 +1,6 @@
 # Zephyr 3D
 
-The **Zephyr Consulting** website (zephyrconsulting.co.za). It is built with Astro, and the hero is a real-time Three.js scene.
+The **Zephyr Consulting** website (zephyrconsulting.co.za), *"A gentle breeze of Wealth"*. It is built with Astro, and the hero is a real-time Three.js scene: the golden wasp from the Zephyr logo hovers over a lit pedestal while ants walk the orbit ring.
 
 See **[PLAN.md](PLAN.md)** for the full build plan and roadmap.
 

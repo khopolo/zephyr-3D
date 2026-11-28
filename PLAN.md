@@ -8,13 +8,21 @@ feature is a real-time **3D hero**: a chrome "Z" floating on a lit pedestal, wit
 
 ## 1. What we start from
 
-The v0 prototype already settles the brand and layout, so we keep them as they are:
+The v0 prototype settled the layout and content. The brand was **rebranded to gold on 2026-11-28**, after the official
+logo (`src/assets/zephyr-logo.png`: a golden wasp among ants, *"A gentle breeze of Wealth"*):
 
-| Area | Decided in v0 |
+| Area | Current brand |
 |---|---|
-| Voice | Confident, futuristic South African tech studio. Tagline: *"A gentle breeze of wealth"* |
-| Colour | Midnight `#030a1f`, electric blue `#1e7bff`, cyan `#2fc9ff`, violet `#7b3cff` (Game Studio) |
-| Type | Exo 2 (400–800, italic 800) |
+| Voice | Confident South African tech studio with a premium, crafted feel. Tagline: *"A gentle breeze of Wealth"* |
+| Colour | Warm black `#0b0906`, gold `#e0a91b` / `#f5c84c`, cream ink `#f3ead8`, logo parchment `#d6c5aa`. Violet `#7b3cff` stays for the Game Studio. |
+| Type | Cormorant Garamond (headings), Great Vibes (script accents such as "Zephyr" and "Forward."), Inter (body) |
+| Mark | Wasp SVG symbol (`#wasp`) for the header, footer and favicon. The full logo artwork sits on the parchment "Why Zephyr" band. |
+| 3D hero | A golden wasp (procedural Three.js) hovering over a gold pedestal, wings beating, with ants walking the orbit ring |
+
+The original blue look is kept for reference in `reference/`.
+
+| Area | Decided in v0 (kept) |
+|---|---|
 | Sections | Nav → Hero → Products (6) → Services + Game Studio → Why Zephyr + Help → Contact → Footer |
 | Products | SafeSpace, ShiftMate SA, DocuFlow AI, CVForge, ECHOLOCK, Fieldnotes |
 | Behaviour | Product modals, site search, dropdown nav, mobile menu, contact form (demo), portal sign-in (stub) |
@@ -67,8 +75,10 @@ What's missing: the 3D, real pages per product/service, a working contact form, 
 - [x] Fix: the animation no longer jumps when the hero scrolls back into view (time only advances while running)
 - [x] Tilt-on-hover product cards with a glare highlight (fine pointers only, respects reduced motion)
 - [x] Fix nav crowding: wider header container, tighter items, "Get Started" hidden from 1241 to 1499px, hamburger at 1240px or below
-- [ ] Brand decision: the new wasp logo vs the chrome Z (affects the hero model and palette)
-- [ ] Optional: replace the procedural Z with a modelled GLB (Blender), Draco-compressed, under 300 KB
+- [x] Brand decision: **full gold rebrand** to the wasp logo (palette, type, logo lockup, parchment band,
+      OG image, favicon), and the 3D hero became a golden wasp with ants walking the orbit ring
+- [ ] Get a vector (SVG) version of the logo from the designer. The current PNG has a baked-in parchment background.
+- [ ] Optional: replace the procedural wasp with a modelled GLB (Blender), Draco-compressed, under 300 KB
 - [ ] ECHOLOCK 3D accent in the Game Studio panel (waiting on real key art)
 - [ ] Measure on a real mid-range Android (target 60 fps)
 
