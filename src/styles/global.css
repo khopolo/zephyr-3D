@@ -187,4 +187,14 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.005em}
  -webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent);mask-image:radial-gradient(closest-side,#000 80%,transparent)}
 .why{grid-template-columns:minmax(0,.8fr) minmax(0,1.9fr) minmax(0,1fr);align-items:center}
 @media(max-width:1180px){.why{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.why>.help{grid-column:1/-1}}
-@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}.brand-art{max-width:260px}}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}.brand-art{max-width:260px}}/* Fixes after first gold render */
+.logo .wm{display:flex;flex-direction:column;justify-content:center}
+.logo .wm b{font-size:30px;line-height:1.05;padding-top:2px}
+.logo .wm small{font-size:11px;line-height:1.2}
+.logo .wm i{font-size:12px;line-height:1.2}
+.band.parch .feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px}
+.band.parch .feat{border:0;padding:0}
+.band.parch .panel{color:var(--ink)}
+.band.parch .help{flex-direction:column;text-align:center;justify-content:center}
+.band.parch .help>svg{width:96px}
+@media(max-width:600px){.band.parch .feats{grid-template-columns:minmax(0,1fr)}}
