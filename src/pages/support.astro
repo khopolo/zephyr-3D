@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact } from '../data/site.js';
+const faqs = [
+  ['How quickly will you respond?', 'We reply to every message within one business day (Mon – Fri, 08:00 – 17:00 SAST).'],
+  ['I paid for a product but can’t access it.', 'Send us the email address you used to pay and the product name through the ticket form, and we’ll restore access.'],
+  ['How do I move my licence to a new device?', 'Log a licence-help ticket with your old and new device details and we’ll transfer it for you.'],
+  ['Can I get a refund?', 'Yes, within the terms of our refund policy. Log a ticket with your order details.'],
+  ['Do you support businesses outside South Africa?', 'Yes. Most of our work is remote, so we can help wherever you are.'],
+];
+---
+<Base title="Support — Zephyr Consulting" description="Get help with Zephyr Consulting products and services: FAQs, support tickets and licence help.">
+  <PageHero eyebrow="SUPPORT CENTRE" title="How can we help?"
+    intro="Answers to common questions, or talk to a real person on our support team."
+    crumbs={[{ href: '', label: 'Support' }]} />
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap support">
+      <div>
+        <h2 class="cat-h" id="faq">Frequently asked questions</h2>
+        <div class="faq">{faqs.map(([q, a]) => <details class="panel"><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </div>
+      <div class="support-side">
+        <div class="panel help-card" id="ticket">
+          <div class="tag">LOG A TICKET</div>
+          <h3>Something not working?</h3>
+          <p>Tell us what happened and which product you’re using.</p>
+          <a class="btn p" href="/support/ticket/">Log a ticket <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        </div>
+        <div class="panel help-card" id="licence">
+          <div class="tag">LICENCE HELP</div>
+          <h3>Licences & purchases</h3>
+          <p>Transfers, restores and purchase questions.</p>
+          <a class="btn" href="/support/ticket/?type=licence">Get licence help</a>
+        </div>
+        <p class="fine">Tickets need a free Zephyr account so we can keep you updated. <a href="/login/#signup">Create one</a>.</p>
+        <p class="fine">Or email <a href={`mailto:${contact.email}`}>{contact.email}</a> · {contact.hours}</p>
+      </div>
+    </div>
+  </section>
+</Base>

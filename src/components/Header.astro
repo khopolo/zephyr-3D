@@ -1,34 +1,43 @@
 ---
-import { products } from '../data/site.js';
+// Main navigation. Products/Services dropdowns are generated from the catalogue; the active tab comes from the URL.
+import Logo from './Logo.astro';
+import { getProducts, getServices, itemHref } from '../lib/catalog';
+
+const products = await getProducts();
+const services = await getServices();
+const path = Astro.url.pathname;
+const on = (prefix: string) => (prefix === '/' ? path === '/' : path.startsWith(prefix));
 const chev = '<svg class="ico" style="width:14px" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 ---
 <header>
   <div class="wrap nav">
-    <a class="logo" href="/#home" aria-label="Zephyr Consulting home"><svg aria-hidden="true"><use href="#logoZ"/></svg><span><b>ZEPHYR</b><small>CONSULTING</small><i>A gentle breeze of wealth</i></span></a>
+    <Logo />
     <ul class="menu" id="menu">
-      <li><a href="/#home" class="on">Home</a></li>
-      <li><a href="/#why">About</a></li>
-      <li><button aria-expanded="false">Services <Fragment set:html={chev} /></button>
+      <li><a href="/" class:list={{ on: on('/') }} aria-current={on('/') ? 'page' : undefined}>Home</a></li>
+      <li><a href="/about/" class:list={{ on: on('/about') }}>About</a></li>
+      <li class:list={{ cur: on('/services') }}><button aria-expanded="false">Services <Fragment set:html={chev} /></button>
         <ul class="drop">
-          <li><a href="/#services">IT Consulting</a></li><li><a href="/#services">Custom Development</a></li>
-          <li><a href="/#services">Workflow Automation</a></li><li><a href="/#services">Ongoing Support</a></li>
+          {services.map((s) => <li><a href={itemHref(s)}>{s.name}</a></li>)}
+          <li class="all"><a href="/services/">All services →</a></li>
         </ul></li>
-      <li><button aria-expanded="false">Products <Fragment set:html={chev} /></button>
+      <li class:list={{ cur: on('/products') }}><button aria-expanded="false">Products <Fragment set:html={chev} /></button>
         <ul class="drop">
-          {products.map((p) => <li><a href="/#products" data-p={p.id}>{p.n}</a></li>)}
+          {products.map((p) => <li><a href={itemHref(p)}>{p.name}</a></li>)}
+          <li class="all"><a href="/products/">All products →</a></li>
         </ul></li>
-      <li><a href="/#studio">Game Studio</a></li>
-      <li><a href="/#services">Business Solutions</a></li>
-      <li><button aria-expanded="false">Support <Fragment set:html={chev} /></button>
+      <li><a href="/game-studio/" class:list={{ on: on('/game-studio') }}>Game Studio</a></li>
+      <li><a href="/business-solutions/" class:list={{ on: on('/business-solutions') }}>Business Solutions</a></li>
+      <li class:list={{ cur: on('/support') }}><button aria-expanded="false">Support <Fragment set:html={chev} /></button>
         <ul class="drop">
-          <li><a href="/#help">Support Centre</a></li><li><a href="/#contact">Log a ticket</a></li><li><a href="/#contact">Licence help</a></li>
+          <li><a href="/support/">Support Centre</a></li><li><a href="/support/#faq">FAQs</a></li>
+          <li><a href="/support/ticket/">Log a ticket</a></li><li><a href="/support/ticket/?type=licence">Licence help</a></li>
         </ul></li>
-      <li><a href="/#contact">Contact</a></li>
+      <li><a href="/contact/" class:list={{ on: on('/contact') }}>Contact</a></li>
     </ul>
     <div class="tools">
       <button class="ib" id="sbtn" aria-label="Search"><svg class="ico" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-      <button class="ib" id="abtn" aria-label="Account"><svg class="ico" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
-      <a class="btn p" href="/#contact">Get Started <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      <a class="ib" id="abtn" href="/login/" aria-label="Sign in or create an account"><svg class="ico" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="btn p" href="/contact/">Get Started <svg aria-hidden="true"><use href="#arr"/></svg></a>
       <button class="ib burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="ico" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>

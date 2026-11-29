@@ -1,0 +1,13 @@
+---
+import type { CatalogItem } from '../lib/catalog';
+import { itemHref } from '../lib/catalog';
+import ItemIcon from './ItemIcon.astro';
+interface Props { item: CatalogItem; uid?: string }
+const { item, uid } = Astro.props;
+---
+<a class="pc" href={itemHref(item)}>
+  <ItemIcon item={item} uid={uid} />
+  <h3>{item.name}</h3>
+  {item.tagline && <p>{item.tagline}</p>}
+  <span class="more">Learn More <svg width="16" height="16" aria-hidden="true"><use href="#arr"/></svg></span>
+</a>

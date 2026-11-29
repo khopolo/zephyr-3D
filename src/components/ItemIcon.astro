@@ -1,0 +1,10 @@
+---
+// Item visual: uploaded image if set, otherwise a built-in gradient icon.
+import type { CatalogItem } from '../lib/catalog';
+import { iconSvg } from '../data/icons.js';
+interface Props { item: CatalogItem; uid?: string; size?: number }
+const { item, uid = `${item.kind}-${item.slug}`, size = 54 } = Astro.props;
+---
+{item.image_url
+  ? <img class="item-img" src={item.image_url} alt="" width={size} height={size} loading="lazy" decoding="async" style={`width:${size}px;height:${size}px`} />
+  : <span class="item-ico" style={`width:${size}px;height:${size}px`} set:html={iconSvg(item.icon, item.accent, uid)} />}

@@ -8,13 +8,21 @@ feature is a real-time **3D hero**: a chrome "Z" floating on a lit pedestal, wit
 
 ## 1. What we start from
 
-The v0 prototype already settles the brand and layout, so we keep them as they are:
+The v0 prototype settled the layout and content. The brand was **rebranded to gold on 2026-11-28**, after the official
+logo (`src/assets/zephyr-logo.png`: a golden wasp among ants, *"A gentle breeze of Wealth"*):
 
-| Area | Decided in v0 |
+| Area | Current brand |
 |---|---|
-| Voice | Confident, futuristic South African tech studio. Tagline: *"A gentle breeze of wealth"* |
-| Colour | Midnight `#030a1f`, electric blue `#1e7bff`, cyan `#2fc9ff`, violet `#7b3cff` (Game Studio) |
-| Type | Exo 2 (400–800, italic 800) |
+| Voice | Confident South African tech studio with a premium, crafted feel. Tagline: *"A gentle breeze of Wealth"* |
+| Colour | Warm black `#0b0906`, gold `#e0a91b` / `#f5c84c`, cream ink `#f3ead8`, logo parchment `#d6c5aa`. Violet `#7b3cff` stays for the Game Studio. |
+| Type | Cormorant Garamond (headings), Great Vibes (script accents such as "Zephyr" and "Forward."), Inter (body) |
+| Mark | Wasp SVG symbol (`#wasp`) for the header, footer and favicon. The full logo artwork sits on the parchment "Why Zephyr" band. |
+| 3D hero | A golden wasp (procedural Three.js) hovering over a gold pedestal, wings beating, with ants walking the orbit ring |
+
+The original blue look is kept for reference in `reference/`.
+
+| Area | Decided in v0 (kept) |
+|---|---|
 | Sections | Nav → Hero → Products (6) → Services + Game Studio → Why Zephyr + Help → Contact → Footer |
 | Products | SafeSpace, ShiftMate SA, DocuFlow AI, CVForge, ECHOLOCK, Fieldnotes |
 | Behaviour | Product modals, site search, dropdown nav, mobile menu, contact form (demo), portal sign-in (stub) |
@@ -59,17 +67,34 @@ What's missing: the 3D, real pages per product/service, a working contact form, 
 - [x] Fallbacks: the original SVG scene shows until WebGL is ready (and stays if WebGL is missing). Respects
       `prefers-reduced-motion`. Pauses when off-screen or the tab is hidden.
 
-### Phase 1 — 3D polish
-- Match the mockup more closely: glassy panels with icon glyphs, light shafts, reflective floor, skyline windows
-- Scroll choreography: the Z turns and the camera eases toward the products as you scroll
-- Optional: replace the procedural Z with a modelled GLB (Blender), Draco-compressed, under 300 KB
-- Performance budget: 3D chunk under 200 KB gz, 60 fps on a mid-range Android, DPR capped at 2,
-  auto-downgrade (no bloom) on weak GPUs
-- Small 3D accents elsewhere: ECHOLOCK mech in the Game Studio panel, tilt-on-hover product cards
-- Fix nav crowding between 1180 and 1500px (inherited from v0: "Business Solutions" and "Support" run together). Use tighter
-  spacing or move the hamburger breakpoint up.
+### Phase 1 — 3D polish (in progress, branch `phase-1-3d-polish`)
+- [x] Match the mockup more closely: light column, glowing floor grid, skyline with instanced lit windows and glowing roof edges
+- [x] Scroll choreography: as the hero scrolls away, the Z turns, the panels spread out, and the camera rises and pulls back
+- [x] Adaptive quality: weak devices start without bloom at DPR 1.25. If frame times average below ~40 fps,
+      bloom drops first, then resolution
+- [x] Fix: the animation no longer jumps when the hero scrolls back into view (time only advances while running)
+- [x] Tilt-on-hover product cards with a glare highlight (fine pointers only, respects reduced motion)
+- [x] Fix nav crowding: wider header container, tighter items, "Get Started" hidden from 1241 to 1499px, hamburger at 1240px or below
+- [x] Brand decision: **full gold rebrand** to the wasp logo (palette, type, logo lockup, parchment band,
+      OG image, favicon), and the 3D hero became a golden wasp with ants walking the orbit ring
+- [ ] Get a vector (SVG) version of the logo from the designer. The current PNG has a baked-in parchment background.
+- [ ] Optional: replace the procedural wasp with a modelled GLB (Blender), Draco-compressed, under 300 KB
+- [ ] ECHOLOCK 3D accent in the Game Studio panel (waiting on real key art)
+- [ ] Measure on a real mid-range Android (target 60 fps)
 
-### Phase 2 — Pages and content
+### Phase 2 — Pages and content (in progress, branch `phase-2-cms-pages`)
+- [x] **Supabase catalogue (no-code products and services):** `catalog_items` table with RLS (public reads published rows only).
+      The site reads it at build time and generates `/products/<slug>/` and `/services/<slug>/` pages, listings, nav
+      dropdowns, search and contact topics. Build fails safely if Supabase is unreachable. Guide: `docs/CATALOGUE.md`
+- [x] Multi-page site: Home, About, Services, Products, Game Studio, Business Solutions, Support (FAQ, ticket, licence), Contact
+- [ ] Connect the real Supabase project, then set up the host deploy hook and the Supabase webhook for auto-publish
+- [x] Customer login page `/login/` (sign in / create account, gold wasp coin, Supabase Auth). Setup: `docs/ACCOUNTS.md`
+- [x] Account required to buy products (`/checkout/`) and log tickets (`/support/ticket/`); `/account/` lists a customer's orders and tickets. Contact stays open
+- [x] My account dashboard: orders, payments, subscriptions, ticket threads, profile, security, account deletion
+- [x] Card payments with PayFast (once-off + subscriptions), email alerts (Resend), PDF invoices/credit notes/statements. Setup: `docs/PAYMENTS.md`
+- [ ] Legal pages (privacy/POPIA, terms, refunds, subscriptions, licence). The footer links go to Contact for now.
+
+Original Phase 2 notes:
 - Content collections for products, services and legal text
 - A page for each product: hero, features, pricing (ShiftMate Pro R39.99/m · R299.99/y, CVForge R15 once-off),
   screenshots, store links

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/zephyr-logo.png';
+import { features } from '../data/site.js';
+---
+<Base title="About — Zephyr Consulting" description="Zephyr Consulting is a South African technology studio: software, digital products, IT consulting and games.">
+  <PageHero eyebrow="ABOUT ZEPHYR" title="A gentle breeze of wealth"
+    intro="Zephyr Consulting is a South African technology studio. We build software and digital products, and help individuals and businesses turn technology into practical results."
+    crumbs={[{ href: '', label: 'About' }]} />
+
+  <section class="band parch">
+    <div class="wrap about">
+      <Image class="brand-art" src={logo} alt="Zephyr Consulting logo: a golden wasp among ants" widths={[340, 680]} sizes="340px" format="webp" quality={80} />
+      <div>
+        <div class="tag">OUR STORY</div>
+        <h2>Small team. Big ambitions.</h2>
+        <p>Like the wasp in our logo and the ants around it, we believe great results come from focus, hard work and a strong team. We design our own products, from personal-safety and productivity apps to games, and we bring the same care to every client project.</p>
+        <p>Whether you need one app, a full system for your business, or someone to call when things break, you work directly with the people building it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="eyebrow">WHY CHOOSE ZEPHYR</div>
+      <h2 class="sec-t">Innovation. Support. Results.</h2>
+      <div class="feats">
+        {features.map(([title, sub, path]) => (
+          <div class="feat">
+            <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><Fragment set:html={path} /></svg>
+            <div><b set:html={title} /><span>{sub}</span></div>
+          </div>
+        ))}
+      </div>
+      <div class="ctas" style="justify-content:center;margin-top:36px"><a class="btn p" href="/contact/">Work with us <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+    </div>
+  </section>
+</Base>

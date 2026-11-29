@@ -1,0 +1,122 @@
+---
+// Buy a product: /checkout/?item=<slug>. Requires an account (signed-out visitors go to /login/ and come back).
+// If the product has online plans (Supabase `product_plans`), the customer picks one and pays by card through
+// PayFast (once-off, monthly or yearly). Otherwise the order is placed as "pending" and staff email payment details.
+// Amounts are always set by the database from the plan, never by the browser.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { getProducts } from '../lib/catalog';
+const products = (await getProducts()).map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, price: p.price_label, features: p.features.slice(0, 4) }));
+---
+<Base title="Checkout — Zephyr Consulting" description="Buy a Zephyr Consulting product.">
+  <PageHero eyebrow="CHECKOUT" title="Complete your order"
+    crumbs={[{ href: '/products/', label: 'Products' }, { href: '', label: 'Checkout' }]} />
+  <section class="band" style="padding-top:0">
+    <div class="wrap acct-narrow">
+      <p class="auth-note" id="cancelled" hidden>Payment was cancelled, so you haven't been charged. You can try again below.</p>
+      <p class="acct-gate panel" data-gate>Checking your account…</p>
+      <form id="oform" class="panel" hidden novalidate>
+        <p class="acct-who">Ordering as <b data-who></b></p>
+        <div class="order-item">
+          <div><div class="tag">PRODUCT</div><h2 id="o-name"></h2><p id="o-tag" class="fine"></p></div>
+          <p class="price" id="o-price"></p>
+        </div>
+        <ul class="ticks" id="o-feats"></ul>
+        <fieldset class="plans" id="plans" hidden>
+          <legend>Choose a plan</legend>
+          <div id="plan-list"></div>
+        </fieldset>
+        <label>Anything we should know? <small>(optional: number of licences, business name for the invoice)</small>
+          <textarea name="note" rows="3" maxlength="1000"></textarea></label>
+        <button class="btn p" type="submit" style="justify-self:start" id="o-submit">Place order <svg aria-hidden="true"><use href="#arr"/></svg></button>
+        <p class="fine" id="pay-online" hidden><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;vertical-align:-3px" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> You'll pay securely on PayFast (card, Instant EFT and more). We never see your card details. Subscriptions renew automatically; turn auto-renew off any time in your account.</p>
+        <p class="fine" id="pay-manual">We'll email you payment details within one business day, and your product is activated as soon as payment clears.</p>
+        <p class="auth-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="panel acct-done" id="odone" hidden>
+        <div class="tag">ORDER PLACED</div>
+        <h2>Thank you!</h2>
+        <p>Your order reference is <b id="oref"></b>. We'll email payment details to <b id="omail"></b> within one business day.</p>
+        <div class="ctas"><a class="btn p" href="/account/#orders">View my orders</a><a class="btn" href="/products/">Keep browsing</a></div>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="products" set:html={JSON.stringify(products).replace(/</g, '\\u003c')} />
+  <script>
+    import { sb, requireUser, displayName, esc, payOrder } from '../scripts/sb.js';
+    import { gateNotLive } from '../scripts/account-ui.js';
+
+    const gate = document.querySelector('[data-gate]');
+    const form = document.getElementById('oform');
+    const msg = form.querySelector('.auth-msg');
+    const params = new URLSearchParams(location.search);
+    const slug = params.get('item');
+    if (params.get('cancelled')) document.getElementById('cancelled').hidden = false;
+    const products = JSON.parse(document.getElementById('products').textContent);
+    const item = products.find((p) => p.slug === slug);
+    const randFmt = (n) => 'R' + Number(n).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const per = { month: '/month', year: '/year', once: ' once-off' };
+    let plans = [];
+
+    function setButton() {
+      const p = plans.find((x) => x.id === form.plan?.value);
+      const btn = document.getElementById('o-submit');
+      btn.firstChild.textContent = p ? `Pay ${randFmt(p.amount)}${p.billing === 'once' ? '' : per[p.billing]} securely ` : 'Place order ';
+    }
+
+    if (!item) {
+      gate.innerHTML = 'Choose a product to buy from our <a href="/products/">products page</a>.';
+    } else {
+      requireUser().then(async (user) => {
+        if (!user) return gateNotLive();
+        const { data } = await sb.from('product_plans').select('id,name,amount,billing,description').eq('item_slug', item.slug).eq('active', true).order('sort_order');
+        plans = data ?? [];
+        gate.hidden = true;
+        form.querySelector('[data-who]').textContent = `${displayName(user)} (${user.email})`;
+        document.getElementById('o-name').textContent = item.name;
+        document.getElementById('o-tag').textContent = item.tagline || '';
+        document.getElementById('o-price').textContent = plans.length ? `From ${randFmt(Math.min(...plans.map((p) => p.amount)))}` : (item.price || 'Price on request');
+        const ul = document.getElementById('o-feats');
+        item.features.forEach((f) => {
+          const li = document.createElement('li');
+          li.innerHTML = '<svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg>';
+          li.append(f);
+          ul.append(li);
+        });
+        if (plans.length) {
+          document.getElementById('plans').hidden = false;
+          document.getElementById('pay-online').hidden = false;
+          document.getElementById('pay-manual').hidden = true;
+          document.getElementById('plan-list').innerHTML = plans.map((p, i) => `
+            <label class="plan"><input type="radio" name="plan" value="${esc(p.id)}" ${i === 0 ? 'checked' : ''} />
+              <span><b>${esc(p.name)}</b>${p.description ? `<small>${esc(p.description)}</small>` : ''}</span>
+              <em>${randFmt(p.amount)}<small>${per[p.billing]}</small></em></label>`).join('');
+          form.addEventListener('change', setButton);
+          setButton();
+        }
+        form.hidden = false;
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          msg.textContent = ''; msg.dataset.kind = 'err';
+          const btn = document.getElementById('o-submit'); btn.disabled = true;
+          const planId = form.plan?.value || null;
+          const { data: order, error } = await sb.from('orders')
+            .insert({ item_slug: item.slug, plan_id: planId, note: form.note.value.trim() || null }).select('id,ref').single();
+          if (error) { btn.disabled = false; msg.textContent = `We couldn't place your order: ${error.message}. Please try again, or contact us.`; return; }
+          if (planId) {
+            msg.dataset.kind = 'info'; msg.textContent = 'Taking you to PayFast…';
+            try { await payOrder(order.id); }
+            catch (err) {
+              btn.disabled = false; msg.dataset.kind = 'err';
+              msg.textContent = `Your order ${order.ref} is saved, but we couldn't start the payment: ${err.message}. You can pay it from your account.`;
+            }
+            return;
+          }
+          document.getElementById('oref').textContent = order.ref;
+          document.getElementById('omail').textContent = user.email;
+          form.hidden = true; document.getElementById('odone').hidden = false;
+        });
+      });
+    }
+  </script>
+</Base>

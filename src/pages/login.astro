@@ -1,0 +1,130 @@
+---
+// Customer sign-in / create-account page (design: "Zephyr Wasp Login").
+// Two forms sit side by side; a gold "veil" with the wasp coin slides over whichever one is inactive.
+// Auth is Supabase Auth, run in the browser with the public (publishable/anon) key (config embedded by Base.astro).
+// If Supabase isn't configured the page still renders, and submitting explains that accounts aren't live yet.
+import Base from '../layouts/Base.astro';
+
+const env = (k: string): string | undefined => (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
+// Social sign-in buttons to show. Each provider must also be enabled in Supabase → Authentication → Providers.
+const providers = (env('SUPABASE_AUTH_PROVIDERS') ?? 'google')
+  .split(',').map((p) => p.trim().toLowerCase()).filter((p) => ['google', 'facebook', 'apple', 'github', 'azure'].includes(p));
+
+const icons: Record<string, { label: string; svg: string }> = {
+  google: { label: 'Google', svg: '<path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/>' },
+  facebook: { label: 'Facebook', svg: '<path fill="#1877F2" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/>' },
+  apple: { label: 'Apple', svg: '<path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/>' },
+  github: { label: 'GitHub', svg: '<path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>' },
+  azure: { label: 'Microsoft', svg: '<path fill="#F25022" d="M3 3h8.5v8.5H3z"/><path fill="#7FBA00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00A4EF" d="M3 12.5h8.5V21H3z"/><path fill="#FFB900" d="M12.5 12.5H21V21h-8.5z"/>' },
+};
+const eye = '<svg class="ico" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+---
+<Base title="Sign in — Zephyr Consulting" description="Sign in to your Zephyr Consulting account, or create one to buy products and manage your licences.">
+  <section class="auth-page">
+    <div class="wrap">
+      <p class="auth-note" id="need-acct" hidden>Please sign in, or create a free account, to buy products and log support tickets.</p>
+      <div class="auth" id="auth" data-mode="in">
+
+        <!-- Sign in -->
+        <div class="auth-form in" id="pane-in">
+          <form id="f-in" novalidate>
+            <h1>Sign in</h1>
+            {providers.length > 0 && (
+              <div class="social">
+                {providers.map((p) => (
+                  <button type="button" class="soc-btn" data-provider={p} aria-label={`Sign in with ${icons[p].label}`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[p].svg} />
+                  </button>
+                ))}
+              </div>
+            )}
+            <p class="or">{providers.length > 0 ? 'or use your email' : 'with your email'}</p>
+            <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+            <label>Password
+              <span class="pw"><input name="password" type="password" required autocomplete="current-password" /><button type="button" class="peek" aria-label="Show password" aria-pressed="false" set:html={eye} /></span>
+            </label>
+            <div class="auth-row">
+              <label class="check"><input type="checkbox" name="remember" checked /> Remember me</label>
+              <button type="button" class="linkish" id="forgot">Forgot password?</button>
+            </div>
+            <button class="btn p" type="submit">Sign in</button>
+            <p class="auth-msg" role="status" aria-live="polite"></p>
+            <p class="switch">New here? <button type="button" class="linkish" data-go="up">Create account</button></p>
+          </form>
+        </div>
+
+        <!-- Create account -->
+        <div class="auth-form up" id="pane-up">
+          <form id="f-up" novalidate>
+            <h1>Create account</h1>
+            {providers.length > 0 && (
+              <div class="social">
+                {providers.map((p) => (
+                  <button type="button" class="soc-btn" data-provider={p} aria-label={`Sign up with ${icons[p].label}`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[p].svg} />
+                  </button>
+                ))}
+              </div>
+            )}
+            <p class="or">{providers.length > 0 ? 'or sign up with email' : 'with your email'}</p>
+            <label>Full name<input name="name" required autocomplete="name" /></label>
+            <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+            <label>Password
+              <span class="pw"><input name="password" type="password" required minlength="8" autocomplete="new-password" aria-describedby="pw-hint" /><button type="button" class="peek" aria-label="Show password" aria-pressed="false" set:html={eye} /></span>
+              <small id="pw-hint">At least 8 characters.</small>
+            </label>
+            <button class="btn p" type="submit">Sign up</button>
+            <p class="fine">By creating an account you agree to our terms and privacy policy.</p>
+            <p class="auth-msg" role="status" aria-live="polite"></p>
+            <p class="switch">Have an account? · <button type="button" class="linkish" data-go="in">Sign in</button></p>
+          </form>
+        </div>
+
+        <!-- Sliding gold veil with the wasp coin -->
+        <div class="veil" aria-hidden="false">
+          <div class="veil-brand">
+            <svg class="mark" aria-hidden="true"><use href="#wasp"/></svg>
+            <b>Zephyr Consulting</b>
+            <small>A gentle breeze of wealth</small>
+          </div>
+          <div class="coin-stage" id="coin-stage">
+            <div class="coin" id="coin" aria-hidden="true">
+              <div class="edge"></div>
+              <div class="face front"><svg><use href="#wasp"/></svg></div>
+              <div class="face back"><span>Z</span></div>
+            </div>
+          </div>
+          <p class="veil-copy" data-for="in">New here? Create an account to buy products and keep your licences in one place.</p>
+          <p class="veil-copy" data-for="up">Already a customer? Sign in to pick up where you left off.</p>
+          <button type="button" class="btn ghost" data-go="up" data-for="in">Sign up</button>
+          <button type="button" class="btn ghost" data-go="in" data-for="up">Sign in</button>
+          <p class="hint">Move or drag over the coin · tap Sign in or Sign up</p>
+        </div>
+
+        <!-- Signed-in / recovery states (replace the forms) -->
+        <div class="auth-state" id="state-signed" hidden>
+          <svg class="mark" aria-hidden="true"><use href="#wasp"/></svg>
+          <h2>Welcome, <span id="who">friend</span></h2>
+          <p class="lead">You're signed in<span id="who-mail"></span>.</p>
+          <div class="ctas">
+            <a class="btn p" id="continue" href="/products/">Continue <svg aria-hidden="true"><use href="#arr"/></svg></a>
+            <button type="button" class="btn" id="signout">Sign out</button>
+          </div>
+        </div>
+        <div class="auth-state" id="state-reset" hidden>
+          <form id="f-reset" novalidate>
+            <h2>Choose a new password</h2>
+            <label>New password<input name="password" type="password" required minlength="8" autocomplete="new-password" /></label>
+            <button class="btn p" type="submit">Save password</button>
+            <p class="auth-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/coin.js';
+    import '../scripts/auth.js';
+  </script>
+</Base>

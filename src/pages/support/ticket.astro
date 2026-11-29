@@ -1,0 +1,80 @@
+---
+// Log a support ticket. Requires an account: signed-out visitors are sent to /login/ and brought back here.
+// Tickets go to the Supabase `support_tickets` table (see supabase/migrations/20261129000000_accounts.sql).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getCatalog } from '../../lib/catalog';
+const names = (await getCatalog()).map((i) => i.name);
+---
+<Base title="Log a ticket — Zephyr Consulting" description="Log a support or licence ticket with Zephyr Consulting.">
+  <PageHero eyebrow="SUPPORT" title="Log a ticket"
+    intro="Tell us what's wrong and we'll get back to you within one business day. You can follow your tickets from your account."
+    crumbs={[{ href: '/support/', label: 'Support' }, { href: '', label: 'Log a ticket' }]} />
+  <section class="band" style="padding-top:0">
+    <div class="wrap acct-narrow">
+      <p class="acct-gate panel" data-gate>Checking your account…</p>
+      <form id="tform" class="panel" hidden novalidate>
+        <p class="acct-who">Logging a ticket as <b data-who></b></p>
+        <div class="row">
+          <label>What's it about?
+            <select name="category" required>
+              <option value="technical">Something isn't working</option>
+              <option value="licence">Licence help (transfer, restore, activation)</option>
+              <option value="billing">Billing or refund</option>
+              <option value="account">My account or sign-in</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <label>Product or service
+            <select name="product"><option value="">Not product-specific</option>{names.map((n) => <option>{n}</option>)}</select>
+          </label>
+        </div>
+        <label>Subject<input name="subject" required minlength="3" maxlength="150" placeholder="e.g. App crashes when I open a shift" /></label>
+        <label>What happened?<textarea name="message" rows="7" required minlength="10" maxlength="5000" placeholder="What you did, what you expected, and what happened instead. Include your device and app version if you can."></textarea></label>
+        <button class="btn p" type="submit" style="justify-self:start">Submit ticket <svg aria-hidden="true"><use href="#arr"/></svg></button>
+        <p class="auth-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="panel acct-done" id="tdone" hidden>
+        <div class="tag">TICKET LOGGED</div>
+        <h2>Thanks, we've got it.</h2>
+        <p>Your reference is <b id="tref"></b>. We'll reply by email within one business day.</p>
+        <div class="ctas"><a class="btn p" href="/account/">View my tickets</a><a class="btn" href="/support/ticket/">Log another</a></div>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { sb, requireUser, displayName } from '../../scripts/sb.js';
+    import { gateNotLive } from '../../scripts/account-ui.js';
+
+    const form = document.getElementById('tform');
+    const msg = form.querySelector('.auth-msg');
+    const type = new URLSearchParams(location.search).get('type');
+    if (type && form.category.querySelector(`option[value="${CSS.escape(type)}"]`)) form.category.value = type;
+    const topic = new URLSearchParams(location.search).get('product');
+    if (topic && [...form.product.options].some((o) => o.value === topic)) form.product.value = topic;
+
+    requireUser().then((user) => {
+    if (!user) return gateNotLive();
+      document.querySelector('[data-gate]').hidden = true;
+      form.querySelector('[data-who]').textContent = `${displayName(user)} (${user.email})`;
+      form.hidden = false;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        msg.textContent = ''; msg.dataset.kind = 'err';
+        const bad = [...form.querySelectorAll('[required]')].find((i) => !i.checkValidity());
+        if (bad) { bad.focus(); msg.textContent = bad.name === 'message' ? 'Please describe the problem (at least 10 characters).' : 'Please add a short subject (at least 3 characters).'; return; }
+        const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+        const { data, error } = await sb.from('support_tickets').insert({
+          category: form.category.value,
+          product: form.product.value || null,
+          subject: form.subject.value.trim(),
+          message: form.message.value.trim(),
+        }).select('ref').single();
+        btn.disabled = false;
+        if (error) { msg.textContent = `We couldn't log your ticket: ${error.message}. Please try again, or email us.`; return; }
+        document.getElementById('tref').textContent = data.ref;
+        form.hidden = true; document.getElementById('tdone').hidden = false;
+      });
+    });
+  </script>
+</Base>

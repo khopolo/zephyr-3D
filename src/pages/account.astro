@@ -1,0 +1,155 @@
+---
+// My account dashboard (account required). Tabs: overview, orders & payments, subscriptions, support, profile,
+// security. Behaviour lives in src/scripts/account.js; data comes from Supabase (see the accounts migration).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+const tabs = [
+  ['overview', 'Overview', '<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>'],
+  ['orders', 'Orders & payments', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>'],
+  ['subscriptions', 'Subscriptions', '<path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/>'],
+  ['support', 'Support', '<path d="M4 5h16v11H8l-4 4z"/>'],
+  ['profile', 'Profile', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'],
+  ['security', 'Security', '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'],
+];
+---
+<Base title="My account — Zephyr Consulting" description="Manage your Zephyr Consulting account: orders, payments, subscriptions, support and settings.">
+  <PageHero eyebrow="MY ACCOUNT" title="Your account" crumbs={[{ href: '', label: 'My account' }]}>
+    <p class="lead" id="hello" hidden></p>
+  </PageHero>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <p class="acct-gate panel" data-gate>Checking your account…</p>
+
+      <div class="acct-shell" id="acct" hidden>
+        <nav class="acct-nav" aria-label="Account sections">
+          {tabs.map(([id, label, ico]) => (
+            <a href={`#${id}`} data-tab={id}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" set:html={ico} />{label}</a>
+          ))}
+          <button type="button" class="acct-signout" data-signout><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sign out</button>
+        </nav>
+
+        <div class="acct-main">
+          <!-- Overview -->
+          <section data-pane="overview">
+            <div class="stat-row">
+              <a class="panel stat" href="#subscriptions"><b data-stat="subs">–</b><span>Active subscriptions</span></a>
+              <a class="panel stat" href="#orders"><b data-stat="orders">–</b><span>Orders</span></a>
+              <a class="panel stat" href="#support"><b data-stat="tickets">–</b><span>Open tickets</span></a>
+            </div>
+            <div class="panel">
+              <div class="acct-head"><h2 class="cat-h">Recent activity</h2></div>
+              <div class="acct-list" data-list="recent"><p class="fine">Loading…</p></div>
+            </div>
+            <div class="quick">
+              <a class="btn p" href="/products/">Browse products <svg aria-hidden="true"><use href="#arr"/></svg></a>
+              <a class="btn" href="/support/ticket/">Request support</a>
+              <a class="btn" href="#profile">Edit profile</a>
+            </div>
+          </section>
+
+          <!-- Orders & payments -->
+          <section data-pane="orders" hidden>
+            <div class="panel">
+              <div class="acct-head"><h2 class="cat-h">Orders</h2><a class="btn" href="/products/">Browse products</a></div>
+              <div class="acct-list" data-list="orders"><p class="fine">Loading…</p></div>
+            </div>
+            <div class="panel">
+              <div class="acct-head"><h2 class="cat-h">Payments & refunds</h2></div>
+              <div class="acct-list" data-list="transactions"><p class="fine">Loading…</p></div>
+            </div>
+            <div class="panel">
+              <h2 class="cat-h">Statement</h2>
+              <form id="statement-form" class="statement" novalidate>
+                <label>From<input type="date" name="from" required /></label>
+                <label>To<input type="date" name="to" required /></label>
+                <button class="btn" type="submit">Download PDF statement</button>
+              </form>
+              <p class="auth-msg" id="statement-msg" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <!-- Subscriptions -->
+          <section data-pane="subscriptions" hidden>
+            <div class="panel">
+              <div class="acct-head"><h2 class="cat-h">Subscriptions</h2></div>
+              <div class="acct-list" data-list="subscriptions"><p class="fine">Loading…</p></div>
+              <p class="fine">Turning auto-renew off keeps your plan until the end of the current period. Need a refund or a plan change? <a href="/support/ticket/?type=billing">Log a billing ticket</a>.</p>
+            </div>
+          </section>
+
+          <!-- Support -->
+          <section data-pane="support" hidden>
+            <div class="panel">
+              <div class="acct-head"><h2 class="cat-h">Support tickets</h2><a class="btn p" href="/support/ticket/">Log a ticket <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+              <div class="acct-list" data-list="tickets"><p class="fine">Loading…</p></div>
+            </div>
+            <div class="panel ticket-view" id="ticket-view" hidden>
+              <button type="button" class="linkish" data-ticket-back>← All tickets</button>
+              <div class="acct-head"><div><div class="tag" data-tv="ref"></div><h2 class="cat-h" data-tv="subject"></h2></div><em class="pill" data-tv="status"></em></div>
+              <p class="fine" data-tv="meta"></p>
+              <div class="thread" data-tv="thread"></div>
+              <form id="reply-form" novalidate>
+                <label>Reply<textarea name="body" rows="4" required maxlength="5000" placeholder="Add more detail or answer our question…"></textarea></label>
+                <div class="quick"><button class="btn p" type="submit">Send reply</button><button class="btn" type="button" data-close-ticket>Close ticket</button></div>
+                <p class="auth-msg" role="status" aria-live="polite"></p>
+              </form>
+              <p class="fine" data-tv="closed" hidden>This ticket is closed. <a href="/support/ticket/">Log a new ticket</a> if you still need help.</p>
+            </div>
+          </section>
+
+          <!-- Profile -->
+          <section data-pane="profile" hidden>
+            <form class="panel" id="profile-form" novalidate>
+              <h2 class="cat-h">Profile</h2>
+              <div class="row">
+                <label>Full name<input name="full_name" required autocomplete="name" maxlength="120" /></label>
+                <label>Phone <small>(optional)</small><input name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
+              </div>
+              <label>Company <small>(optional, shown on invoices)</small><input name="company" autocomplete="organization" maxlength="120" /></label>
+              <label class="check"><input type="checkbox" name="marketing" /> Email me about new products and offers</label>
+              <button class="btn p" type="submit" style="justify-self:start">Save profile</button>
+              <p class="auth-msg" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <!-- Security -->
+          <section data-pane="security" hidden>
+            <form class="panel" id="password-form" novalidate>
+              <h2 class="cat-h">Change password</h2>
+              <label data-current>Current password<input name="current" type="password" autocomplete="current-password" /></label>
+              <div class="row">
+                <label>New password<input name="password" type="password" required minlength="8" autocomplete="new-password" /></label>
+                <label>Confirm new password<input name="confirm" type="password" required minlength="8" autocomplete="new-password" /></label>
+              </div>
+              <button class="btn p" type="submit" style="justify-self:start">Update password</button>
+              <p class="auth-msg" role="status" aria-live="polite"></p>
+            </form>
+            <form class="panel" id="email-form" novalidate>
+              <h2 class="cat-h">Change email</h2>
+              <p class="fine">Current email: <b data-email></b>. We'll send a confirmation link to the new address; the change applies once you click it.</p>
+              <label>New email<input name="email" type="email" required autocomplete="email" /></label>
+              <button class="btn" type="submit" style="justify-self:start">Change email</button>
+              <p class="auth-msg" role="status" aria-live="polite"></p>
+            </form>
+            <div class="panel">
+              <h2 class="cat-h">Sessions</h2>
+              <p class="fine">Signed in on a shared or lost device? Sign out everywhere, including here.</p>
+              <button class="btn" type="button" id="signout-all" style="margin-top:12px">Sign out of all devices</button>
+            </div>
+            <form class="panel danger" id="delete-form" novalidate>
+              <h2 class="cat-h">Delete account</h2>
+              <p>This permanently deletes your account, profile and support tickets, and cancels any active subscriptions. We keep a record of past orders and payments without your name or email, because tax law requires it. This can't be undone.</p>
+              <label>Type <b>DELETE</b> to confirm<input name="confirm" autocomplete="off" /></label>
+              <button class="btn danger-btn" type="submit" style="justify-self:start">Delete my account</button>
+              <p class="auth-msg" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/account.js';
+  </script>
+</Base>

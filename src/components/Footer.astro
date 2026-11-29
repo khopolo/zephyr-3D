@@ -1,21 +1,22 @@
 ---
+import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 ---
 <footer>
   <div class="wrap foot">
-    <a class="logo" href="/#home" aria-label="Zephyr Consulting home"><svg aria-hidden="true"><use href="#logoZ"/></svg><span><b>ZEPHYR</b><small>CONSULTING</small><i>A gentle breeze of wealth</i></span></a>
+    <Logo />
     <nav class="links" aria-label="Footer">
-      <p><a href="/#home">Home</a><a href="/#why">About</a><a href="/#services">Services</a><a href="/#products">Products</a><a href="/#studio">Game Studio</a><a href="/#services">Business Solutions</a><a href="/#help">Support</a><a href="/#contact">Contact</a></p>
-      <p class="sm"><a href="/#contact">Privacy Policy</a><a href="/#contact">Terms &amp; Conditions</a><a href="/#contact">Refund Policy</a><a href="/#contact">Subscription Terms</a><a href="/#contact">Product Licence Terms</a></p>
+      <p><a href="/">Home</a><a href="/about/">About</a><a href="/services/">Services</a><a href="/products/">Products</a><a href="/game-studio/">Game Studio</a><a href="/business-solutions/">Business Solutions</a><a href="/support/">Support</a><a href="/contact/">Contact</a></p>
+      <p class="sm"><a href="/contact/?topic=General%20enquiry">Privacy Policy</a><a href="/contact/?topic=General%20enquiry">Terms &amp; Conditions</a><a href="/contact/?topic=General%20enquiry">Refund Policy</a><a href="/contact/?topic=General%20enquiry">Subscription Terms</a><a href="/contact/?topic=Licence%20help">Product Licence Terms</a></p>
     </nav>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center">
       <div><div style="font-size:13px;margin-bottom:4px">Follow Us</div><div class="soc">
-        <a href="https://youtube.com" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="#dfe8ff"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17 5 12 5 12 5s-5 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.8 1.8 12 1.8 12s0 2.2.2 3.8c.2 1.6 1 2.6 2.6 2.8C7 19 12 19 12 19s5 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.6.2-3.8.2-3.8s0-2.2-.2-3.8zM10 15V9l5 3z"/></svg></a>
-        <a href="https://facebook.com" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="#dfe8ff"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.6 2.1 15.5 2 14.3 2 11.8 2 10 3.6 10 6.4V8H7.5v3.3H10V22h4V11.3h2.8L17.2 8z"/></svg></a>
-        <a href="https://x.com" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="#dfe8ff"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
-        <a href="https://linkedin.com" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="#dfe8ff"><path d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 8.5h3V21H3zM9 8.5h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.3 4.2 5.4V21h-3v-6.5c0-1.6 0-3.5-2.1-3.5s-2.4 1.6-2.4 3.4V21H9z"/></svg></a>
+        <a href="https://youtube.com" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f3ead8"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17 5 12 5 12 5s-5 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.8 1.8 12 1.8 12s0 2.2.2 3.8c.2 1.6 1 2.6 2.6 2.8C7 19 12 19 12 19s5 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.6.2-3.8.2-3.8s0-2.2-.2-3.8zM10 15V9l5 3z"/></svg></a>
+        <a href="https://facebook.com" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f3ead8"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.6 2.1 15.5 2 14.3 2 11.8 2 10 3.6 10 6.4V8H7.5v3.3H10V22h4V11.3h2.8L17.2 8z"/></svg></a>
+        <a href="https://x.com" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="#f3ead8"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+        <a href="https://linkedin.com" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="#f3ead8"><path d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 8.5h3V21H3zM9 8.5h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.3 4.2 5.4V21h-3v-6.5c0-1.6 0-3.5-2.1-3.5s-2.4 1.6-2.4 3.4V21H9z"/></svg></a>
       </div></div>
-      <div class="flag"><svg width="28" height="19" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#002395"/><rect width="30" height="10" fill="#de3831"/><path d="M0 0l12 10L0 20z" fill="#fff"/><path d="M0 2.4L9.2 10 0 17.6z" fill="#ffb612"/><path d="M0 4l7.3 6L0 16z" fill="#000"/><path d="M12 10L0 0h4l11 7.6H30v4.8H15L4 20H0z" fill="#fff"/><path d="M0 1.4L13 10 0 18.6V16l9.3-6L0 4zM2 0l13.6 8.8H30v2.4H15.6L2 20z" fill="#007a4d"/></svg>South Africa</div>
+      <div class="flag"><svg width="30" height="20" viewBox="0 0 9 6" aria-hidden="true" class="za"><clipPath id="za-tri"><path d="M0 0L4.5 3L0 6z"/></clipPath><path d="M0 0h9v3H0z" fill="#E03C31"/><path d="M0 3h9v3H0z" fill="#001489"/><path d="M0 0L4.5 3L0 6M4.5 3H9" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 0L4.5 3L0 6z" fill="#000"/><path d="M0 0L4.5 3L0 6" fill="none" stroke="#FFB81C" stroke-width="2" clip-path="url(#za-tri)"/><path d="M0 0L4.5 3L0 6M4.5 3H9" fill="none" stroke="#007749" stroke-width="1.2"/></svg>South Africa</div>
     </div>
   </div>
   <div class="wrap legal"><span>© {year} Zephyr Consulting (Pty) Ltd. All rights reserved.</span><b>Your Business. Our Support.</b></div>
