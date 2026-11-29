@@ -76,6 +76,14 @@ npx supabase secrets set \
   COMPANY_NAME="Zephyr Consulting (Pty) Ltd" COMPANY_ADDRESS="<street, city, postal code>" \
   COMPANY_REG_NO=<CIPC number>
 ```
+**Alternative for `RESEND_API_KEY` and `NOTIFY_SECRET`: store them in Vault.** If a function secret isn't set, the
+functions read it from Vault instead (migration `20261202000000_vault_secrets.sql`). In the SQL Editor:
+```sql
+select vault.create_secret('re_...', 'resend_api_key');   -- update later: see "Changing a Vault secret" below
+```
+`notify_secret` in Vault (step 5) then also serves as `NOTIFY_SECRET`. A value set under Edge Functions → Secrets
+always wins over Vault.
+
 Optional: `COMPANY_VAT_NO` once you're VAT-registered. Invoices then become **Tax invoices** showing 15% VAT
 (prices are treated as VAT-inclusive).
 
@@ -92,6 +100,11 @@ In the SQL Editor (same `NOTIFY_SECRET` as above):
 select vault.create_secret('https://<your-project-ref>.supabase.co/functions/v1/notify', 'notify_url');
 select vault.create_secret('<the same long random string>', 'notify_secret');
 ```
+**Changing a Vault secret** (e.g. a rotated Resend key):
+```sql
+select vault.update_secret((select id from vault.secrets where name = 'resend_api_key'), 're_new...');
+```
+Running functions cache a Vault secret for as long as they stay warm (minutes), so a change can take a little while to apply.
 Also make sure **Database → Extensions** has `pg_net` and `pg_cron` enabled (the migration tries to enable them and
 schedules the daily subscription-expiry job; if pg_cron was off, re-run the migration after enabling it).
 

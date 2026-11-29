@@ -1,5 +1,5 @@
 // Email via Resend (https://resend.com). Without RESEND_API_KEY, emails are logged instead of sent.
-import { env, SITE_URL } from './common.ts';
+import { env, secret, SITE_URL } from './common.ts';
 
 export interface Mail { to: string | string[]; subject: string; heading: string; lines: string[]; cta?: { label: string; url: string }; replyTo?: string }
 
@@ -21,7 +21,7 @@ function html(m: Mail): string {
 const text = (m: Mail) => [m.heading, '', ...m.lines.map((l) => l.replace(/\*\*/g, '')), m.cta ? `\n${m.cta.label}: ${m.cta.url}` : ''].join('\n');
 
 export async function sendMail(m: Mail): Promise<void> {
-  const key = env('RESEND_API_KEY');
+  const key = await secret('RESEND_API_KEY', 'resend_api_key');
   const from = env('MAIL_FROM', 'Zephyr Consulting <noreply@zephyrconsulting.co.za>');
   if (!key) { console.log(`[mail] RESEND_API_KEY not set; would send "${m.subject}" to ${m.to}`); return; }
   const res = await fetch('https://api.resend.com/emails', {

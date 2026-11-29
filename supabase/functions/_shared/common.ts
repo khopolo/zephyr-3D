@@ -30,6 +30,22 @@ export const fail = (message: string, status = 400) => json({ error: message }, 
 export const admin = (): SupabaseClient =>
   createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false, autoRefreshToken: false } });
 
+/**
+ * A secret from the function environment, or else from Vault (public.app_secret, service role only).
+ * Vault lets secrets be stored from the SQL Editor: select vault.create_secret('<value>', '<vault name>');
+ */
+const secretCache = new Map<string, string>();
+export async function secret(envName: string, vaultName: string): Promise<string> {
+  const fromEnv = env(envName);
+  if (fromEnv) return fromEnv;
+  if (secretCache.has(vaultName)) return secretCache.get(vaultName)!;
+  const { data, error } = await admin().rpc('app_secret', { p_name: vaultName });
+  if (error) { console.error(`[secret] ${vaultName}: ${error.message}`); return ''; }
+  const value = typeof data === 'string' ? data : '';
+  if (value) secretCache.set(vaultName, value);
+  return value;
+}
+
 /** Client acting as the signed-in customer (RLS applies), plus their user record. Null when not signed in. */
 export async function asUser(req: Request): Promise<{ db: SupabaseClient; user: User } | null> {
   const auth = req.headers.get('Authorization') ?? '';
@@ -47,7 +63,7 @@ export const displayName = (u: { email?: string | null; user_metadata?: Record<s
   String(u?.user_metadata?.full_name || u?.user_metadata?.name || u?.email?.split('@')[0] || 'Customer');
 
 export const rand = (n: number | string) =>
-  'R ' + Number(n).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ /g, ' ');
+  'R ' + Number(n).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\u00A0/g, ' ');
 
 export const day = (iso: string | Date) =>
   new Date(iso).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Johannesburg' });

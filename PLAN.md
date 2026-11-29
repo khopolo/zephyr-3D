@@ -87,7 +87,8 @@ What's missing: the 3D, real pages per product/service, a working contact form, 
       The site reads it at build time and generates `/products/<slug>/` and `/services/<slug>/` pages, listings, nav
       dropdowns, search and contact topics. Build fails safely if Supabase is unreachable. Guide: `docs/CATALOGUE.md`
 - [x] Multi-page site: Home, About, Services, Products, Game Studio, Business Solutions, Support (FAQ, ticket, licence), Contact
-- [ ] Connect the real Supabase project, then set up the host deploy hook and the Supabase webhook for auto-publish
+- [x] Connect the real Supabase project: migrations applied, catalogue seeded, all 5 Edge Functions deployed, email alerts wired via Vault
+- [ ] Set up the host deploy hook and the Supabase webhook for auto-publish (after choosing the host)
 - [x] Customer login page `/login/` (sign in / create account, gold wasp coin, Supabase Auth). Setup: `docs/ACCOUNTS.md`
 - [x] Account required to buy products (`/checkout/`) and log tickets (`/support/ticket/`); `/account/` lists a customer's orders and tickets. Contact stays open
 - [x] My account dashboard: orders, payments, subscriptions, ticket threads, profile, security, account deletion
