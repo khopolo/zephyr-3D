@@ -21,6 +21,11 @@ document.addEventListener('keydown', (e) => {
   else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
 });
 
+// ---- account icon: go to My account when a session is stored (no Supabase download needed for this) ----
+const signedIn = [localStorage, sessionStorage].some((s) => Object.keys(s).some((k) => /^sb-.+-auth-token$/.test(k)));
+const abtn = $('#abtn');
+if (signedIn && abtn) { abtn.href = '/account/'; abtn.setAttribute('aria-label', 'My account'); abtn.classList.add('in'); }
+
 // ---- menu ----
 const menu = $('#menu'), bg = $('#burger');
 function closeMenu() { menu?.classList.remove('open'); bg?.setAttribute('aria-expanded', 'false'); }

@@ -449,6 +449,16 @@
     }
   },
 
+  // Zephyr Edge Functions. payfast-itn (called by PayFast) and notify (called by database triggers) have no
+  // customer login: they verify the PayFast signature / the shared NOTIFY_SECRET themselves.
+  "functions": {
+    "payfast-checkout": { "verify_jwt": true },
+    "payfast-itn": { "verify_jwt": false },
+    "subscription-cancel": { "verify_jwt": true },
+    "notify": { "verify_jwt": false },
+    "documents": { "verify_jwt": true }
+  },
+
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.

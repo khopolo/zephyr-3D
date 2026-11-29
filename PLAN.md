@@ -89,6 +89,9 @@ What's missing: the 3D, real pages per product/service, a working contact form, 
 - [x] Multi-page site: Home, About, Services, Products, Game Studio, Business Solutions, Support (FAQ, ticket, licence), Contact
 - [ ] Connect the real Supabase project, then set up the host deploy hook and the Supabase webhook for auto-publish
 - [x] Customer login page `/login/` (sign in / create account, gold wasp coin, Supabase Auth). Setup: `docs/ACCOUNTS.md`
+- [x] Account required to buy products (`/checkout/`) and log tickets (`/support/ticket/`); `/account/` lists a customer's orders and tickets. Contact stays open
+- [x] My account dashboard: orders, payments, subscriptions, ticket threads, profile, security, account deletion
+- [x] Card payments with PayFast (once-off + subscriptions), email alerts (Resend), PDF invoices/credit notes/statements. Setup: `docs/PAYMENTS.md`
 - [ ] Legal pages (privacy/POPIA, terms, refunds, subscriptions, licence). The footer links go to Contact for now.
 
 Original Phase 2 notes:

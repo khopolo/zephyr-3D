@@ -2,7 +2,8 @@
 // Contact form. Topics come from the live catalogue; ?topic=<name> preselects one (set by ui.js).
 import { getCatalog } from '../lib/catalog';
 const items = await getCatalog();
-const topics = ['General enquiry', ...items.map((i) => i.name), 'Support', 'Licence help'];
+// Support and licence requests are tickets now (account required), so they aren't contact topics.
+const topics = ['General enquiry', ...items.map((i) => i.name)];
 ---
 <form id="cform" class="panel">
   <div class="row">
@@ -14,5 +15,6 @@ const topics = ['General enquiry', ...items.map((i) => i.name), 'Support', 'Lice
   </label>
   <label>Message<textarea name="m" rows="5" required></textarea></label>
   <button class="btn p" type="submit" style="justify-self:start">Send message <svg aria-hidden="true"><use href="#arr"/></svg></button>
+  <p class="fine">Need help with something you bought? <a href="/support/ticket/">Log a support ticket</a> (sign-in required) so we can track it for you.</p>
   <div class="ok" id="ok" role="status"></div>
 </form>

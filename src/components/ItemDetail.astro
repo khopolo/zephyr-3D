@@ -12,6 +12,8 @@ const isProduct = item.kind === 'product';
 const section = isProduct ? { href: '/products/', label: 'Products' } : { href: '/services/', label: 'Services' };
 const enquire = `/contact/?topic=${encodeURIComponent(item.name)}`;
 const external = !!item.cta_url;
+// Buying a product happens on /checkout/, which requires an account. Services are still requested via Contact.
+const buy = `/checkout/?item=${encodeURIComponent(item.slug)}`;
 ---
 <PageHero
   eyebrow={item.category ?? (isProduct ? 'Product' : 'Service')}
@@ -38,10 +40,14 @@ const external = !!item.cta_url;
       <div class="ctas">
         {external
           ? <a class="btn p" href={item.cta_url} rel="noopener" target="_blank">{item.cta_label ?? `Get ${item.name}`} <svg aria-hidden="true"><use href="#arr"/></svg></a>
-          : <a class="btn p" href={enquire}>{item.cta_label ?? (isProduct ? `Get ${item.name}` : 'Request this service')} <svg aria-hidden="true"><use href="#arr"/></svg></a>}
+          : isProduct
+            ? <a class="btn p" href={buy}>{item.cta_label ?? `Buy ${item.name}`} <svg aria-hidden="true"><use href="#arr"/></svg></a>
+            : <a class="btn p" href={enquire}>{item.cta_label ?? 'Request this service'} <svg aria-hidden="true"><use href="#arr"/></svg></a>}
         <a class="btn" href={enquire}>Ask a question</a>
       </div>
-      <p class="fine">We reply within one business day.</p>
+      {isProduct && !external
+        ? <p class="fine">You'll need a free Zephyr account to buy. <a href="/login/#signup">Create one</a> or sign in at checkout.</p>
+        : <p class="fine">We reply within one business day.</p>}
     </aside>
   </div>
 </section>

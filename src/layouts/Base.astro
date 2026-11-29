@@ -24,6 +24,9 @@ const {
   title = 'Zephyr Consulting — Technology That Moves Your Business Forward',
   description = 'Zephyr Consulting is a South African technology studio: intelligent software, digital products, IT consulting and the Zephyr Game Studio. A gentle breeze of wealth.',
 } = Astro.props;
+// Public Supabase config for customer accounts (the publishable key is safe in the browser; RLS protects data).
+const env = (k: string): string | undefined => (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
+const sbConfig = { url: env('SUPABASE_URL') ?? '', key: env('SUPABASE_PUBLISHABLE_KEY') ?? env('SUPABASE_ANON_KEY') ?? '' };
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: logo, width: 1200, height: 1200, format: 'jpeg', quality: 82 });
 const ogUrl = new URL(og.src, Astro.site);
@@ -81,6 +84,7 @@ const ogUrl = new URL(og.src, Astro.site);
   <main><slot /></main>
   <Footer />
   <Overlays />
+  <script type="application/json" id="sb-config" set:html={JSON.stringify(sbConfig).replace(/</g, '\\u003c')} />
   <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex).replace(/</g, '\\u003c')} />
 
   <script>

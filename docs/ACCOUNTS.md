@@ -27,3 +27,71 @@ no server to run. Until those are set, the page still shows, and submitting tell
 - `/login/#signup` opens straight on the Create account side.
 
 Customers appear in Supabase under **Authentication → Users**.
+
+## What needs an account
+
+| Action | Page | Account? |
+|---|---|---|
+| Buy a product | `/checkout/?item=<slug>` (the **Buy** button on each product page) | **Yes** |
+| Log a ticket / request support | `/support/ticket/` (`?type=licence`, `?type=billing` preselect a category) | **Yes** |
+| Manage the account | `/account/` | **Yes** |
+| Contact us, ask a question, request a service | `/contact/` | No |
+
+Signed-out visitors who open an account-only page are sent to /login/ with a "please sign in" note, then brought
+straight back after signing in or confirming a new account. Products with an external store link (`cta_url`, e.g.
+Google Play) still link to the store, because the purchase happens there.
+
+## The customer's account page (/account/)
+
+| Tab | What the customer can do |
+|---|---|
+| **Overview** | Counts of active subscriptions, orders and open tickets, plus recent activity |
+| **Orders & payments** | Every order with its status; cancel an order that isn't paid yet. Every payment and refund. |
+| **Subscriptions** | Plan, price, status and renewal date; turn auto-renew off (plan runs to the end of the period) or back on |
+| **Support** | All tickets; open one to read the conversation, reply, or close it. "Log a ticket" for a new one. |
+| **Profile** | Name, phone, company (for invoices), marketing emails on/off |
+| **Security** | Change password (asks for the current one), change email (confirmed by link), sign out of all devices, **delete account** |
+
+Links like `/account/#support` open a tab directly.
+
+## Database setup (once)
+
+Run `supabase/migrations/20261129000000_accounts.sql` in the Supabase SQL Editor, after the catalogue migration.
+Customers only ever see their own rows. They can't set prices, amounts or statuses, or edit or delete records; the
+few changes they may make (cancel an unpaid order, auto-renew on/off, close a ticket, delete their account) go
+through checked database functions.
+
+| Table | Who adds rows | What it holds |
+|---|---|---|
+| `orders` | Customer, at checkout | `ZO-…` reference, product and price (copied from the catalogue), note, status |
+| `transactions` | **Staff** (later: payment webhook) | `ZP-…` payments and refunds: amount (rand), method, description, status |
+| `subscriptions` | **Staff** (later: payment provider) | `ZS-…` plan, price, status, `current_period_end`, `cancel_at_period_end` |
+| `support_tickets` | Customer | `ZT-…` reference, category, product, subject, first message, status |
+| `ticket_messages` | Customer or **staff** | The conversation on a ticket |
+
+## Staff: day-to-day in the Table Editor
+
+Every staff row needs the customer's **`user_id`**: copy it from one of their orders or tickets, or from
+**Authentication → Users**.
+
+- **New order** (`pending`): email payment details. When paid, add a `transactions` row (`user_id`, `order_id`,
+  `amount`, `method`, `description`) and set the order to `paid`, then `fulfilled` once delivered.
+- **Refund**: add a `transactions` row with `kind` = `refund`, and set the order to `refunded`.
+- **New subscription**: add a `subscriptions` row (`user_id`, `item_name`, `plan`, `price_label`,
+  `current_period_end`). Each month, add a `transactions` row with `subscription_id` and move `current_period_end`
+  on. If the customer turned auto-renew off (`cancel_at_period_end` = true), don't bill again: set `status` to
+  `cancelled` at the end of the period.
+- **Reply to a ticket**: add a `ticket_messages` row with the `ticket_id` and your `body` (author is `staff`
+  automatically), and set the ticket to `waiting_on_customer` if you need an answer. A customer reply re-opens it.
+- Statuses: tickets `open` → `in_progress` / `waiting_on_customer` → `resolved` / `closed`;
+  orders `pending` → `awaiting_payment` → `paid` → `fulfilled` (or `cancelled` / `refunded`).
+
+## Account deletion (POPIA)
+
+Customers delete their own account under **Security**. Their login, profile, tickets and messages are deleted and any
+active subscription is cancelled. Orders, payments and subscriptions are **kept for tax records** (SARS: 5 years) but
+detached from the person: no user id, no email, no notes.
+
+## Payments, email alerts and PDFs
+
+Online card payments (PayFast), email alerts and invoice/statement PDFs are described in `docs/PAYMENTS.md`.

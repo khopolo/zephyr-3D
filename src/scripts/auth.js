@@ -1,6 +1,6 @@
 // Login page behaviour: mode switching, password peek, and Supabase Auth (email + password, social, reset).
 // "Remember me" keeps the session in localStorage; unticked, it lives in sessionStorage and ends with the tab.
-import { createClient } from '@supabase/supabase-js';
+import { sb, REMEMBER, displayName } from './sb.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const auth = $('#auth');
@@ -32,21 +32,9 @@ const busy = (form, on) => { const b = $('button[type=submit]', form); b.disable
 // Only same-site paths are allowed as a post-login destination.
 const nextParam = new URLSearchParams(location.search).get('next');
 const next = nextParam && /^\/(?!\/)/.test(nextParam) ? nextParam : null;
+if (next) $('#need-acct').hidden = false;
 
-// ---- Supabase ----
-const url = auth.dataset.sbUrl, key = auth.dataset.sbKey;
-const REMEMBER = 'zephyr-remember';
-const storage = {
-  getItem: (k) => localStorage.getItem(k) ?? sessionStorage.getItem(k),
-  setItem: (k, v) => {
-    const keep = localStorage.getItem(REMEMBER) !== '0';
-    (keep ? localStorage : sessionStorage).setItem(k, v);
-    (keep ? sessionStorage : localStorage).removeItem(k);
-  },
-  removeItem: (k) => { localStorage.removeItem(k); sessionStorage.removeItem(k); },
-};
-const sb = url && key ? createClient(url, key, { auth: { storage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } }) : null;
-
+// Supabase client: see sb.js (null when accounts are not configured).
 const notLive = (form) => say(form, "Customer accounts aren't switched on yet. Please use the contact form and we'll help you directly.", 'info');
 
 function friendly(err) {
@@ -73,10 +61,10 @@ function check(form) {
 
 // ---- signed-in view ----
 function showSigned(user) {
-  const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'friend';
+  const name = displayName(user);
   $('#who').textContent = name.split(' ')[0];
   $('#who-mail').textContent = user.email ? ` as ${user.email}` : '';
-  if (next) $('#continue').href = next;
+  $('#continue').href = next || '/account/';
   auth.classList.add('done');
   $('#state-signed').hidden = false; $('#state-reset').hidden = true;
 }

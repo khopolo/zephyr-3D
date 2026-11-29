@@ -1,14 +1,11 @@
 ---
 // Customer sign-in / create-account page (design: "Zephyr Wasp Login").
 // Two forms sit side by side; a gold "veil" with the wasp coin slides over whichever one is inactive.
-// Auth is Supabase Auth, run in the browser with the public (publishable/anon) key. The URL and key are read at
-// build time and handed to the client script through data attributes, so no PUBLIC_ env vars are needed.
+// Auth is Supabase Auth, run in the browser with the public (publishable/anon) key (config embedded by Base.astro).
 // If Supabase isn't configured the page still renders, and submitting explains that accounts aren't live yet.
 import Base from '../layouts/Base.astro';
 
 const env = (k: string): string | undefined => (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
-const sbUrl = env('SUPABASE_URL') ?? '';
-const sbKey = env('SUPABASE_PUBLISHABLE_KEY') ?? env('SUPABASE_ANON_KEY') ?? '';
 // Social sign-in buttons to show. Each provider must also be enabled in Supabase → Authentication → Providers.
 const providers = (env('SUPABASE_AUTH_PROVIDERS') ?? 'google')
   .split(',').map((p) => p.trim().toLowerCase()).filter((p) => ['google', 'facebook', 'apple', 'github', 'azure'].includes(p));
@@ -25,7 +22,8 @@ const eye = '<svg class="ico" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 
 <Base title="Sign in — Zephyr Consulting" description="Sign in to your Zephyr Consulting account, or create one to buy products and manage your licences.">
   <section class="auth-page">
     <div class="wrap">
-      <div class="auth" id="auth" data-mode="in" data-sb-url={sbUrl} data-sb-key={sbKey}>
+      <p class="auth-note" id="need-acct" hidden>Please sign in, or create a free account, to buy products and log support tickets.</p>
+      <div class="auth" id="auth" data-mode="in">
 
         <!-- Sign in -->
         <div class="auth-form in" id="pane-in">
