@@ -1,0 +1,116 @@
+---
+title: Refund, Cancellation and Subscription Policy
+short: Refund & Subscription Policy
+effective: 29/11/2026
+status: approved
+order: 3
+summary: How to request a refund, cancel a subscription, or stop using a Zephyr Consulting product.
+---
+
+## 1. Purpose
+
+This policy explains how customers may request refunds, cancel subscriptions, and discontinue use of products supplied by Zephyr Consulting (Pty) Ltd.
+
+This policy must be read together with the [Terms and Conditions](/legal/terms/) and the applicable [product licence](/legal/licence/). It does not remove any mandatory rights available under South African consumer-protection or electronic-transaction law.
+
+## 2. Fourteen-day refund-request policy
+
+Zephyr Consulting offers a business refund-request period of 14 calendar days from the date the customer first receives access to or begins using the purchased product, whichever occurs first.
+
+Customers should submit their request within this period by logging a billing ticket from their account or emailing [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za), with their order reference, product name, payment date, and reason for the request (see section 8).
+
+During the first 14 days, no discretionary cancellation fee will be charged under this policy. Refund eligibility and the amount payable will still be subject to applicable law and the circumstances of the purchase.
+
+Where a refund is due under mandatory law, it will not be refused or reduced because a customer has used the product, where such a restriction would be unlawful.
+
+## 3. Requests made after 14 days
+
+A request submitted after the first 14 days will require an investigation before Zephyr Consulting determines whether a discretionary refund is appropriate.
+
+The investigation may consider:
+
+- The purchase and payment records.
+- Whether the product was delivered as advertised.
+- Whether the customer could access and use the product.
+- Reported technical defects or failures.
+- The nature and duration of product usage.
+- Any applicable statutory consumer rights.
+- The relevant product licence and service terms.
+
+Where a discretionary refund is approved after the 14-day period, Zephyr Consulting may deduct a fee equal to 30% of the otherwise refundable amount, but only where that deduction is lawful and was properly disclosed to the customer.
+
+The 30% deduction will not apply where prohibited by law or where it would unlawfully reduce a mandatory refund or remedy. The customer will be informed of the investigation outcome and any applicable deduction.
+
+## 4. CVForge purchases
+
+CVForge is priced at R15 per CV. Each payment lets the customer save and download the CV paid for as a PDF. There is no CVForge subscription and nothing renews.
+
+Refund requests will be handled under the 14-day policy above, subject to mandatory consumer rights. After 14 days, discretionary requests will be investigated and any deduction will be applied only where lawful.
+
+If a CV that was paid for cannot be saved or downloaded, or the product is materially different from what was promised, Zephyr Consulting will consider the appropriate remedy required by the applicable law and agreement, which may include a refund or re-supply.
+
+## 5. Subscriptions: SafeSpace and ShiftMate SA Pro
+
+Subscription pricing is:
+
+- **SafeSpace:** R25 per month. SafeSpace is available on a monthly subscription only; there is no once-off purchase option.
+- **ShiftMate SA Pro:** R39.99 per month, or R299.99 per year. The ShiftMate SA free plan has no charge.
+
+Subscriptions are paid through Payfast at the start of each billing period and renew automatically until cancelled.
+
+Customers may cancel a subscription at any time by turning auto-renew off under **My account → Subscriptions** on our website, or by contacting us as described in section 8.
+
+Cancellation stops future renewals once it has been successfully processed, and no further payments will be taken. Access to the paid features continues until the end of the billing period already paid for, and then ends. No cancellation fee will be charged.
+
+A customer may request a refund under the 14-day policy. A request made later will be investigated and may be subject to the 30% deduction described above only where permitted by law.
+
+Cancelling a subscription does not automatically entitle a customer to a refund of all previously paid subscription fees. Any refund will be determined under this policy and applicable law.
+
+## 6. IT and software services
+
+IT services are quoted individually. The quotation or service agreement will describe the project scope, payment milestones, deliverables, and cancellation arrangements.
+
+Where a customer cancels a project after work has begun, Zephyr Consulting may charge for work properly performed or costs lawfully incurred under the accepted agreement. Any cancellation charge must be fair, disclosed, and lawful.
+
+Refunds for undelivered services, defective work, or other qualifying issues will be handled in accordance with the agreement and applicable law.
+
+## 7. Product access after cancellation or refund
+
+Where a refund is approved and processed, or a subscription is cancelled, the customer's licence and access to the relevant paid product will end as stated in the applicable licence and cancellation terms.
+
+The customer must stop using the product and uninstall it or discontinue access when the licence has ended, subject to any rights that cannot lawfully be restricted.
+
+Cancellation or refund does not transfer ownership of the software to the customer. Zephyr Consulting retains its applicable intellectual property rights.
+
+Customers remain entitled to any data-access, export, or other rights provided by law. Ending product access does not automatically authorise the destruction of customer personal information that must lawfully be retained or made accessible.
+
+## 8. How to request a refund or cancel
+
+- **Cancel a subscription:** turn auto-renew off under My account → Subscriptions.
+- **Request a refund:** log a billing ticket from your account at [Support → Log a ticket](/support/ticket/?type=billing), or email [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za).
+
+Include:
+
+- Your name or purchase identifier.
+- Product or subscription name.
+- Order or transaction reference.
+- Date of purchase or subscription.
+- A short description of your request.
+
+Do not send passwords or full payment card details by email or in a ticket.
+
+Zephyr Consulting will acknowledge and assess requests within a reasonable period. Approved refunds will be processed through the original payment method where practicable and legally appropriate. Any legally prescribed refund deadline will be observed.
+
+## 9. Statutory rights
+
+This policy does not exclude consumer rights under applicable South African law, including the Consumer Protection Act 68 of 2008 and the Electronic Communications and Transactions Act 25 of 2002 where applicable.
+
+Where a statutory remedy requires a refund without penalty or a different outcome, that legal requirement takes precedence over the discretionary provisions of this policy.
+
+## 10. Contact and company details
+
+- Zephyr Consulting (Pty) Ltd
+- Registration number: 2026/772679/07
+- Registered office: 103 Park Mansions, Van der Merwe Street, Hillbrow, Gauteng, 2001, South Africa
+- Website: [https://zephyrconsulting.co.za](https://zephyrconsulting.co.za)
+- Email: [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za)

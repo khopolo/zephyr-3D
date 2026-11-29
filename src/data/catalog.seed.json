@@ -4,7 +4,7 @@
     "tagline": "One press. Five seconds. Help on the way.",
     "description": "A personal safety app built for South Africa. Trigger an alert in seconds and your trusted contacts get your location straight away.\n\nSchedule check-ins for journeys and late nights; if you don't check in, SafeSpace raises the alarm for you.",
     "features": ["One-tap emergency alert", "Scheduled safety check-ins", "Live location sharing with trusted contacts"],
-    "price_label": null, "featured": true, "sort_order": 10
+    "price_label": "R25/month", "featured": true, "sort_order": 10
   },
   {
     "kind": "product", "slug": "shiftmate", "name": "ShiftMate SA", "category": "App", "icon": "calendar-clock", "accent": "gold",
@@ -25,7 +25,7 @@
     "tagline": "Create standout CVs with ease.",
     "description": "Modern, level-based CV templates. Edit your details any time and download a polished PDF.",
     "features": ["Templates for every career stage", "Fully editable information", "Download a polished PDF"],
-    "price_label": "R15 once-off to save and download", "featured": true, "sort_order": 40
+    "price_label": "R15 per CV", "featured": true, "sort_order": 40
   },
   {
     "kind": "product", "slug": "echolock", "name": "ECHOLOCK", "category": "Game", "icon": "gamepad", "accent": "violet",

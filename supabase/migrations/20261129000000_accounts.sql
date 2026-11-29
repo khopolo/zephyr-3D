@@ -10,7 +10,7 @@
 -- Staff manage all tables in the Supabase dashboard (Table Editor), which bypasses RLS.
 --
 -- Account deletion (POPIA): tickets and messages are deleted. Orders, payments and subscriptions are kept for tax
--- records (SARS: 5 years) but detached from the person: user_id becomes null and the stored email is cleared.
+-- records (Tax Administration Act: 5 years; Companies Act: up to 7) but detached from the person: user_id becomes null and the stored email is cleared.
 
 -- ============ Support tickets ============
 create table if not exists public.support_tickets (

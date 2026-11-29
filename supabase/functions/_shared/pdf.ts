@@ -7,7 +7,7 @@ const W = 595.28, H = 841.89, M = 50;
 
 /** The standard fonts only cover WinAnsi: swap common typographic characters and drop the rest. */
 export const safe = (s: unknown) => String(s ?? '')
-  .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—−]/g, '-').replace(/·/g, '-').replace(/…/g, '...').replace(/ /g, ' ')
+  .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—−]/g, '-').replace(/·/g, '-').replace(/…/g, '...').replace(/\u00A0/g, ' ')
   .replace(/[^\x20-\x7E\xA0-\xFF]/g, '');
 
 export interface Party { name: string; email?: string | null; company?: string | null; phone?: string | null }

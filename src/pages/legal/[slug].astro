@@ -1,0 +1,36 @@
+---
+// One page per legal document in src/content/legal/. Drafts carry a visible "draft" banner.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { legalDocs, legalHref } from '../../lib/legal';
+
+export function getStaticPaths() {
+  return legalDocs.map((d) => ({ params: { slug: d.slug } }));
+}
+const doc = legalDocs.find((d) => d.slug === Astro.params.slug)!;
+const { title, effective, status, approvedBy, summary } = doc.frontmatter;
+const { Content } = doc;
+const headings = doc.getHeadings().filter((h) => h.depth === 2);
+---
+<Base title={`${doc.frontmatter.short} — Zephyr Consulting`} description={summary}>
+  <PageHero eyebrow="LEGAL" title={title} crumbs={[{ href: '/legal/', label: 'Legal' }, { href: '', label: doc.frontmatter.short }]}>
+    <p class="legal-meta">Zephyr Consulting (Pty) Ltd · Reg. no. 2026/772679/07 · Effective {effective}{approvedBy ? ` · Approved by ${approvedBy}` : ''}</p>
+  </PageHero>
+  <section class="band" style="padding-top:0">
+    <div class="wrap legal-layout">
+      <aside class="legal-toc panel">
+        <div class="tag">ON THIS PAGE</div>
+        <ol>{headings.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\.\s*/, '')}</a></li>)}</ol>
+        <div class="tag" style="margin-top:18px">OTHER DOCUMENTS</div>
+        <ul>{legalDocs.filter((d) => d.slug !== doc.slug).map((d) => <li><a href={legalHref(d.slug)}>{d.frontmatter.short}</a></li>)}</ul>
+      </aside>
+      <article class="panel legal-doc">
+        {status === 'draft' && (
+          <p class="legal-draft" role="note"><b>Draft for review.</b> This document has not yet been approved by Zephyr Consulting and may change. It is published for transparency; our approved <a href="/legal/terms/">Terms and Conditions</a> apply.</p>
+        )}
+        <Content />
+        <p class="fine legal-foot">Questions about this document? Email <a href="mailto:info@zephyrconsulting.co.za">info@zephyrconsulting.co.za</a>.</p>
+      </article>
+    </div>
+  </section>
+</Base>

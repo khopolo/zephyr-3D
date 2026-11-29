@@ -19,8 +19,8 @@ Customer ── Buy ──► /checkout/ ── picks a plan ──► order sav
                                                          └─ emails the customer a receipt and you an alert
 ```
 
-- **Once-off** plans (e.g. CVForge R15) are a single payment.
-- **Monthly / yearly** plans (e.g. ShiftMate Pro) become PayFast subscriptions. PayFast charges the card each
+- **Once-off** plans (e.g. CVForge, R15 per CV) are a single payment.
+- **Monthly / yearly** plans (SafeSpace R25/month; ShiftMate Pro R39.99/month or R299.99/year) become PayFast subscriptions. PayFast charges the card each
   period and notifies us; each renewal is recorded and extends the plan. When the customer turns auto-renew off in
   their account, the `subscription-cancel` function cancels the debit at PayFast; the plan stays active until the
   paid period ends, then a daily job ends it.
@@ -46,7 +46,8 @@ Customer ── Buy ──► /checkout/ ── picks a plan ──► order sav
 In the Supabase **SQL Editor**, run the migrations in order (each once):
 `20261128000000_catalog.sql` → `20261129000000_accounts.sql` → `20261130000000_payments_notifications.sql`.
 
-The last one adds example plans (CVForge R15 once-off; ShiftMate Pro R39.99/month and R299.99/year). Edit prices,
+The last one adds the current plans (SafeSpace R25/month; ShiftMate Pro R39.99/month and R299.99/year; CVForge R15
+per CV), matching the Terms and Refund Policy. If you change a price, update `src/content/legal/` too. Edit prices,
 add plans or untick `active` in **Table Editor → product_plans**. `item_slug` must match the product's slug.
 
 ### 2. Accounts you need
@@ -75,6 +76,14 @@ npx supabase secrets set \
   COMPANY_NAME="Zephyr Consulting (Pty) Ltd" COMPANY_ADDRESS="<street, city, postal code>" \
   COMPANY_REG_NO=<CIPC number>
 ```
+**Alternative for `RESEND_API_KEY` and `NOTIFY_SECRET`: store them in Vault.** If a function secret isn't set, the
+functions read it from Vault instead (migration `20261202000000_vault_secrets.sql`). In the SQL Editor:
+```sql
+select vault.create_secret('re_...', 'resend_api_key');   -- update later: see "Changing a Vault secret" below
+```
+`notify_secret` in Vault (step 5) then also serves as `NOTIFY_SECRET`. A value set under Edge Functions → Secrets
+always wins over Vault.
+
 Optional: `COMPANY_VAT_NO` once you're VAT-registered. Invoices then become **Tax invoices** showing 15% VAT
 (prices are treated as VAT-inclusive).
 
@@ -91,6 +100,11 @@ In the SQL Editor (same `NOTIFY_SECRET` as above):
 select vault.create_secret('https://<your-project-ref>.supabase.co/functions/v1/notify', 'notify_url');
 select vault.create_secret('<the same long random string>', 'notify_secret');
 ```
+**Changing a Vault secret** (e.g. a rotated Resend key):
+```sql
+select vault.update_secret((select id from vault.secrets where name = 'resend_api_key'), 're_new...');
+```
+Running functions cache a Vault secret for as long as they stay warm (minutes), so a change can take a little while to apply.
 Also make sure **Database → Extensions** has `pg_net` and `pg_cron` enabled (the migration tries to enable them and
 schedules the daily subscription-expiry job; if pg_cron was off, re-run the migration after enabling it).
 
