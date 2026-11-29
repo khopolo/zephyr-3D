@@ -8,8 +8,8 @@ export const STAFF_EMAIL = env('STAFF_EMAIL', 'info@zephyrconsulting.co.za');
 
 export const company = {
   name: env('COMPANY_NAME', 'Zephyr Consulting (Pty) Ltd'),
-  address: env('COMPANY_ADDRESS', 'South Africa'),
-  regNo: env('COMPANY_REG_NO'),
+  address: env('COMPANY_ADDRESS', '103 Park Mansions, Van der Merwe Street, Hillbrow, Gauteng, 2001'),
+  regNo: env('COMPANY_REG_NO', '2026/772679/07'),
   vatNo: env('COMPANY_VAT_NO'),           // set this once VAT-registered: documents become "Tax invoice" with 15% VAT
   email: env('COMPANY_EMAIL', 'info@zephyrconsulting.co.za'),
   website: env('COMPANY_WEBSITE', 'zephyrconsulting.co.za'),

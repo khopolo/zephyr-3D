@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { legalDocs, legalHref } from '../../lib/legal';
+---
+<Base title="Legal — Zephyr Consulting" description="Zephyr Consulting's privacy policy, terms and conditions, refund and subscription policy, product licence and disclaimer.">
+  <PageHero eyebrow="LEGAL" title="Policies and terms"
+    intro="The documents that govern our website, products, purchases and subscriptions, and how we protect your personal information."
+    crumbs={[{ href: '', label: 'Legal' }]} />
+  <section class="band" style="padding-top:0">
+    <div class="wrap legal-index">
+      {legalDocs.map((d) => (
+        <a class="panel legal-card" href={legalHref(d.slug)}>
+          <div class="tag">{d.frontmatter.status === 'draft' ? 'DRAFT FOR REVIEW' : `EFFECTIVE ${d.frontmatter.effective}`}</div>
+          <h2>{d.frontmatter.short}</h2>
+          <p>{d.frontmatter.summary}</p>
+          <span class="more">Read <svg width="16" height="16" aria-hidden="true"><use href="#arr"/></svg></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

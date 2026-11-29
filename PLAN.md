@@ -96,7 +96,7 @@ What's missing: the 3D, real pages per product/service, a working contact form, 
 
 Original Phase 2 notes:
 - Content collections for products, services and legal text
-- A page for each product: hero, features, pricing (ShiftMate Pro R39.99/m · R299.99/y, CVForge R15 once-off),
+- A page for each product: hero, features, pricing (SafeSpace R25/m · ShiftMate Pro R39.99/m or R299.99/y · CVForge R15 per CV),
   screenshots, store links
 - Game Studio sub-site in the violet theme, with the ECHOLOCK trailer and screenshots
 - About, Support (FAQ and ticket form), Business Solutions

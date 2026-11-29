@@ -28,6 +28,7 @@ const products = (await getProducts()).map((p) => ({ slug: p.slug, name: p.name,
         </fieldset>
         <label>Anything we should know? <small>(optional: number of licences, business name for the invoice)</small>
           <textarea name="note" rows="3" maxlength="1000"></textarea></label>
+        <label class="check agree"><input type="checkbox" name="agree" required /> <span>I have read and agree to the <a href="/legal/terms/" target="_blank">Terms and Conditions</a>, <a href="/legal/licence/" target="_blank">Product Licence</a> and <a href="/legal/refunds/" target="_blank">Refund, Cancellation and Subscription Policy</a>.</span></label>
         <button class="btn p" type="submit" style="justify-self:start" id="o-submit">Place order <svg aria-hidden="true"><use href="#arr"/></svg></button>
         <p class="fine" id="pay-online" hidden><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px;vertical-align:-3px" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> You'll pay securely on PayFast (card, Instant EFT and more). We never see your card details. Subscriptions renew automatically; turn auto-renew off any time in your account.</p>
         <p class="fine" id="pay-manual">We'll email you payment details within one business day, and your product is activated as soon as payment clears.</p>
@@ -55,7 +56,7 @@ const products = (await getProducts()).map((p) => ({ slug: p.slug, name: p.name,
     const products = JSON.parse(document.getElementById('products').textContent);
     const item = products.find((p) => p.slug === slug);
     const randFmt = (n) => 'R' + Number(n).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const per = { month: '/month', year: '/year', once: ' once-off' };
+    const per = { month: '/month', year: '/year', once: '' };
     let plans = [];
 
     function setButton() {
@@ -98,6 +99,7 @@ const products = (await getProducts()).map((p) => ({ slug: p.slug, name: p.name,
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           msg.textContent = ''; msg.dataset.kind = 'err';
+          if (!form.agree.checked) { form.agree.focus(); msg.textContent = 'Please confirm that you agree to the terms, licence and refund policy.'; return; }
           const btn = document.getElementById('o-submit'); btn.disabled = true;
           const planId = form.plan?.value || null;
           const { data: order, error } = await sb.from('orders')

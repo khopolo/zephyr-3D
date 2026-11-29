@@ -1,0 +1,171 @@
+---
+title: Privacy Policy and Personal Information Protection
+short: Privacy Policy (POPIA)
+effective: 29/11/2026
+status: approved
+order: 1
+summary: How Zephyr Consulting handles personal information under the Protection of Personal Information Act (POPIA).
+---
+
+## 1. Purpose of this policy
+
+Zephyr Consulting (Pty) Ltd respects privacy and intends to handle personal information in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA), its applicable regulations, and other relevant South African laws.
+
+This policy explains the intended handling of personal information in connection with our website, customer accounts, software applications, purchases, subscriptions, support requests, and IT services.
+
+Zephyr Consulting (Pty) Ltd, registration number 2026/772679/07, is the responsible party for the personal information described in this policy.
+
+## 2. Our privacy commitment
+
+Zephyr Consulting's intended approach is to minimise the collection and retention of customer personal information.
+
+We do not intend to maintain a central company database containing the personal information that customers enter into SafeSpace or ShiftMate SA. Where an application is designed to keep information on the customer's own device, the customer remains responsible for controlling that information on the device.
+
+However, certain limited information needs to be processed or retained in connection with customer accounts, purchases, payment verification, subscriptions, invoices, support requests, security, and legal obligations. This is described in sections 5 to 9. Payfast and the other service providers listed in section 8 process information necessary to provide their services.
+
+We will not claim that information is stored exclusively on a customer's device unless the application's actual technical architecture has been verified to support that statement.
+
+## 3. Information relating to SafeSpace
+
+Depending on the features implemented and used, SafeSpace may involve information such as:
+
+- Emergency contact names and contact details entered by the user.
+- Medical information or allergies entered by the user.
+- Location information when the user enables location-based features.
+- Emergency alert and check-in information.
+- Device permissions and technical information required to operate supported features.
+
+These categories describe the intended functionality, not a claim that every feature is currently available.
+
+Where information is kept on the user's own device, the user should secure the device, manage permissions, and decide what information to enter and which contacts to nominate.
+
+If live location sharing, messaging, hosting, or other integrations transmit information through an external service, that processing will be disclosed in this policy according to the actual implementation before the feature is made available. Relevant providers may have their own privacy policies and security practices.
+
+Users should only enter emergency contact information they are authorised to provide and should inform their contacts as appropriate.
+
+## 4. Information relating to ShiftMate SA
+
+Depending on the features used, ShiftMate SA may process shift dates, working hours, job descriptions, pay rates, overtime settings, public holiday settings, and estimated earnings.
+
+This information is intended to help users maintain their work records and calculate estimated gross earnings.
+
+Where the application stores these records locally, the user remains responsible for device security and backups. Any synchronisation, account, cloud-storage, or other external processing will be disclosed in this policy according to the actual implementation before it is made available.
+
+## 5. Website, purchases, and payment information
+
+When a customer purchases a product or subscription, limited transaction information is processed to confirm payment and provide the purchased product.
+
+This includes the order reference, transaction and invoice numbers, the product and plan purchased, the amount paid, payment and subscription status, renewal dates, the Payfast payment reference, and any note the customer adds to an order. We use this information to provide the product, manage subscriptions, issue invoices, credit notes and statements, respond to enquiries, and meet recordkeeping obligations.
+
+Payfast handles payment processing. Customers enter their card or payment details on Payfast's own payment page; Zephyr Consulting does not receive or store full payment card details.
+
+Our website does not use advertising cookies or analytics or tracking tools. The browser storage it does use is described in section 10. Our service providers process technical information, such as IP addresses and browser details, as needed to deliver and secure the website (see section 8).
+
+## 6. IT services and customer communications
+
+Where a customer requests IT or software services, Zephyr Consulting may receive information the customer provides for a quotation, project, support request, or contract.
+
+The scope and retention of such information will depend on the service agreement. Information will be handled for the agreed purpose and in accordance with applicable law.
+
+When you use our contact form or email us, we receive your name, email address and message, and use them to respond to you.
+
+## 7. Customer accounts, support tickets and emails
+
+A free customer account is needed to buy products, manage subscriptions and log support tickets on our website.
+
+**Account information.** When you create an account we collect your full name, email address and password. Your password is stored by our authentication provider in a protected (hashed) form; we cannot see it. In your profile you may also add a phone number and company name (used on invoices), and choose whether to receive marketing emails. If you choose to sign in with Google, Google shares your name, email address and profile picture with us.
+
+**Support tickets.** When you log a ticket we store its category, the product concerned, the subject, your messages, our replies, and the ticket status, so that we can help you and you can follow the conversation in your account.
+
+**Emails we send.** We send emails that are necessary for your account and purchases: email confirmation and password reset links, payment receipts, ticket confirmations and replies, and notices about your subscriptions. Our staff also receive an email alert containing the relevant order or ticket details when you place an order, make a payment or log or reply to a ticket.
+
+**Why we process it.** We process this information to create and secure your account, perform our agreement with you (providing products, subscriptions and support), comply with legal obligations such as tax recordkeeping, and pursue our legitimate interest in protecting our services against fraud and misuse.
+
+## 8. Service providers and cross-border transfers
+
+We use the following service providers (operators) to run our website and services. They process personal information on our behalf, for the purposes described, and are bound by their own data-protection terms:
+
+| Provider | What they do for us | Information involved |
+|---|---|---|
+| **Payfast** (South Africa) | Card and Instant EFT payments, recurring subscription billing | Name, email address, payment details, amounts and payment references |
+| **Supabase** (United States) | Database, customer accounts and sign-in, and the server functions that run our checkout, emails and invoices | Account, profile, order, payment, subscription and ticket information |
+| **Resend** (United States) | Sending account, receipt and ticket emails | Name, email address and the content of the email |
+| **Google** (United States) | Optional "Sign in with Google"; web fonts used on our website | For sign-in: name, email address, profile picture. For fonts: your IP address and browser details when the page loads |
+| Our website hosting provider | Serving the website to your browser | IP address and technical request information |
+
+Some of these providers are located in, or store information in, countries outside South Africa (for example, the United States). Where personal information is transferred outside South Africa, we do so in accordance with section 72 of POPIA: either the recipient is subject to a law, binding corporate rules or a binding agreement that provides an adequate level of protection, or the transfer is necessary to perform our agreement with you.
+
+## 9. Information sharing
+
+Zephyr Consulting does not sell customer personal information.
+
+Information may be processed or shared where reasonably necessary and lawful for payment processing, website operation, application functionality, technical support, security, or compliance with legal obligations, including with the service providers listed in section 8.
+
+We will not state that no third party ever processes customer data if a payment provider, hosting provider, messaging service, mapping provider, or other integration is used.
+
+We may disclose information where required by law, a court order or a competent authority.
+
+## 10. Cookies and browser storage
+
+Our website uses your browser's local storage, not advertising cookies, for the following purposes only:
+
+- **Signing you in:** when you sign in, a secure session token is stored in your browser so that you stay signed in. If you untick "Remember me", it is kept only until you close the browser tab.
+- **Remembering your "Remember me" choice.**
+
+Signing out removes the session from your browser. Payfast's payment pages and Google's sign-in pages set their own cookies under their own policies. If we introduce analytics or other tracking tools in future, we will update this policy first and ask for consent where required.
+
+## 11. Direct marketing
+
+We will only send you marketing emails about new products and offers if you have opted in (in My account → Profile). You can opt out at any time in your profile or by asking us. Emails that are necessary for your account, purchases and support (see section 7) are not marketing.
+
+## 12. Customer control and rights
+
+Customers retain the rights provided to them under applicable South African law regarding their personal information. These may include rights to request access to information held about them, request correction or deletion where legally permissible, object to certain processing, and lodge a complaint with the Information Regulator ([inforeg.org.za](https://inforeg.org.za)).
+
+Signed-in customers can exercise many of these rights themselves under My account:
+
+- **Profile:** view and correct your name, phone number and company, and change your marketing preference.
+- **Security:** change your email address or password, sign out of all devices, and delete your account.
+- **Orders & payments:** view your orders and payments and download invoices, credit notes and statements.
+
+For anything else, contact our Information Officer (section 16).
+
+These rights are subject to the applicable legal conditions and do not mean that every record can always be deleted immediately. For example, certain transaction or accounting records may need to be retained by law.
+
+Where information is stored locally on the customer's device, the customer can generally manage or delete that information through the application or device controls provided. Deleting an application may not automatically delete information already shared with an external service or retained in a legally required transaction record.
+
+## 13. Retention
+
+Zephyr Consulting intends to retain personal information only where reasonably necessary for the purpose for which it was obtained, to fulfil contractual obligations, to address disputes, to maintain required business records, or to comply with applicable law.
+
+Specifically:
+
+- **Account and profile information** is kept while your account is open and is deleted when you delete your account.
+- **Support tickets and messages** are kept while your account is open and are deleted when you delete your account.
+- **Order, invoice, payment and subscription records** must be kept for the periods required by tax and company law (currently five years under the Tax Administration Act 28 of 2011, and up to seven years for accounting records under the Companies Act 71 of 2008). When you delete your account, your name, email address and order notes are removed from these records so that they no longer identify you, and any active subscription is cancelled.
+- **Contact-form messages and emails** are kept for as long as needed to deal with the enquiry and any follow-up.
+- Information held by **Payfast** and our other service providers is retained under their own legal obligations and policies.
+
+## 14. Security
+
+We apply reasonable technical and organisational safeguards appropriate to the information processed. These include encrypted (HTTPS) connections, hashed passwords, access controls that allow each customer to see only their own orders, payments, subscriptions and tickets, limited staff access, and keeping card details with Payfast rather than on our systems.
+
+Customers should use secure devices, protect account credentials, install updates, and exercise care when sharing sensitive information. Please do not include passwords, card details or medical information in support tickets.
+
+No internet-connected system or mobile device can be guaranteed to be completely secure. If we become aware of a security compromise affecting your personal information, we will notify you and the Information Regulator as required by section 22 of POPIA.
+
+## 15. Children and emergency contacts
+
+Users must only provide information they are authorised to provide. Where personal information relating to children or other legally protected individuals is processed, the relevant legal requirements and safeguards must be followed.
+
+## 16. Information Officer and privacy enquiries
+
+**Information Officer:** Boitumelo Masedi
+
+**Privacy enquiries:** [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za)
+
+**Registered office:** 103 Park Mansions, Van der Merwe Street, Hillbrow, Gauteng, 2001, South Africa
+
+## 17. Updates to this policy
+
+This policy may be updated as the products, data flows, service providers, or legal requirements change. The current version and effective date will be published on the website.

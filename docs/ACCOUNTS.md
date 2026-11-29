@@ -89,7 +89,8 @@ Every staff row needs the customer's **`user_id`**: copy it from one of their or
 ## Account deletion (POPIA)
 
 Customers delete their own account under **Security**. Their login, profile, tickets and messages are deleted and any
-active subscription is cancelled. Orders, payments and subscriptions are **kept for tax records** (SARS: 5 years) but
+active subscription is cancelled. Orders, payments and subscriptions are **kept for tax and company records** (5 years under the Tax Administration Act,
+up to 7 years under the Companies Act) but
 detached from the person: no user id, no email, no notes.
 
 ## Payments, email alerts and PDFs

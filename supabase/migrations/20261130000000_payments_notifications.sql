@@ -173,7 +173,8 @@ end $$;
 
 -- ============ Example plans (edit prices in the Table Editor) ============
 insert into public.product_plans (item_slug, code, name, amount, billing, description, sort_order) values
-  ('cvforge',   'once',        'CVForge download', 15.00,  'once',  'Save and download your CV as a PDF', 10),
-  ('shiftmate', 'pro-monthly', 'Pro (monthly)',    39.99,  'month', 'All Pro features, billed monthly',  10),
-  ('shiftmate', 'pro-yearly',  'Pro (yearly)',     299.99, 'year',  'Save 37% with yearly billing',      20)
+  ('safespace', 'monthly',     'SafeSpace (monthly)', 25.00,  'month', 'All SafeSpace features, billed monthly', 10),
+  ('shiftmate', 'pro-monthly', 'Pro (monthly)',       39.99,  'month', 'All Pro features, billed monthly',       10),
+  ('shiftmate', 'pro-yearly',  'Pro (yearly)',        299.99, 'year',  'Save 37% with yearly billing',           20),
+  ('cvforge',   'per-cv',      'One CV',              15.00,  'once',  'Save and download one CV as a PDF',      10)
 on conflict (item_slug, code) do nothing;
