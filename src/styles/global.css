@@ -267,3 +267,89 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.005em}
 @media(max-width:900px){.detail,.support,.about{grid-template-columns:minmax(0,1fr)}.side{position:static}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
 .tag{text-transform:uppercase}
+/* ================= Customer login (/login/) — "Zephyr Wasp Login" ================= */
+.auth-page{padding:clamp(28px,5vw,64px) 0 clamp(48px,6vw,88px);background:radial-gradient(50% 70% at 70% 20%,rgba(224,169,27,.14),transparent 70%),linear-gradient(180deg,#120e08,#0b0906)}
+.auth{position:relative;overflow:hidden;max-width:980px;min-height:600px;margin:0 auto;border-radius:24px;border:1px solid var(--line);background:#16110a;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 50px rgba(224,169,27,.12)}
+.auth-form{position:absolute;top:0;bottom:0;width:50%;display:grid;place-items:center;padding:40px clamp(24px,4vw,52px);transition:opacity .45s ease}
+.auth-form.in{left:0}.auth-form.up{left:50%}
+.auth[data-mode=in] .auth-form.up,.auth[data-mode=up] .auth-form.in{opacity:0;pointer-events:none}
+.auth-form form{width:100%;max-width:340px;gap:12px}
+.auth h1{font-size:clamp(36px,4vw,46px);font-weight:700;text-align:center}
+.social{display:flex;justify-content:center;gap:10px;margin-top:4px}
+.soc-btn{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(11,9,6,.7);transition:.2s}
+.soc-btn:hover{border-color:var(--gold2);box-shadow:0 0 16px rgba(245,200,76,.3)}
+.soc-btn svg{width:20px;height:20px}
+.or{display:flex;align-items:center;gap:10px;margin:2px 0;font-size:13px;color:var(--mut)}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.pw{position:relative;display:block}
+.pw input{width:100%;padding-right:48px}
+.peek{position:absolute;right:4px;top:50%;translate:0 -50%;width:40px;height:40px;display:grid;place-items:center;border:0;background:none;border-radius:10px;color:var(--mut)}
+.peek[aria-pressed=true]{color:var(--gold2)}
+.auth label small{font-size:12px;color:var(--mut)}
+.auth-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+label.check{display:flex;align-items:center;gap:8px;color:var(--ink);cursor:pointer}
+label.check input{min-height:0;width:18px;height:18px;padding:0;accent-color:var(--gold)}
+.linkish{background:none;border:0;padding:6px 2px;min-height:32px;color:var(--gold2);font-size:14px;font-weight:600}
+.linkish:hover{text-decoration:underline}
+.auth-form .btn.p{justify-content:center;margin-top:4px}
+.btn.busy{opacity:.7;cursor:progress}
+.auth-msg{margin:0;font-size:14px;min-height:0}
+.auth-msg:empty{display:none}
+.auth-msg[data-kind=err]{color:#ffb4a2}
+.auth-msg[data-kind=ok]{color:var(--gold2)}
+.auth-msg[data-kind=info]{color:#e6dac2}
+.switch{display:none;margin:4px 0 0;text-align:center;font-size:14px;color:var(--mut)}
+.auth .fine{text-align:center}
+/* The gold veil that slides over the inactive form */
+.veil{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:36px 32px;text-align:center;color:var(--espresso);
+ background:radial-gradient(80% 60% at 50% 40%,#ffe7a3,transparent 70%),linear-gradient(160deg,#f5c84c,#c98d0a 60%,#8a5a1c);transition:transform .7s cubic-bezier(.7,0,.25,1),border-radius .7s}
+.auth[data-mode=up] .veil{transform:translateX(-100%)}
+.veil-brand{display:flex;flex-direction:column;align-items:center;line-height:1}
+.veil-brand .mark{width:54px;height:54px;filter:drop-shadow(0 2px 4px rgba(26,18,6,.3))}
+.veil-brand b{font-family:"Great Vibes",cursive;font-weight:400;font-size:52px;line-height:1;color:#2a1a06}
+.veil-brand small{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#3d2a0c}
+.veil-copy{margin:0;max-width:24em;color:#2a1a06;font-size:15px}
+.btn.ghost{background:transparent;border:1.5px solid #2a1a06;color:#2a1a06;padding:0 34px}
+.btn.ghost:hover{background:#2a1a06;color:var(--gold2);box-shadow:none}
+.hint{margin:0;font-size:12px;letter-spacing:.04em;color:#4a3410}
+/* The coin */
+.coin-stage{width:min(220px,60%);aspect-ratio:1;perspective:900px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.coin-stage.grab{cursor:grabbing}
+.coin{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.coin .face,.coin .edge{position:absolute;inset:0;border-radius:50%}
+.coin .face{display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:radial-gradient(circle at 32% 28%,#fff3c4,#f5c84c 35%,#c98d0a 70%,#7a4d0c);
+ box-shadow:inset 0 0 0 6px #b07a10,inset 0 0 0 9px #ffe08a,inset 0 0 0 13px #c58f12,inset 0 -10px 24px rgba(90,55,8,.55),0 18px 34px rgba(42,26,6,.45)}
+.coin .face.front{transform:translateZ(7px)}
+.coin .face.back{transform:rotateY(180deg) translateZ(7px)}
+.coin .face svg{width:68%;height:68%;filter:drop-shadow(0 1px 0 rgba(255,240,190,.7)) drop-shadow(0 -1px 0 rgba(90,55,8,.5))}
+.coin .face span{font-family:"Great Vibes",cursive;font-size:clamp(80px,9vw,120px);line-height:1;color:#6b430a;text-shadow:0 2px 0 #ffe7a3,0 -1px 0 #5a3708}
+.coin .edge{background:linear-gradient(90deg,#7a4d0c,#e0a91b,#7a4d0c);transform:translateZ(0);
+ box-shadow:0 0 0 1px #8a5a1c;filter:brightness(.9)}
+.coin .edge::before,.coin .edge::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit}
+.coin .edge::before{transform:translateZ(3.5px)}.coin .edge::after{transform:translateZ(-3.5px)}
+/* Signed-in / reset states */
+.auth-state{position:absolute;inset:0;z-index:3;display:grid;place-items:center;align-content:center;gap:14px;padding:40px;text-align:center;background:#16110a}
+.auth-state[hidden]{display:none}
+.auth-state .mark{width:72px;height:72px;margin:0 auto}
+.auth-state h2{font-size:clamp(32px,3.6vw,44px)}
+.auth-state .lead{margin:0 auto}
+.auth-state .ctas{justify-content:center}
+.auth-state form{width:min(360px,100%);text-align:left}
+.auth.done .veil,.auth.done .auth-form{visibility:hidden}
+/* Mobile: veil becomes a header band, one form at a time, text links switch modes */
+@media(max-width:820px){
+ .auth{min-height:0;display:flex;flex-direction:column}
+ .veil{position:relative;order:-1;left:0;width:100%;padding:26px 20px 22px;gap:10px;transform:none!important}
+ .veil .btn.ghost,.veil-copy{display:none}
+ .veil-brand b{font-size:42px}
+ .coin-stage{width:130px}
+ .auth-form{position:relative;left:0!important;width:100%;padding:28px 20px 32px}
+ .auth[data-mode=in] .auth-form.up,.auth[data-mode=up] .auth-form.in{display:none}
+ .switch{display:block}
+ .auth-state{position:relative}
+ .auth.done .veil,.auth.done .auth-form{display:none}
+}
+@media(prefers-reduced-motion:reduce){.veil,.auth-form{transition:none}}
+.veil [hidden]{display:none!important}
+.veil-brand b{margin-bottom:8px;white-space:nowrap}

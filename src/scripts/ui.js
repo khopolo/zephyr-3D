@@ -1,4 +1,4 @@
-// Site-wide interactions: dropdown nav, mobile menu, search, portal stub, contact form, card tilt.
+// Site-wide interactions: dropdown nav, mobile menu, search, contact form, card tilt.
 // Pages are real routes now, so there's no product modal. Catalogue data for search is embedded by Base.astro.
 
 const $ = (s) => document.querySelector(s);
@@ -50,10 +50,6 @@ function render(q) {
 $('#sbtn')?.addEventListener('click', () => { open($('#sov')); render(''); });
 $('#q')?.addEventListener('input', (e) => render(e.target.value));
 $('#q')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = $('#res a'); if (a) location.href = a.href; } });
-
-// ---- portal (stub until accounts exist) ----
-$('#abtn')?.addEventListener('click', () => open($('#aov')));
-$('#lform')?.addEventListener('submit', (e) => { e.preventDefault(); $('#lok').style.display = 'block'; });
 
 // ---- contact form: ?topic= preselect; demo submit until Phase 3 wires email ----
 const topic = new URLSearchParams(location.search).get('topic');

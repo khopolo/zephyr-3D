@@ -12,6 +12,7 @@
     "seed:sql": "node scripts/seed-sql.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "astro": "^7.4.13",
     "three": "^0.187.0"
   },

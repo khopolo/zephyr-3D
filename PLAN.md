@@ -88,6 +88,7 @@ What's missing: the 3D, real pages per product/service, a working contact form, 
       dropdowns, search and contact topics. Build fails safely if Supabase is unreachable. Guide: `docs/CATALOGUE.md`
 - [x] Multi-page site: Home, About, Services, Products, Game Studio, Business Solutions, Support (FAQ, ticket, licence), Contact
 - [ ] Connect the real Supabase project, then set up the host deploy hook and the Supabase webhook for auto-publish
+- [x] Customer login page `/login/` (sign in / create account, gold wasp coin, Supabase Auth). Setup: `docs/ACCOUNTS.md`
 - [ ] Legal pages (privacy/POPIA, terms, refunds, subscriptions, licence). The footer links go to Contact for now.
 
 Original Phase 2 notes:
