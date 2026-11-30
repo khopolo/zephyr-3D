@@ -39,10 +39,11 @@ Where the Software or certain features are offered on a subscription, the licenc
 
 - **SafeSpace:** R25 per month (monthly only), after a 14-day free trial, purchased inside the SafeSpace app.
 - **ShiftMate SA Pro:** R39.99 per month or R299.99 per year. ShiftMate SA also has a free plan.
+- **PatrolMate SA:** R249 per active site per month, with unlimited guards and the first site free for 30 days, purchased inside PatrolMate SA.
 
 Your subscription includes the updates and support we provide for the product while the subscription is active.
 
-You can cancel at any time: SafeSpace inside the app (Profile → Subscription → Cancel subscription), and ShiftMate SA Pro by turning auto-renew off in your Zephyr account. Your paid features then remain available until the end of the period you have already paid for, after which the licence to those features ends. Where a free plan exists, you may continue to use the free features. Refunds are dealt with under the [Refund, Cancellation and Subscription Policy](/legal/refunds/).
+You can cancel at any time: SafeSpace inside the app (Profile → Subscription → Cancel subscription), ShiftMate SA Pro inside the ShiftMate SA app, and PatrolMate SA by the firm owner inside PatrolMate SA. Your paid features then remain available until the end of the period you have already paid for, after which the licence to those features ends. Where a free plan exists, you may continue to use the free features. Refunds are dealt with under the [Refund, Cancellation and Subscription Policy](/legal/refunds/).
 
 ## 6. Free versions and trials
 

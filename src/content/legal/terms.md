@@ -1,7 +1,7 @@
 ---
 title: Terms and Conditions
 short: Terms & Conditions
-effective: 29/11/2026
+effective: 30/11/2026
 status: approved
 order: 2
 summary: The terms that govern buying and using Zephyr Consulting software products and services.
@@ -13,7 +13,7 @@ These Terms and Conditions govern the purchase and use of software products and 
 
 By downloading, installing, accessing, subscribing to, or using a product, the customer ("you" or "the user") agrees to these Terms and Conditions and the applicable product licence, provided that the terms have been made reasonably available before use or purchase.
 
-Where a purchase is made through the website, the customer must be given an opportunity to review the applicable terms before completing the transaction.
+Our products are not sold through the website. Where a purchase is made inside one of our apps, the customer must be given an opportunity to review the applicable terms before completing the transaction.
 
 If you do not agree to these terms, do not download, install, access, or use the relevant product. If you have already paid, contact us to discuss the available remedies under the [Refund and Cancellation Policy](/legal/refunds/) and applicable law.
 
@@ -51,7 +51,7 @@ The current intended retail prices are:
 
 - Free download from the SafeSpace page on our website (Android only).
 - 14-day free trial with all features; no payment details are needed for the trial.
-- After the trial: R25 per month (monthly subscription only), purchased inside the SafeSpace app and paid through PayFast. There is no once-off purchase option, and SafeSpace is not sold through the website checkout.
+- After the trial: R25 per month (monthly subscription only), purchased inside the SafeSpace app and paid through PayFast. There is no once-off purchase option.
 - Without a subscription, the panic button, Volume-Up shortcut, accident detection, live tracking and alerts to one emergency contact continue to work.
 
 **ShiftMate SA**
@@ -65,11 +65,22 @@ The current intended retail prices are:
 - R15 per CV, paid once to save and download that CV as a PDF.
 - No subscription.
 
+**PatrolMate SA**
+
+- R249 per active site per month, with unlimited guards.
+- The first site is free for 30 days.
+
+**ECHOLOCK**
+
+- Free to play in the browser on our website.
+
+All paid products are purchased inside the relevant app and paid through PayFast, not through this website.
+
 Subscriptions renew automatically at the end of each billing period until cancelled (see section 13).
 
 IT services are quoted individually. A quotation will specify the agreed scope, price, deliverables, payment milestones, and applicable terms.
 
-Prices will be displayed before checkout. Any applicable taxes or additional charges will be disclosed as required by law.
+Prices will be displayed inside the app before you pay. Any applicable taxes or additional charges will be disclosed as required by law.
 
 ## 5. Product development and availability
 
@@ -85,9 +96,9 @@ Payments are intended to be processed through Payfast for products and services 
 
 We do not intend to process payments on behalf of unrelated third-party sellers.
 
-An order is subject to successful payment verification and product availability. Customers should retain their order or payment reference.
+A purchase is subject to successful payment verification and product availability. Customers should retain their payment reference (the PayFast reference on their receipt).
 
-Purchases on the website require a free Zephyr Consulting customer account. Payment is made on Payfast's secure payment page; Zephyr Consulting does not receive or store full payment card details. For subscriptions, the customer authorises Payfast to charge the subscription fee at the start of each billing period until the subscription is cancelled. Invoices for each payment are available in the customer's account.
+Purchases are made inside the relevant app. Payment is made on Payfast's secure payment page; Zephyr Consulting does not receive or store full payment card details. For subscriptions, the customer authorises Payfast to charge the subscription fee at the start of each billing period until the subscription is cancelled.
 
 ## 7. Software ownership and licence
 
@@ -154,7 +165,7 @@ Refunds and cancellations are governed by the published [Refund and Cancellation
 
 Any administrative or usage-related deduction must be lawful and must not reduce a refund below an amount the law requires to be returned.
 
-SafeSpace subscriptions may be cancelled at any time inside the app under Profile → Subscription → Cancel subscription, or by contacting us. ShiftMate SA subscriptions may be cancelled at any time by turning auto-renew off under My account → Subscriptions, or by contacting us. Cancellation stops future renewals; access to the paid features continues until the end of the period already paid for, as set out in the [Refund, Cancellation and Subscription Policy](/legal/refunds/#5-subscriptions-safespace-and-shiftmate-sa-pro).
+SafeSpace subscriptions may be cancelled at any time inside the app under Profile → Subscription → Cancel subscription, or by contacting us. ShiftMate SA subscriptions may be cancelled at any time inside the ShiftMate SA app, or by contacting us. PatrolMate SA subscriptions may be cancelled at any time by the firm owner inside PatrolMate SA, or by contacting us. Cancellation stops future renewals; access to the paid features continues until the end of the period already paid for, as set out in the [Refund, Cancellation and Subscription Policy](/legal/refunds/#5-subscriptions).
 
 Nothing in these terms removes mandatory statutory rights.
 

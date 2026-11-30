@@ -5,6 +5,7 @@
 import seed from '../data/catalog.seed.json';
 import { SAFESPACE } from '../data/safespace';
 import { PRODUCT_LOGOS } from '../data/logos';
+import { appAccess } from '../data/apps';
 
 export type Kind = 'product' | 'service';
 export type Accent = 'gold' | 'amber' | 'violet';
@@ -77,7 +78,7 @@ function normalize(raw: any): CatalogItem | null {
 }
 
 /**
- * SafeSpace is downloaded from its product page and paid for inside the app, never through /checkout/.
+ * SafeSpace is downloaded from its product page and paid for inside the app.
  * Its wording, price and button always come from data/safespace.ts, whatever the Supabase row says,
  * so the site can't contradict the app. Layout fields (icon, accent, order, featured) still come from the row.
  */
@@ -95,8 +96,14 @@ function withSafeSpaceFacts(i: CatalogItem): CatalogItem {
   };
 }
 
-/** Products that can't be bought through the website checkout (they're bought inside the app). */
-export const APP_ONLY_PRODUCTS = [SAFESPACE.slug];
+/**
+ * Apps are never sold on this website: how each one is reached (download, play, open, coming soon) and any price
+ * wording come from data/apps.ts, whatever the Supabase row says.
+ */
+function withAppAccess(i: CatalogItem): CatalogItem {
+  const a = appAccess(i.slug);
+  return { ...i, price_label: a.priceLabel ?? i.price_label, cta_url: null, cta_label: a.status === 'download' ? i.cta_label : null };
+}
 
 let cache: Promise<CatalogItem[]> | undefined;
 
@@ -116,6 +123,7 @@ export function getCatalog(): Promise<CatalogItem[]> {
     const seen = new Set<string>();
     return rows
       .map(normalize)
+      .map((i) => (i && i.kind === 'product' ? withAppAccess(i) : i))
       .map((i) => (i && i.kind === 'product' && i.slug === SAFESPACE.slug ? withSafeSpaceFacts(i) : i))
       // Official app logos (data/logos.ts) replace the generic icon.
       .map((i) => (i && i.kind === 'product' && PRODUCT_LOGOS[i.slug] ? { ...i, image_url: PRODUCT_LOGOS[i.slug] } : i))

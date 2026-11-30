@@ -1,6 +1,6 @@
 ---
 // SafeSpace: download page. The app is installed from here and subscribed to inside the app
-// (14-day free trial, then R25/month via PayFast). There is no website checkout for SafeSpace.
+// (14-day free trial, then R25/month via PayFast). Like every Zephyr app, it is not sold on the website.
 // Every fact on this page comes from data/safespace.ts.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -62,7 +62,7 @@ const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
             <ul class="ticks">{SAFESPACE_PLANS.full.map((f) => <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg>{f}</li>)}</ul>
           </div>
         </div>
-        <p class="ss-note">Every new account starts with a <b>{SAFESPACE.trialDays}-day free trial</b> of the full subscription – no card needed. To subscribe, open the app and go to <b>Profile → Subscription</b>. Payments are processed by PayFast and renew monthly until you cancel in the app. SafeSpace isn't sold through this website's checkout.</p>
+        <p class="ss-note">Every new account starts with a <b>{SAFESPACE.trialDays}-day free trial</b> of the full subscription – no card needed. To subscribe, open the app and go to <b>Profile → Subscription</b>. Payments are processed by PayFast and renew monthly until you cancel in the app. Nothing is sold through this website.</p>
 
         <h2 id="requirements">Phone requirements</h2>
         <dl class="ss-req">

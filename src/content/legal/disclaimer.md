@@ -15,7 +15,7 @@ The information on zephyrconsulting.co.za (the "website") is provided by Zephyr 
 
 Product pages describe what our software does or is intended to do. Some features may be planned, in development or not yet available on every device. A product page or listing does not by itself mean that a product or feature is ready for delivery, and planned features are not guaranteed until they have been released. Screenshots, images and examples are illustrative.
 
-Prices shown on the website are confirmed at checkout before you pay. Your purchase is governed by our [Terms and Conditions](/legal/terms/), [Product Licence](/legal/licence/) and [Refund, Cancellation and Subscription Policy](/legal/refunds/).
+Prices shown on the website are confirmed inside the app before you pay. Your purchase is governed by our [Terms and Conditions](/legal/terms/), [Product Licence](/legal/licence/) and [Refund, Cancellation and Subscription Policy](/legal/refunds/).
 
 ## 3. SafeSpace is not an emergency service
 

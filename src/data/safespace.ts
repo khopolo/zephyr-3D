@@ -1,6 +1,6 @@
 // SafeSpace: the single source of truth for everything the website says about SafeSpace.
 //
-// SafeSpace is NOT sold through the website checkout. Customers download the Android app here,
+// SafeSpace is NOT sold on the website (no Zephyr app is). Customers download the Android app here,
 // get a 14-day free trial with every feature, and subscribe (R25/month, PayFast) inside the app.
 // The catalogue row in Supabase is overridden by these values (see lib/catalog.ts), so the
 // website can never show a price, feature or buying route that doesn't match the app.

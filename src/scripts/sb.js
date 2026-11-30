@@ -41,16 +41,6 @@ export async function callJson(name, body) {
   return out;
 }
 
-/** Start PayFast checkout for an order: posts the signed form the server returns. */
-export async function payOrder(orderId) {
-  const { url, fields } = await callJson('payfast-checkout', { order_id: orderId });
-  const f = document.createElement('form');
-  f.method = 'POST'; f.action = url; f.style.display = 'none';
-  for (const [k, v] of fields) { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; f.append(i); }
-  document.body.append(f);
-  f.submit();
-}
-
 export const loginUrl = (next = location.pathname + location.search) => `/login/?next=${encodeURIComponent(next)}`;
 
 /**

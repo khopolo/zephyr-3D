@@ -1,19 +1,17 @@
 ---
-// My account dashboard (account required). Tabs: overview, orders & payments, subscriptions, support, profile,
-// security. Behaviour lives in src/scripts/account.js; data comes from Supabase (see the accounts migration).
+// My account dashboard (account required). Tabs: overview, support, profile, security.
+// There are no orders or subscriptions here: every app takes payment inside the app. Behaviour lives in src/scripts/account.js; data comes from Supabase (see the accounts migration).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 
 const tabs = [
   ['overview', 'Overview', '<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>'],
-  ['orders', 'Orders & payments', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>'],
-  ['subscriptions', 'Subscriptions', '<path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/>'],
   ['support', 'Support', '<path d="M4 5h16v11H8l-4 4z"/>'],
   ['profile', 'Profile', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'],
   ['security', 'Security', '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'],
 ];
 ---
-<Base title="My account — Zephyr Consulting" description="Manage your Zephyr Consulting account: orders, payments, subscriptions, support and settings.">
+<Base title="My account — Zephyr Consulting" description="Manage your Zephyr Consulting account: support tickets, profile and settings.">
   <PageHero eyebrow="MY ACCOUNT" title="Your account" crumbs={[{ href: '', label: 'My account' }]}>
     <p class="lead" id="hello" hidden></p>
   </PageHero>
@@ -33,8 +31,6 @@ const tabs = [
           <!-- Overview -->
           <section data-pane="overview">
             <div class="stat-row">
-              <a class="panel stat" href="#subscriptions"><b data-stat="subs">–</b><span>Active subscriptions</span></a>
-              <a class="panel stat" href="#orders"><b data-stat="orders">–</b><span>Orders</span></a>
               <a class="panel stat" href="#support"><b data-stat="tickets">–</b><span>Open tickets</span></a>
             </div>
             <div class="panel">
@@ -45,36 +41,6 @@ const tabs = [
               <a class="btn p" href="/products/">Browse products <svg aria-hidden="true"><use href="#arr"/></svg></a>
               <a class="btn" href="/support/ticket/">Request support</a>
               <a class="btn" href="#profile">Edit profile</a>
-            </div>
-          </section>
-
-          <!-- Orders & payments -->
-          <section data-pane="orders" hidden>
-            <div class="panel">
-              <div class="acct-head"><h2 class="cat-h">Orders</h2><a class="btn" href="/products/">Browse products</a></div>
-              <div class="acct-list" data-list="orders"><p class="fine">Loading…</p></div>
-            </div>
-            <div class="panel">
-              <div class="acct-head"><h2 class="cat-h">Payments & refunds</h2></div>
-              <div class="acct-list" data-list="transactions"><p class="fine">Loading…</p></div>
-            </div>
-            <div class="panel">
-              <h2 class="cat-h">Statement</h2>
-              <form id="statement-form" class="statement" novalidate>
-                <label>From<input type="date" name="from" required /></label>
-                <label>To<input type="date" name="to" required /></label>
-                <button class="btn" type="submit">Download PDF statement</button>
-              </form>
-              <p class="auth-msg" id="statement-msg" role="status" aria-live="polite"></p>
-            </div>
-          </section>
-
-          <!-- Subscriptions -->
-          <section data-pane="subscriptions" hidden>
-            <div class="panel">
-              <div class="acct-head"><h2 class="cat-h">Subscriptions</h2></div>
-              <div class="acct-list" data-list="subscriptions"><p class="fine">Loading…</p></div>
-              <p class="fine">Turning auto-renew off keeps your plan until the end of the current period. Need a refund or a plan change? <a href="/support/ticket/?type=billing">Log a billing ticket</a>.</p>
             </div>
           </section>
 
@@ -106,7 +72,7 @@ const tabs = [
                 <label>Full name<input name="full_name" required autocomplete="name" maxlength="120" /></label>
                 <label>Phone <small>(optional)</small><input name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
               </div>
-              <label>Company <small>(optional, shown on invoices)</small><input name="company" autocomplete="organization" maxlength="120" /></label>
+              <label>Company <small>(optional)</small><input name="company" autocomplete="organization" maxlength="120" /></label>
               <label class="check"><input type="checkbox" name="marketing" /> Email me about new products and offers</label>
               <button class="btn p" type="submit" style="justify-self:start">Save profile</button>
               <p class="auth-msg" role="status" aria-live="polite"></p>
@@ -139,7 +105,7 @@ const tabs = [
             </div>
             <form class="panel danger" id="delete-form" novalidate>
               <h2 class="cat-h">Delete account</h2>
-              <p>This permanently deletes your account, profile and support tickets, and cancels any active subscriptions. We keep a record of past orders and payments without your name or email, because tax law requires it. This can't be undone.</p>
+              <p>This permanently deletes your account, profile and support tickets. App subscriptions are paid and managed inside each app, so cancel those in the app. This can't be undone.</p>
               <label>Type <b>DELETE</b> to confirm<input name="confirm" autocomplete="off" /></label>
               <button class="btn danger-btn" type="submit" style="justify-self:start">Delete my account</button>
               <p class="auth-msg" role="status" aria-live="polite"></p>

@@ -6,4 +6,5 @@
 // and add a line below. Products without a logo keep their built-in icon.
 export const PRODUCT_LOGOS: Record<string, string> = {
   safespace: '/images/products/safespace.webp',
+  patrolmate: '/images/products/patrolmate.webp',
 };

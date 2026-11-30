@@ -1,4 +1,4 @@
-// Small helpers shared by the account-only pages (ticket, checkout, account).
+// Small helpers shared by the account-only pages (ticket, account).
 import { contact } from '../data/site.js';
 
 /** Shown in place of the page when Supabase isn't configured, so accounts can't work yet. */
