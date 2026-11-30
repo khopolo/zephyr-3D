@@ -1,5 +1,10 @@
 # Card payments, email alerts, invoices and statements
 
+> **Switched off (30 November 2026).** Every Zephyr app now takes payment inside the app, so the website has no checkout:
+> `/checkout/` and the account page's orders, payments and subscriptions tabs were removed, every website plan is inactive,
+> and the database refuses new orders (migration `20261204000000_apps_paid_in_app.sql`). The tables and Edge Functions
+> below are kept for now. This document describes how the website checkout used to work.
+
 How the money side works and how to switch it on. Read `docs/ACCOUNTS.md` first (customer accounts).
 
 ## How it works

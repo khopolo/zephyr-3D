@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy and Personal Information Protection
 short: Privacy Policy (POPIA)
-effective: 29/11/2026
+effective: 30/11/2026
 status: approved
 order: 1
 summary: How Zephyr Consulting handles personal information under the Protection of Personal Information Act (POPIA).
@@ -47,9 +47,9 @@ Where the application stores these records locally, the user remains responsible
 
 ## 5. Website, purchases, and payment information
 
-When a customer purchases a product or subscription, limited transaction information is processed to confirm payment and provide the purchased product.
+Our products are not sold through the website. When a customer purchases a product or subscription inside one of our apps, limited transaction information is processed to confirm payment and provide the purchased product.
 
-This includes the order reference, transaction and invoice numbers, the product and plan purchased, the amount paid, payment and subscription status, renewal dates, the Payfast payment reference, and any note the customer adds to an order. We use this information to provide the product, manage subscriptions, issue invoices, credit notes and statements, respond to enquiries, and meet recordkeeping obligations.
+This includes the product and plan purchased, the amount paid, payment and subscription status, renewal dates and the Payfast payment reference. We use this information to provide the product, manage subscriptions, respond to enquiries, and meet recordkeeping obligations.
 
 Payfast handles payment processing. Customers enter their card or payment details on Payfast's own payment page; Zephyr Consulting does not receive or store full payment card details.
 
@@ -71,7 +71,7 @@ A free customer account is needed to buy products, manage subscriptions and log 
 
 **Support tickets.** When you log a ticket we store its category, the product concerned, the subject, your messages, our replies, and the ticket status, so that we can help you and you can follow the conversation in your account.
 
-**Emails we send.** We send emails that are necessary for your account and purchases: email confirmation and password reset links, payment receipts, ticket confirmations and replies, and notices about your subscriptions. Our staff also receive an email alert containing the relevant order or ticket details when you place an order, make a payment or log or reply to a ticket.
+**Emails we send.** We send emails that are necessary for your account and purchases: email confirmation and password reset links, payment receipts, ticket confirmations and replies, and notices about your subscriptions. Our staff also receive an email alert containing the relevant ticket details when you log or reply to a ticket.
 
 **Why we process it.** We process this information to create and secure your account, perform our agreement with you (providing products, subscriptions and support), comply with legal obligations such as tax recordkeeping, and pursue our legitimate interest in protecting our services against fraud and misuse.
 
@@ -82,7 +82,7 @@ We use the following service providers (operators) to run our website and servic
 | Provider | What they do for us | Information involved |
 |---|---|---|
 | **Payfast** (South Africa) | Card and Instant EFT payments, recurring subscription billing | Name, email address, payment details, amounts and payment references |
-| **Supabase** (United States) | Database, customer accounts and sign-in, and the server functions that run our checkout, emails and invoices | Account, profile, order, payment, subscription and ticket information |
+| **Supabase** (United States) | Database, customer accounts and sign-in, and the server functions that send our emails | Account, profile and ticket information, and the payment and subscription records of apps that use Supabase |
 | **Resend** (United States) | Sending account, receipt and ticket emails | Name, email address and the content of the email |
 | **Google** (United States) | Optional "Sign in with Google"; web fonts used on our website | For sign-in: name, email address, profile picture. For fonts: your IP address and browser details when the page loads |
 | Our website hosting provider | Serving the website to your browser | IP address and technical request information |
@@ -120,7 +120,7 @@ Signed-in customers can exercise many of these rights themselves under My accoun
 
 - **Profile:** view and correct your name, phone number and company, and change your marketing preference.
 - **Security:** change your email address or password, sign out of all devices, and delete your account.
-- **Orders & payments:** view your orders and payments and download invoices, credit notes and statements.
+- **Support:** view your support tickets and our replies.
 
 For anything else, contact our Information Officer (section 16).
 
@@ -136,13 +136,13 @@ Specifically:
 
 - **Account and profile information** is kept while your account is open and is deleted when you delete your account.
 - **Support tickets and messages** are kept while your account is open and are deleted when you delete your account.
-- **Order, invoice, payment and subscription records** must be kept for the periods required by tax and company law (currently five years under the Tax Administration Act 28 of 2011, and up to seven years for accounting records under the Companies Act 71 of 2008). When you delete your account, your name, email address and order notes are removed from these records so that they no longer identify you, and any active subscription is cancelled.
+- **Payment and subscription records** must be kept for the periods required by tax and company law (currently five years under the Tax Administration Act 28 of 2011, and up to seven years for accounting records under the Companies Act 71 of 2008). Where such records are linked to a website account that is deleted, your name and email address are removed from them so that they no longer identify you.
 - **Contact-form messages and emails** are kept for as long as needed to deal with the enquiry and any follow-up.
 - Information held by **Payfast** and our other service providers is retained under their own legal obligations and policies.
 
 ## 14. Security
 
-We apply reasonable technical and organisational safeguards appropriate to the information processed. These include encrypted (HTTPS) connections, hashed passwords, access controls that allow each customer to see only their own orders, payments, subscriptions and tickets, limited staff access, and keeping card details with Payfast rather than on our systems.
+We apply reasonable technical and organisational safeguards appropriate to the information processed. These include encrypted (HTTPS) connections, hashed passwords, access controls that allow each customer to see only their own account information and tickets, limited staff access, and keeping card details with Payfast rather than on our systems.
 
 Customers should use secure devices, protect account credentials, install updates, and exercise care when sharing sensitive information. Please do not include passwords, card details or medical information in support tickets.
 

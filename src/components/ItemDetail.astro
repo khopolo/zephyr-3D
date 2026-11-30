@@ -2,6 +2,7 @@
 // Detail page body shared by /products/[slug] and /services/[slug].
 import type { CatalogItem } from '../lib/catalog';
 import { paragraphs } from '../lib/catalog';
+import { appAccess } from '../data/apps';
 import PageHero from './PageHero.astro';
 import ItemIcon from './ItemIcon.astro';
 import ItemCard from './ItemCard.astro';
@@ -11,9 +12,12 @@ const { item, related } = Astro.props;
 const isProduct = item.kind === 'product';
 const section = isProduct ? { href: '/products/', label: 'Products' } : { href: '/services/', label: 'Services' };
 const enquire = `/contact/?topic=${encodeURIComponent(item.name)}`;
-const external = !!item.cta_url;
-// Buying a product happens on /checkout/, which requires an account. Services are still requested via Contact.
-const buy = `/checkout/?item=${encodeURIComponent(item.slug)}`;
+// Products are never sold here: each app takes payment inside the app (see data/apps.ts).
+// Services are requested via Contact.
+const access = isProduct ? appAccess(item.slug) : null;
+const go = access && (access.status === 'play' || access.status === 'open') ? access : null;
+const soon = access?.status === 'coming-soon';
+const offsite = !!go && /^https?:\/\//.test(go.url);
 ---
 <PageHero
   eyebrow={item.category ?? (isProduct ? 'Product' : 'Service')}
@@ -36,18 +40,21 @@ const buy = `/checkout/?item=${encodeURIComponent(item.slug)}`;
       )}
     </article>
     <aside class="panel side">
-      {item.price_label && (<><div class="tag">PRICING</div><p class="price">{item.price_label}</p></>)}
+      {soon && <div class="soon-tag">COMING SOON</div>}
+      {item.price_label && (<><div class="tag">{soon ? 'PLANNED PRICING' : 'PRICING'}</div><p class="price">{item.price_label}</p></>)}
       <div class="ctas">
-        {external
-          ? <a class="btn p" href={item.cta_url} rel="noopener" target="_blank">{item.cta_label ?? `Get ${item.name}`} <svg aria-hidden="true"><use href="#arr"/></svg></a>
-          : isProduct
-            ? <a class="btn p" href={buy}>{item.cta_label ?? `Buy ${item.name}`} <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        {go
+          ? <a class="btn p" href={go.url} {...(offsite ? { rel: 'noopener', target: '_blank' } : {})}>{go.label} <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          : soon
+            ? <a class="btn p" href={enquire}>Ask about {item.name} <svg aria-hidden="true"><use href="#arr"/></svg></a>
             : <a class="btn p" href={enquire}>{item.cta_label ?? 'Request this service'} <svg aria-hidden="true"><use href="#arr"/></svg></a>}
-        <a class="btn" href={enquire}>Ask a question</a>
+        {!soon && <a class="btn" href={enquire}>Ask a question</a>}
       </div>
-      {isProduct && !external
-        ? <p class="fine">You'll need a free Zephyr account to buy. <a href="/login/#signup">Create one</a> or sign in at checkout.</p>
-        : <p class="fine">We reply within one business day.</p>}
+      {go
+        ? <p class="fine">{go.note}</p>
+        : soon
+          ? <p class="fine">{item.name} isn't available yet. Ask us and we'll let you know when it launches. Payments will be made inside the app, not on this website.</p>
+          : <p class="fine">We reply within one business day.</p>}
     </aside>
   </div>
 </section>

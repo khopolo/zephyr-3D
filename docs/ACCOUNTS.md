@@ -32,7 +32,7 @@ Customers appear in Supabase under **Authentication → Users**.
 
 | Action | Page | Account? |
 |---|---|---|
-| Buy a product | `/checkout/?item=<slug>` (the **Buy** button on each product page) | **Yes** |
+| Download SafeSpace | `/products/safespace/` | **Yes** |
 | Log a ticket / request support | `/support/ticket/` (`?type=licence`, `?type=billing` preselect a category) | **Yes** |
 | Manage the account | `/account/` | **Yes** |
 | Contact us, ask a question, request a service | `/contact/` | No |

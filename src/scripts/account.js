@@ -1,21 +1,21 @@
 // My account dashboard. Everything is read/written with the customer's own session; the database (RLS + the
 // self-service functions in the accounts migration) decides what they may see and change.
-import { sb, requireUser, displayName, esc, callFunction, callJson, payOrder } from './sb.js';
+// There are no orders, payments or subscriptions here: every app takes payment inside the app.
+import { sb, requireUser, displayName, esc } from './sb.js';
 import { gateNotLive, date, statusLabel } from './account-ui.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const say = (form, text, kind = 'err') => { const m = $('.auth-msg', form); m.textContent = text; m.dataset.kind = kind; };
-const money = (n, cur = 'ZAR') => new Intl.NumberFormat('en-ZA', { style: 'currency', currency: cur || 'ZAR' }).format(Number(n));
 const pill = (s) => `<em class="pill s-${esc(s)}">${esc(statusLabel(s))}</em>`;
 const empty = (text) => `<p class="fine">${text}</p>`;
 const failed = (what, err) => `<p class="auth-msg" data-kind="err">Couldn't load your ${what}: ${esc(err.message)}</p>`;
 
 let user = null;
-const data = { orders: [], transactions: [], subscriptions: [], tickets: [] };
+const data = { tickets: [] };
 
 // ---------- tabs (hash based, so links like /account/#support work) ----------
-const TABS = ['overview', 'orders', 'subscriptions', 'support', 'profile', 'security'];
+const TABS = ['overview', 'support', 'profile', 'security'];
 function showTab() {
   const id = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
   $$('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== id; });
@@ -26,56 +26,8 @@ addEventListener('hashchange', showTab);
 
 // ---------- loading ----------
 async function load() {
-  const [o, t, s, k] = await Promise.all([
-    sb.from('orders').select('id,ref,item_name,price_label,amount,status,note,created_at').order('created_at', { ascending: false }),
-    sb.from('transactions').select('id,ref,document_no,kind,amount,currency,status,method,description,created_at').order('created_at', { ascending: false }),
-    sb.from('subscriptions').select('id,ref,item_name,plan,price_label,status,current_period_end,cancel_at_period_end,started_at,provider').order('created_at', { ascending: false }),
-    sb.from('support_tickets').select('id,ref,subject,category,product,status,message,created_at,updated_at').order('updated_at', { ascending: false }),
-  ]);
-  renderOrders(o); renderTransactions(t); renderSubs(s); renderTickets(k); renderOverview();
-}
-
-function renderOrders({ data: rows, error }) {
-  const el = $('[data-list="orders"]');
-  if (error) return (el.innerHTML = failed('orders', error));
-  data.orders = rows;
-  el.innerHTML = rows.length ? rows.map((o) => `
-    <div class="acct-row">
-      <div><b>${esc(o.item_name)}</b><span>${esc(o.ref)} · ${date(o.created_at)}${o.price_label ? ' · ' + esc(o.price_label) : ''}</span></div>
-      <div class="row-end">${pill(o.status)}${['pending', 'awaiting_payment'].includes(o.status) ? `${o.amount ? `<button type="button" class="btn p sm" data-pay-order="${esc(o.id)}">Pay now</button>` : ''}<button type="button" class="linkish" data-cancel-order="${esc(o.id)}">Cancel</button>` : ''}</div>
-    </div>`).join('') : empty('No orders yet. <a href="/products/">Browse products</a>.');
-}
-
-function renderTransactions({ data: rows, error }) {
-  const el = $('[data-list="transactions"]');
-  if (error) return (el.innerHTML = failed('payments', error));
-  data.transactions = rows;
-  el.innerHTML = rows.length ? rows.map((p) => `
-    <div class="acct-row">
-      <div><b>${esc(p.description || (p.kind === 'refund' ? 'Refund' : 'Payment'))}</b><span>${esc(p.document_no || p.ref)} · ${date(p.created_at)}${p.method ? ' · ' + esc(p.method) : ''}</span></div>
-      <div class="row-end"><b class="amt ${p.kind === 'refund' ? 'refund' : ''}">${p.kind === 'refund' ? '−' : ''}${money(p.amount, p.currency)}</b>${p.status !== 'succeeded' ? pill(p.status) : `<button type="button" class="btn sm" data-invoice="${esc(p.id)}" data-name="${esc(p.document_no || p.ref)}">${p.kind === 'refund' ? 'Credit note' : 'Invoice'} PDF</button>`}</div>
-    </div>`).join('') : empty('No payments yet. Payments and refunds show here once they’re processed.');
-}
-
-function renderSubs({ data: rows, error }) {
-  const el = $('[data-list="subscriptions"]');
-  if (error) return (el.innerHTML = failed('subscriptions', error));
-  data.subscriptions = rows;
-  el.innerHTML = rows.length ? rows.map((s) => {
-    const live = ['trialing', 'active', 'past_due'].includes(s.status);
-    const when = s.current_period_end ? date(s.current_period_end) : null;
-    const line = !live ? `Started ${date(s.started_at)}`
-      : s.cancel_at_period_end ? `Ends ${when ?? 'at the end of this period'} · auto-renew off`
-      : when ? `Renews ${when}` : 'Auto-renews';
-    return `
-    <div class="acct-row sub">
-      <div><b>${esc(s.item_name)} — ${esc(s.plan)}</b><span>${esc(s.ref)}${s.price_label ? ' · ' + esc(s.price_label) : ''} · ${esc(line)}</span></div>
-      <div class="row-end">${pill(s.status === 'active' && s.cancel_at_period_end ? 'ending' : s.status)}
-        ${!live ? '' : s.provider === 'payfast'
-          ? (s.cancel_at_period_end ? '' : `<button type="button" class="btn sm" data-cancel-sub="${esc(s.id)}">Turn auto-renew off</button>`)
-          : `<button type="button" class="btn sm" data-renew="${esc(s.id)}" data-on="${s.cancel_at_period_end ? '1' : '0'}">${s.cancel_at_period_end ? 'Turn auto-renew on' : 'Turn auto-renew off'}</button>`}</div>
-    </div>`;
-  }).join('') : empty('No subscriptions. Plans like ShiftMate Pro show here once they’re active.');
+  const k = await sb.from('support_tickets').select('id,ref,subject,category,product,status,message,created_at,updated_at').order('updated_at', { ascending: false });
+  renderTickets(k); renderOverview();
 }
 
 function renderTickets({ data: rows, error }) {
@@ -90,53 +42,15 @@ function renderTickets({ data: rows, error }) {
 }
 
 function renderOverview() {
-  $('[data-stat="subs"]').textContent = data.subscriptions.filter((s) => ['trialing', 'active', 'past_due'].includes(s.status)).length;
-  $('[data-stat="orders"]').textContent = data.orders.length;
   $('[data-stat="tickets"]').textContent = data.tickets.filter((t) => !['resolved', 'closed'].includes(t.status)).length;
-  const items = [
-    ...data.orders.map((o) => ({ at: o.created_at, text: `Order ${o.ref}: ${o.item_name}`, s: o.status, href: '#orders' })),
-    ...data.transactions.map((p) => ({ at: p.created_at, text: `${p.kind === 'refund' ? 'Refund' : 'Payment'} ${money(p.amount, p.currency)}${p.description ? ' · ' + p.description : ''}`, s: p.status, href: '#orders' })),
-    ...data.tickets.map((t) => ({ at: t.updated_at, text: `Ticket ${t.ref}: ${t.subject}`, s: t.status, href: '#support' })),
-  ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
+  const items = data.tickets.map((t) => ({ at: t.updated_at, text: `Ticket ${t.ref}: ${t.subject}`, s: t.status, href: '#support' })).slice(0, 6);
   $('[data-list="recent"]').innerHTML = items.length
     ? items.map((i) => `<a class="acct-row" href="${i.href}"><div><b>${esc(i.text)}</b><span>${date(i.at)}</span></div>${pill(i.s)}</a>`).join('')
-    : empty('Nothing yet. When you buy a product or log a ticket, it shows up here.');
+    : empty('Nothing yet. When you log a support ticket, it shows up here.');
 }
 
 // ---------- actions on lists ----------
 document.addEventListener('click', async (e) => {
-  const cancel = e.target.closest('[data-cancel-order]');
-  if (cancel) {
-    if (!confirm('Cancel this order?')) return;
-    cancel.disabled = true;
-    const { error } = await sb.rpc('cancel_my_order', { p_order: cancel.dataset.cancelOrder });
-    if (error) { alert(error.message); cancel.disabled = false; return; }
-    return load();
-  }
-  const pay = e.target.closest('[data-pay-order]');
-  if (pay) {
-    pay.disabled = true; pay.textContent = 'Opening PayFast…';
-    try { await payOrder(pay.dataset.payOrder); } catch (err) { alert(err.message); pay.disabled = false; pay.textContent = 'Pay now'; }
-    return;
-  }
-  const inv = e.target.closest('[data-invoice]');
-  if (inv) return download(inv, { type: 'invoice', id: inv.dataset.invoice }, `Zephyr-${inv.dataset.name}.pdf`);
-  const csub = e.target.closest('[data-cancel-sub]');
-  if (csub) {
-    if (!confirm('Turn auto-renew off? Your card won\u2019t be charged again, and your plan stays active until the end of the current period.')) return;
-    csub.disabled = true;
-    try { await callJson('subscription-cancel', { subscription_id: csub.dataset.cancelSub }); } catch (err) { alert(err.message); csub.disabled = false; return; }
-    return load();
-  }
-  const renew = e.target.closest('[data-renew]');
-  if (renew) {
-    const turnOn = renew.dataset.on === '1';
-    if (!turnOn && !confirm('Turn auto-renew off? Your plan stays active until the end of the current period, then stops.')) return;
-    renew.disabled = true;
-    const { error } = await sb.rpc('set_subscription_renewal', { p_subscription: renew.dataset.renew, p_renew: turnOn });
-    if (error) { alert(error.message); renew.disabled = false; return; }
-    return load();
-  }
   const tk = e.target.closest('[data-ticket]');
   if (tk) return openTicket(tk.dataset.ticket);
   if (e.target.closest('[data-ticket-back]')) return closeTicket();
@@ -194,32 +108,6 @@ $('[data-close-ticket]').addEventListener('click', async () => {
   const { error } = await sb.rpc('close_my_ticket', { p_ticket: openId });
   if (error) return say(replyForm, error.message);
   const id = openId; await load(); openTicket(id);
-});
-
-// ---------- PDF downloads (invoices, credit notes, statements) ----------
-async function download(btn, query, filename, msgEl) {
-  const label = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
-  try {
-    const res = await callFunction('documents', { method: 'GET', query });
-    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Download failed (${res.status})`);
-    const url = URL.createObjectURL(await res.blob());
-    const a = Object.assign(document.createElement('a'), { href: url, download: filename });
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-    if (msgEl) msgEl.textContent = '';
-  } catch (err) {
-    if (msgEl) { msgEl.dataset.kind = 'err'; msgEl.textContent = err.message; } else alert(err.message);
-  } finally { btn.disabled = false; btn.textContent = label; }
-}
-const st = $('#statement-form');
-const isoDay = (d) => d.toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' });
-st.to.value = isoDay(new Date());
-st.from.value = isoDay(new Date(Date.now() - 365 * 864e5));
-st.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const msgEl = $('#statement-msg');
-  if (!st.from.value || !st.to.value || st.from.value > st.to.value) { msgEl.dataset.kind = 'err'; msgEl.textContent = 'Choose a start date before the end date.'; return; }
-  download($('button', st), { type: 'statement', from: st.from.value, to: st.to.value }, `Zephyr-statement-${st.from.value}-to-${st.to.value}.pdf`, msgEl);
 });
 
 // ---------- profile ----------

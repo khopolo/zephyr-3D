@@ -1,0 +1,37 @@
+// How people get each app, and what its page and card say about it.
+//
+// Every app takes payment INSIDE the app. Nothing is sold through this website: there is no website checkout.
+// A product that isn't listed here shows as "Coming soon", with a button to ask us about it.
+// When an app is ready, add it here (and its logo in data/logos.ts).
+//
+// These values win over the Supabase catalogue row, so the website can't show a buying route the app doesn't have.
+
+export type AppAccess =
+  /** Has its own page with a download button (products/<slug>.astro). */
+  | { status: 'download'; priceLabel?: string }
+  /** Free browser game, played on this website. */
+  | { status: 'play'; url: string; label: string; note: string; priceLabel?: string }
+  /** Web app hosted elsewhere; sign-up and billing happen there. */
+  | { status: 'open'; url: string; label: string; note: string; priceLabel?: string }
+  | { status: 'coming-soon'; priceLabel?: string };
+
+export const APP_ACCESS: Record<string, AppAccess> = {
+  safespace: { status: 'download' },
+  echolock: {
+    status: 'play',
+    url: '/play/echolock/',
+    label: 'Play free',
+    note: 'Free to play in your browser on a computer, tablet or phone. Nothing to download or pay for. Your progress is saved in the browser you play on.',
+    priceLabel: 'Free to play',
+  },
+  patrolmate: {
+    status: 'open',
+    url: 'https://app.patrolmate.co',
+    label: 'Start free trial',
+    note: 'Your first site is free for 30 days. After that, billing is handled inside PatrolMate SA, paid securely through PayFast.',
+    priceLabel: 'R249 per site per month · first site free for 30 days',
+  },
+};
+
+export const appAccess = (slug: string): AppAccess => APP_ACCESS[slug] ?? { status: 'coming-soon' };
+export const isComingSoon = (slug: string) => appAccess(slug).status === 'coming-soon';

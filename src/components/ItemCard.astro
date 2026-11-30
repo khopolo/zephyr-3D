@@ -1,11 +1,14 @@
 ---
 import type { CatalogItem } from '../lib/catalog';
 import { itemHref } from '../lib/catalog';
+import { isComingSoon } from '../data/apps';
 import ItemIcon from './ItemIcon.astro';
 interface Props { item: CatalogItem; uid?: string }
 const { item, uid } = Astro.props;
+const soon = item.kind === 'product' && isComingSoon(item.slug);
 ---
 <a class="pc" href={itemHref(item)}>
+  {soon && <span class="soon-tag">COMING SOON</span>}
   <ItemIcon item={item} uid={uid} />
   <h3>{item.name}</h3>
   {item.tagline && <p>{item.tagline}</p>}

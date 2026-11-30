@@ -51,10 +51,11 @@ from `src/data/catalog.seed.json`, and the account pages say accounts aren't swi
 | `/business-solutions/` | Business Solutions services and Business Software products | |
 | `/about/`, `/support/`, `/contact/` | Static pages; Contact needs no account | |
 | `/login/` | Sign in / create account (sliding panels, draggable wasp coin) | |
-| `/checkout/?item=<slug>` | Choose a plan and pay with PayFast | Yes |
-| `/checkout/complete/` | Payment confirmation after PayFast | Yes |
+| `/play/echolock/` | ECHOLOCK, free to play (built from the game project with `npm run build:echolock`) | |
 | `/support/ticket/` | Log a support or licence ticket | Yes |
-| `/account/` | Overview, orders & payments (invoice/statement PDFs), subscriptions, support, profile, security | Yes |
+| `/account/` | Overview, support tickets, profile, security | Yes |
+
+Nothing is sold on the website: every app takes payment inside the app. How each app is reached (download, play, open the web app, or "Coming soon") is set in `src/data/apps.ts`.
 
 ## Structure
 
@@ -74,7 +75,7 @@ docs/                   CATALOGUE.md, ACCOUNTS.md, PAYMENTS.md
 src/
   lib/catalog.ts        Reads Supabase at build (fallback: data/catalog.seed.json)
   pages/                index, about, support, contact, game-studio, business-solutions, login, account,
-                        checkout (+ complete), support/ticket, products/[slug], services/[slug] (+ listings)
+                        support/ticket, products/[slug], services/[slug] (+ listings)
   layouts/Base.astro    <head>, SVG symbols, header/footer/dialogs, public Supabase config
   components/           Header, Footer, Overlays, HeroScene, Logo, PageHero, ItemCard, ItemDetail, ItemIcon, ContactForm
   assets/zephyr-logo.png  Official logo (optimised to WebP/JPEG at build)

@@ -1,7 +1,7 @@
 ---
 title: Refund, Cancellation and Subscription Policy
 short: Refund & Subscription Policy
-effective: 29/11/2026
+effective: 30/11/2026
 status: approved
 order: 3
 summary: How to request a refund, cancel a subscription, or stop using a Zephyr Consulting product.
@@ -17,7 +17,7 @@ This policy must be read together with the [Terms and Conditions](/legal/terms/)
 
 Zephyr Consulting offers a business refund-request period of 14 calendar days from the date the customer first receives access to or begins using the purchased product, whichever occurs first.
 
-Customers should submit their request within this period by logging a billing ticket from their account or emailing [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za), with their order reference, product name, payment date, and reason for the request (see section 8).
+Customers should submit their request within this period by logging a billing ticket from their account or emailing [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za), with the PayFast payment reference, product name, payment date, and reason for the request (see section 8).
 
 During the first 14 days, no discretionary cancellation fee will be charged under this policy. Refund eligibility and the amount payable will still be subject to applicable law and the circumstances of the purchase.
 
@@ -49,19 +49,21 @@ Refund requests will be handled under the 14-day policy above, subject to mandat
 
 If a CV that was paid for cannot be saved or downloaded, or the product is materially different from what was promised, Zephyr Consulting will consider the appropriate remedy required by the applicable law and agreement, which may include a refund or re-supply.
 
-## 5. Subscriptions: SafeSpace and ShiftMate SA Pro
+## 5. Subscriptions
 
 Subscription pricing is:
 
 - **SafeSpace:** free download with a 14-day free trial, then R25 per month. SafeSpace is available on a monthly subscription only, purchased inside the SafeSpace app; there is no once-off purchase option. Nothing is charged during the trial unless you subscribe.
 - **ShiftMate SA Pro:** R39.99 per month, or R299.99 per year. The ShiftMate SA free plan has no charge.
+- **PatrolMate SA:** R249 per active site per month, with the first site free for 30 days.
 
-Subscriptions are paid through Payfast at the start of each billing period and renew automatically until cancelled.
+Subscriptions are purchased inside the relevant app, paid through Payfast at the start of each billing period, and renew automatically until cancelled.
 
 Customers may cancel a subscription at any time, or contact us as described in section 8:
 
 - **SafeSpace:** inside the app, under **Profile → Subscription → Cancel subscription**.
-- **ShiftMate SA Pro:** turn auto-renew off under **My account → Subscriptions** on our website.
+- **ShiftMate SA Pro:** inside the ShiftMate SA app.
+- **PatrolMate SA:** the firm owner cancels inside PatrolMate SA.
 
 Cancellation stops future renewals once it has been successfully processed, and no further payments will be taken. Access to the paid features continues until the end of the billing period already paid for, and then ends. No cancellation fee will be charged.
 
@@ -89,15 +91,14 @@ Customers remain entitled to any data-access, export, or other rights provided b
 
 ## 8. How to request a refund or cancel
 
-- **Cancel a subscription:** SafeSpace – in the app under Profile → Subscription → Cancel subscription. ShiftMate SA Pro – turn auto-renew off under My account → Subscriptions.
-- **SafeSpace refunds:** email [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za) from the Google address you use in the app, with the payment date and the PayFast reference from your receipt (SafeSpace payments are not listed in a website account).
-- **Request a refund:** log a billing ticket from your account at [Support → Log a ticket](/support/ticket/?type=billing), or email [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za).
+- **Cancel a subscription:** SafeSpace – in the app under Profile → Subscription → Cancel subscription. ShiftMate SA Pro – inside the ShiftMate SA app. PatrolMate SA – the firm owner, inside PatrolMate SA.
+- **Request a refund:** log a billing ticket from your account at [Support → Log a ticket](/support/ticket/?type=billing), or email [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za) from the email address you use in the app, with the payment date and the PayFast reference from your receipt. App payments are not listed in your website account.
 
 Include:
 
 - Your name or purchase identifier.
 - Product or subscription name.
-- Order or transaction reference.
+- PayFast payment reference.
 - Date of purchase or subscription.
 - A short description of your request.
 
