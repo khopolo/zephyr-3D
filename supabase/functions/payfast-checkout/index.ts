@@ -19,6 +19,8 @@ Deno.serve(async (req) => {
     .select('id, item_slug, item_name, price_label, amount, billing, status, plan_id').eq('id', orderId).maybeSingle();
   if (error || !order) return fail('Order not found.', 404);
   if (!['pending', 'awaiting_payment'].includes(order.status)) return fail('This order has already been paid or closed.');
+  // SafeSpace is subscribed to inside the Android app (its own PayFast subscription), never here.
+  if (order.item_slug === 'safespace') return fail('SafeSpace is subscribed to inside the app. Download it from the SafeSpace page.');
   if (!order.amount) return fail('This order can’t be paid online. We’ll email you payment details.');
 
   const m = merchant();

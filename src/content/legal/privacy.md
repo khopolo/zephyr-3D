@@ -19,7 +19,7 @@ Zephyr Consulting (Pty) Ltd, registration number 2026/772679/07, is the responsi
 
 Zephyr Consulting's intended approach is to minimise the collection and retention of customer personal information.
 
-We do not intend to maintain a central company database containing the personal information that customers enter into SafeSpace or ShiftMate SA. Where an application is designed to keep information on the customer's own device, the customer remains responsible for controlling that information on the device.
+We do not intend to maintain a central company database containing the personal information that customers enter into ShiftMate SA. Where an application is designed to keep information on the customer's own device, the customer remains responsible for controlling that information on the device. SafeSpace works differently because it has to alert other people: what it stores on our servers, and what stays on the phone, is described in section 3 and in the SafeSpace app privacy policy.
 
 However, certain limited information needs to be processed or retained in connection with customer accounts, purchases, payment verification, subscriptions, invoices, support requests, security, and legal obligations. This is described in sections 5 to 9. Payfast and the other service providers listed in section 8 process information necessary to provide their services.
 
@@ -27,21 +27,15 @@ We will not claim that information is stored exclusively on a customer's device 
 
 ## 3. Information relating to SafeSpace
 
-Depending on the features implemented and used, SafeSpace may involve information such as:
+SafeSpace is an Android app that is downloaded from our website and used with its own account (Google sign-in). It has its own detailed privacy policy, which applies to the app: [SafeSpace app privacy policy](https://marvelous-sorbet-738f4a.netlify.app/privacy.html). In summary:
 
-- Emergency contact names and contact details entered by the user.
-- Medical information or allergies entered by the user.
-- Location information when the user enables location-based features.
-- Emergency alert and check-in information.
-- Device permissions and technical information required to operate supported features.
+- **Stored on SafeSpace's servers:** your Google account email, your name and phone number, your emergency contacts' names and numbers, your subscription and payment status, a salted hash of your date-of-birth closing code (never the date itself), your device's notification token, and records of emergencies you start.
+- **Location:** sent to the server only during an active emergency, so your chosen contacts can follow you on a private live-tracking link, and briefly when you search the map for nearby help. Emergency location history is deleted automatically after 7 days, and the tracking link stops working when the emergency ends (or after 24 hours at most).
+- **Kept on your phone only (encrypted):** your medical details and everything in the Vault (photos, videos, voice recordings and notes). A short medical summary is included in an alert only if you leave medical sharing switched on.
+- **Service providers:** Supabase (database, Ireland), Google (sign-in and notifications), PayFast (in-app subscription payments), Twilio and Meta/WhatsApp (sending alerts, when enabled), map and place-search providers, and Netlify (the live-tracking page).
+- **Deleting your data:** in the app under Profile → Delete account & erase data, or by emailing [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za) from the Google address you signed in with.
 
-These categories describe the intended functionality, not a claim that every feature is currently available.
-
-Where information is kept on the user's own device, the user should secure the device, manage permissions, and decide what information to enter and which contacts to nominate.
-
-If live location sharing, messaging, hosting, or other integrations transmit information through an external service, that processing will be disclosed in this policy according to the actual implementation before the feature is made available. Relevant providers may have their own privacy policies and security practices.
-
-Users should only enter emergency contact information they are authorised to provide and should inform their contacts as appropriate.
+SafeSpace does not show ads and we do not sell SafeSpace users' information. Users should only add emergency contacts they are authorised to provide, and should let those contacts know they may receive alerts.
 
 ## 4. Information relating to ShiftMate SA
 

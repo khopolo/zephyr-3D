@@ -49,8 +49,10 @@ The current intended retail prices are:
 
 **SafeSpace**
 
-- R25 per month (monthly subscription).
-- No once-off purchase option under the current pricing model.
+- Free download from the SafeSpace page on our website (Android only).
+- 14-day free trial with all features; no payment details are needed for the trial.
+- After the trial: R25 per month (monthly subscription only), purchased inside the SafeSpace app and paid through PayFast. There is no once-off purchase option, and SafeSpace is not sold through the website checkout.
+- Without a subscription, the panic button, Volume-Up shortcut, accident detection, live tracking and alerts to one emergency contact continue to work.
 
 **ShiftMate SA**
 
@@ -71,7 +73,7 @@ Prices will be displayed before checkout. Any applicable taxes or additional cha
 
 ## 5. Product development and availability
 
-SafeSpace and ShiftMate SA must complete the relevant testing and readiness checks before paid access is enabled.
+ShiftMate SA must complete the relevant testing and readiness checks before paid access is enabled. SafeSpace is available as a direct download for Android phones that meet the requirements listed on its product page.
 
 The existence of a product page or website listing does not by itself mean that the product is ready for delivery.
 
@@ -152,7 +154,7 @@ Refunds and cancellations are governed by the published [Refund and Cancellation
 
 Any administrative or usage-related deduction must be lawful and must not reduce a refund below an amount the law requires to be returned.
 
-SafeSpace and ShiftMate SA subscriptions may be cancelled at any time by turning auto-renew off under My account → Subscriptions, or by contacting us. Cancellation stops future renewals; access to the paid features continues until the end of the period already paid for, as set out in the [Refund, Cancellation and Subscription Policy](/legal/refunds/#5-subscriptions-safespace-and-shiftmate-sa-pro).
+SafeSpace subscriptions may be cancelled at any time inside the app under Profile → Subscription → Cancel subscription, or by contacting us. ShiftMate SA subscriptions may be cancelled at any time by turning auto-renew off under My account → Subscriptions, or by contacting us. Cancellation stops future renewals; access to the paid features continues until the end of the period already paid for, as set out in the [Refund, Cancellation and Subscription Policy](/legal/refunds/#5-subscriptions-safespace-and-shiftmate-sa-pro).
 
 Nothing in these terms removes mandatory statutory rights.
 

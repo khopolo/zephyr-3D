@@ -1,0 +1,148 @@
+---
+// SafeSpace: download page. The app is installed from here and subscribed to inside the app
+// (14-day free trial, then R25/month via PayFast). There is no website checkout for SafeSpace.
+// Every fact on this page comes from data/safespace.ts.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ItemIcon from '../../components/ItemIcon.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { getProducts, relatedTo, type CatalogItem } from '../../lib/catalog';
+import {
+  SAFESPACE, SAFESPACE_FEATURES, SAFESPACE_PLANS, SAFESPACE_REQUIREMENTS, SAFESPACE_INSTALL_STEPS, SAFESPACE_FAQ,
+} from '../../data/safespace';
+
+const products = await getProducts();
+const fromCatalog = products.find((p) => p.slug === SAFESPACE.slug);
+const item: CatalogItem = fromCatalog ?? {
+  kind: 'product', slug: SAFESPACE.slug, name: SAFESPACE.name, tagline: SAFESPACE.tagline, description: SAFESPACE.description,
+  features: [...SAFESPACE.cardFeatures], price_label: SAFESPACE.priceLabel, category: 'App', icon: 'shield-star', image_url: null,
+  accent: 'gold', cta_label: 'Download SafeSpace', cta_url: null, featured: true, sort_order: 10,
+};
+const related = relatedTo(item, products);
+const download = `${SAFESPACE.apkUrl}?download=SafeSpace.apk`;
+const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
+---
+<Base
+  title="SafeSpace: personal safety app for Android — Zephyr Consulting"
+  description={`Download SafeSpace for Android. Panic button, Volume-Up shortcut and live location for your trusted contacts. Free ${SAFESPACE.trialDays}-day trial, then ${SAFESPACE.pricePerMonth}/month.`}
+>
+  <PageHero
+    eyebrow="PERSONAL SAFETY APP · ANDROID"
+    title="SafeSpace"
+    intro={SAFESPACE.tagline}
+    crumbs={[{ href: '/products/', label: 'Products' }, { href: '', label: 'SafeSpace' }]}
+  />
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap detail">
+      <article class="panel prose">
+        <div class="detail-ico"><ItemIcon item={item} size={72} uid="d-safespace" /></div>
+        <p>SafeSpace is a personal safety app for Android, built for South Africa. If you're in danger, press the panic button – or press <b>Volume-Up three times</b>, even with the screen off. After a five-second countdown, your trusted contacts receive an SMS with a private link to follow your live location on a map.</p>
+        <p>Download it free from this page. Every feature is unlocked for {SAFESPACE.trialDays} days. After that it's <b>{SAFESPACE.pricePerMonth} a month</b>, paid securely inside the app – and the panic button, live tracking and one emergency contact keep working even without a subscription.</p>
+
+        <h2 id="features">What SafeSpace does</h2>
+        <ul class="ss-feats">
+          {SAFESPACE_FEATURES.map((f) => (
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg><div><b>{f.title}</b><span>{f.text}</span></div></li>
+          ))}
+        </ul>
+
+        <h2 id="pricing">Pricing</h2>
+        <div class="ss-plans">
+          <div class="ss-plan">
+            <div class="tag">FREE · ALWAYS</div>
+            <p class="price">R0</p>
+            <ul class="ticks">{SAFESPACE_PLANS.free.map((f) => <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg>{f}</li>)}</ul>
+          </div>
+          <div class="ss-plan on">
+            <div class="tag">SUBSCRIPTION</div>
+            <p class="price">{SAFESPACE.pricePerMonth}<small> / month</small></p>
+            <ul class="ticks">{SAFESPACE_PLANS.full.map((f) => <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg>{f}</li>)}</ul>
+          </div>
+        </div>
+        <p class="ss-note">Every new account starts with a <b>{SAFESPACE.trialDays}-day free trial</b> of the full subscription – no card needed. To subscribe, open the app and go to <b>Profile → Subscription</b>. Payments are processed by PayFast and renew monthly until you cancel in the app. SafeSpace isn't sold through this website's checkout.</p>
+
+        <h2 id="requirements">Phone requirements</h2>
+        <dl class="ss-req">
+          {SAFESPACE_REQUIREMENTS.map((r) => (<><dt>{r.label}</dt><dd>{r.value}</dd></>))}
+        </dl>
+
+        <h2 id="install">How to install</h2>
+        <ol class="ss-steps">
+          {SAFESPACE_INSTALL_STEPS.map((s) => <li set:html={s} />)}
+        </ol>
+
+        <h2 id="faq">Questions</h2>
+        <div class="ss-faq">
+          {SAFESPACE_FAQ.map((f) => (
+            <details><summary>{f.q}</summary><p set:html={f.a} /></details>
+          ))}
+        </div>
+
+        <h2 id="safety">Important</h2>
+        <p>SafeSpace alerts the people you choose. It is not an emergency service and doesn't replace calling for help: in danger, also call <b>10111</b> (SAPS), <b>112</b> from a cell phone, or <b>10177</b> (ambulance and fire). Alerts depend on your phone, battery, signal, permissions and network providers, and may be delayed. Read the <a href={SAFESPACE.privacyUrl} rel="noopener">SafeSpace app privacy policy</a>, our <a href="/legal/terms/">Terms</a> and the <a href="/legal/disclaimer/">Disclaimer</a>.</p>
+      </article>
+
+      <aside class="panel side">
+        <div class="tag">PRICING</div>
+        <p class="price">{SAFESPACE.priceLabel}</p>
+        <div class="ctas">
+          <a class="btn p" id="ss-download" href={download} download="SafeSpace.apk" type="application/vnd.android.package-archive">
+            Download SafeSpace <svg aria-hidden="true"><use href="#arr"/></svg>
+          </a>
+          <a class="btn" href="#install">How to install</a>
+          <a class="btn" href={enquire}>Ask a question</a>
+        </div>
+        <p class="fine ss-desktop" hidden>You're not on an Android phone. Open <b>zephyrconsulting.co.za/products/safespace/</b> on your Android phone to download and install SafeSpace.</p>
+        <p class="fine">Android 8.0 or newer · {SAFESPACE.apkSizeMb} MB download · version {SAFESPACE.version} ({SAFESPACE.releaseDate}). No Zephyr account needed – you sign in inside the app with Google.</p>
+        <p class="fine">Not available for iPhone or on the Google Play Store.</p>
+        <details class="fine ss-hash"><summary>File check (SHA-256)</summary><code>{SAFESPACE.sha256}</code></details>
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="band" style="padding-top:0">
+      <div class="wrap">
+        <div class="eyebrow">MORE PRODUCTS</div>
+        <h2 class="sec-t">You might also like</h2>
+        <div class="prods">{related.map((r) => <ItemCard item={r} uid={`r-${r.slug}`} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  // On a computer or iPhone, explain that SafeSpace installs on Android phones only.
+  if (!/Android/i.test(navigator.userAgent)) {
+    document.querySelector<HTMLElement>('.ss-desktop')?.removeAttribute('hidden');
+  }
+</script>
+
+<style>
+  .ss-feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+  .ss-feats li{display:flex;gap:10px;align-items:flex-start}
+  .ss-feats li svg{color:var(--gold2);flex:none;margin-top:2px}
+  .ss-feats b{display:block;color:var(--ink)}
+  .ss-feats span{display:block;color:#d8cab0;font-size:15px}
+  .ss-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ss-plan{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(11,9,6,.45)}
+  .ss-plan.on{border-color:var(--gold2);box-shadow:0 0 18px rgba(245,200,76,.15)}
+  .ss-plan .price{margin:6px 0 12px}
+  .ss-plan .price small{font-family:"Exo 2",system-ui,sans-serif;font-size:15px;color:var(--mut);font-weight:400}
+  .prose p.ss-note{font-size:15px;color:#d8cab0;margin-top:16px}
+  .ss-req{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px;margin:0}
+  .ss-req dt{font-weight:600;color:var(--gold2)}
+  .ss-req dd{margin:0;color:#e6dac2}
+  .ss-steps{margin:0;padding-left:1.3em;display:grid;gap:10px;color:#e6dac2}
+  .ss-steps :global(b){color:var(--ink)}
+  .ss-faq{display:grid;gap:10px}
+  .ss-faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:rgba(11,9,6,.45)}
+  .ss-faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  .ss-faq details p{margin:10px 0 0;font-size:16px}
+  .ss-faq :global(a),.prose a{color:var(--gold2)}
+  .ss-hash code{display:block;word-break:break-all;margin-top:6px;font-size:11px}
+  .ss-hash summary{cursor:pointer}
+  @media(max-width:900px){.detail{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+  @media(max-width:600px){.ss-feats,.ss-plans{grid-template-columns:minmax(0,1fr)}.ss-req{grid-template-columns:minmax(0,1fr)}.ss-req dd{margin-bottom:8px}}
+</style>

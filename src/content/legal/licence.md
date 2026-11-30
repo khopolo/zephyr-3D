@@ -37,12 +37,12 @@ CVForge is sold per CV (currently R15 per CV). Each payment gives you the right 
 
 Where the Software or certain features are offered on a subscription, the licence to the paid features lasts for each paid subscription period and renews automatically until cancelled. Current subscriptions are:
 
-- **SafeSpace:** R25 per month (monthly only).
+- **SafeSpace:** R25 per month (monthly only), after a 14-day free trial, purchased inside the SafeSpace app.
 - **ShiftMate SA Pro:** R39.99 per month or R299.99 per year. ShiftMate SA also has a free plan.
 
 Your subscription includes the updates and support we provide for the product while the subscription is active.
 
-You can turn auto-renew off at any time in your Zephyr account. Your paid features then remain available until the end of the period you have already paid for, after which the licence to those features ends. Where a free plan exists, you may continue to use the free features. Refunds are dealt with under the [Refund, Cancellation and Subscription Policy](/legal/refunds/).
+You can cancel at any time: SafeSpace inside the app (Profile → Subscription → Cancel subscription), and ShiftMate SA Pro by turning auto-renew off in your Zephyr account. Your paid features then remain available until the end of the period you have already paid for, after which the licence to those features ends. Where a free plan exists, you may continue to use the free features. Refunds are dealt with under the [Refund, Cancellation and Subscription Policy](/legal/refunds/).
 
 ## 6. Free versions and trials
 
