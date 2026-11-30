@@ -4,6 +4,7 @@
 // (the previous deploy stays live).
 import seed from '../data/catalog.seed.json';
 import { SAFESPACE } from '../data/safespace';
+import { PRODUCT_LOGOS } from '../data/logos';
 
 export type Kind = 'product' | 'service';
 export type Accent = 'gold' | 'amber' | 'violet';
@@ -116,6 +117,8 @@ export function getCatalog(): Promise<CatalogItem[]> {
     return rows
       .map(normalize)
       .map((i) => (i && i.kind === 'product' && i.slug === SAFESPACE.slug ? withSafeSpaceFacts(i) : i))
+      // Official app logos (data/logos.ts) replace the generic icon.
+      .map((i) => (i && i.kind === 'product' && PRODUCT_LOGOS[i.slug] ? { ...i, image_url: PRODUCT_LOGOS[i.slug] } : i))
       .filter((i): i is CatalogItem => {
         if (!i) return false;
         const k = `${i.kind}/${i.slug}`;
