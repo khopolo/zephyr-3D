@@ -7,6 +7,7 @@ import PageHero from '../../components/PageHero.astro';
 import ItemIcon from '../../components/ItemIcon.astro';
 import ItemCard from '../../components/ItemCard.astro';
 import { getProducts, relatedTo, type CatalogItem } from '../../lib/catalog';
+import { PRODUCT_LOGOS } from '../../data/logos';
 import {
   SAFESPACE, SAFESPACE_FEATURES, SAFESPACE_PLANS, SAFESPACE_REQUIREMENTS, SAFESPACE_INSTALL_STEPS, SAFESPACE_FAQ,
 } from '../../data/safespace';
@@ -15,7 +16,7 @@ const products = await getProducts();
 const fromCatalog = products.find((p) => p.slug === SAFESPACE.slug);
 const item: CatalogItem = fromCatalog ?? {
   kind: 'product', slug: SAFESPACE.slug, name: SAFESPACE.name, tagline: SAFESPACE.tagline, description: SAFESPACE.description,
-  features: [...SAFESPACE.cardFeatures], price_label: SAFESPACE.priceLabel, category: 'App', icon: 'shield-star', image_url: null,
+  features: [...SAFESPACE.cardFeatures], price_label: SAFESPACE.priceLabel, category: 'App', icon: 'shield-star', image_url: PRODUCT_LOGOS.safespace,
   accent: 'gold', cta_label: 'Download SafeSpace', cta_url: null, featured: true, sort_order: 10,
 };
 const related = relatedTo(item, products);
@@ -37,7 +38,7 @@ const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
   <section class="band" style="padding-top:0">
     <div class="wrap detail">
       <article class="panel prose">
-        <div class="detail-ico"><ItemIcon item={item} size={72} uid="d-safespace" /></div>
+        <div class="detail-ico"><ItemIcon item={item} size={96} uid="d-safespace" /></div>
         <p>SafeSpace is a personal safety app for Android, built for South Africa. If you're in danger, press the panic button – or press <b>Volume-Up three times</b>, even with the screen off. After a five-second countdown, your trusted contacts receive an SMS with a private link to follow your live location on a map.</p>
         <p>Download it free from this page. Every feature is unlocked for {SAFESPACE.trialDays} days. After that it's <b>{SAFESPACE.pricePerMonth} a month</b>, paid securely inside the app – and the panic button, live tracking and one emergency contact keep working even without a subscription.</p>
 
