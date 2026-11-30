@@ -5,8 +5,9 @@
 // Amounts are always set by the database from the plan, never by the browser.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { getProducts } from '../lib/catalog';
-const products = (await getProducts()).map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, price: p.price_label, features: p.features.slice(0, 4) }));
+import { getProducts, APP_ONLY_PRODUCTS } from '../lib/catalog';
+// App-only products (SafeSpace) are downloaded and subscribed to inside the app, so they can't be ordered here.
+const products = (await getProducts()).filter((p) => !APP_ONLY_PRODUCTS.includes(p.slug)).map((p) => ({ slug: p.slug, name: p.name, tagline: p.tagline, price: p.price_label, features: p.features.slice(0, 4) }));
 ---
 <Base title="Checkout — Zephyr Consulting" description="Buy a Zephyr Consulting product.">
   <PageHero eyebrow="CHECKOUT" title="Complete your order"
@@ -52,6 +53,8 @@ const products = (await getProducts()).map((p) => ({ slug: p.slug, name: p.name,
     const msg = form.querySelector('.auth-msg');
     const params = new URLSearchParams(location.search);
     const slug = params.get('item');
+    // SafeSpace is subscribed to inside the app: send old checkout links to its download page.
+    if (slug === 'safespace') location.replace('/products/safespace/#install');
     if (params.get('cancelled')) document.getElementById('cancelled').hidden = false;
     const products = JSON.parse(document.getElementById('products').textContent);
     const item = products.find((p) => p.slug === slug);

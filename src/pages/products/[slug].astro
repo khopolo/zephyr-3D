@@ -3,10 +3,12 @@
 import Base from '../../layouts/Base.astro';
 import ItemDetail from '../../components/ItemDetail.astro';
 import { getProducts, relatedTo, type CatalogItem } from '../../lib/catalog';
+import { SAFESPACE } from '../../data/safespace';
 
 export async function getStaticPaths() {
   const items = await getProducts();
-  return items.map((item) => ({
+  // SafeSpace has its own page (products/safespace.astro) with the download button.
+  return items.filter((item) => item.slug !== SAFESPACE.slug).map((item) => ({
     params: { slug: item.slug },
     props: { item, related: relatedTo(item, items) },
 

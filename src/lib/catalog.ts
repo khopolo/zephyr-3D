@@ -3,6 +3,7 @@
 // If Supabase IS configured but the request fails, the build fails, so a broken fetch never publishes an empty site
 // (the previous deploy stays live).
 import seed from '../data/catalog.seed.json';
+import { SAFESPACE } from '../data/safespace';
 
 export type Kind = 'product' | 'service';
 export type Accent = 'gold' | 'amber' | 'violet';
@@ -74,6 +75,28 @@ function normalize(raw: any): CatalogItem | null {
   };
 }
 
+/**
+ * SafeSpace is downloaded from its product page and paid for inside the app, never through /checkout/.
+ * Its wording, price and button always come from data/safespace.ts, whatever the Supabase row says,
+ * so the site can't contradict the app. Layout fields (icon, accent, order, featured) still come from the row.
+ */
+function withSafeSpaceFacts(i: CatalogItem): CatalogItem {
+  return {
+    ...i,
+    name: SAFESPACE.name,
+    tagline: SAFESPACE.tagline,
+    description: SAFESPACE.description,
+    features: [...SAFESPACE.cardFeatures],
+    price_label: SAFESPACE.priceLabel,
+    category: i.category ?? 'App',
+    cta_label: 'Download SafeSpace',
+    cta_url: null,
+  };
+}
+
+/** Products that can't be bought through the website checkout (they're bought inside the app). */
+export const APP_ONLY_PRODUCTS = [SAFESPACE.slug];
+
 let cache: Promise<CatalogItem[]> | undefined;
 
 /** All published items, sorted. Fetched once per build and shared by every page. */
@@ -92,6 +115,7 @@ export function getCatalog(): Promise<CatalogItem[]> {
     const seen = new Set<string>();
     return rows
       .map(normalize)
+      .map((i) => (i && i.kind === 'product' && i.slug === SAFESPACE.slug ? withSafeSpaceFacts(i) : i))
       .filter((i): i is CatalogItem => {
         if (!i) return false;
         const k = `${i.kind}/${i.slug}`;

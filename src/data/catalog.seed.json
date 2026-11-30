@@ -1,10 +1,10 @@
 [
   {
     "kind": "product", "slug": "safespace", "name": "SafeSpace", "category": "App", "icon": "shield-star", "accent": "gold",
-    "tagline": "One press. Five seconds. Help on the way.",
-    "description": "A personal safety app built for South Africa. Trigger an alert in seconds and your trusted contacts get your location straight away.\n\nSchedule check-ins for journeys and late nights; if you don't check in, SafeSpace raises the alarm for you.",
-    "features": ["One-tap emergency alert", "Scheduled safety check-ins", "Live location sharing with trusted contacts"],
-    "price_label": "R25/month", "featured": true, "sort_order": 10
+    "tagline": "One press. Five seconds. Your trusted contacts are alerted.",
+    "description": "A personal safety app for Android, built for South Africa. Press the panic button – or press Volume-Up three times, even with the screen off – and after a five-second countdown your trusted contacts receive an SMS with a private link to follow your live location.\n\nDownload it free from this page. Every feature is unlocked for 14 days, then R25 a month, paid securely inside the app. The panic button, live tracking and one emergency contact keep working even without a subscription.",
+    "features": ["Panic button and Volume-Up shortcut", "Live location link for your trusted contacts", "Nearby police, hospitals and clinics"],
+    "price_label": "Free 14-day trial · then R25/month", "cta_label": "Download SafeSpace", "featured": true, "sort_order": 10
   },
   {
     "kind": "product", "slug": "shiftmate", "name": "ShiftMate SA", "category": "App", "icon": "calendar-clock", "accent": "gold",

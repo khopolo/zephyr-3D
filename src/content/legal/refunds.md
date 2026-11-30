@@ -53,12 +53,15 @@ If a CV that was paid for cannot be saved or downloaded, or the product is mater
 
 Subscription pricing is:
 
-- **SafeSpace:** R25 per month. SafeSpace is available on a monthly subscription only; there is no once-off purchase option.
+- **SafeSpace:** free download with a 14-day free trial, then R25 per month. SafeSpace is available on a monthly subscription only, purchased inside the SafeSpace app; there is no once-off purchase option. Nothing is charged during the trial unless you subscribe.
 - **ShiftMate SA Pro:** R39.99 per month, or R299.99 per year. The ShiftMate SA free plan has no charge.
 
 Subscriptions are paid through Payfast at the start of each billing period and renew automatically until cancelled.
 
-Customers may cancel a subscription at any time by turning auto-renew off under **My account → Subscriptions** on our website, or by contacting us as described in section 8.
+Customers may cancel a subscription at any time, or contact us as described in section 8:
+
+- **SafeSpace:** inside the app, under **Profile → Subscription → Cancel subscription**.
+- **ShiftMate SA Pro:** turn auto-renew off under **My account → Subscriptions** on our website.
 
 Cancellation stops future renewals once it has been successfully processed, and no further payments will be taken. Access to the paid features continues until the end of the billing period already paid for, and then ends. No cancellation fee will be charged.
 
@@ -86,7 +89,8 @@ Customers remain entitled to any data-access, export, or other rights provided b
 
 ## 8. How to request a refund or cancel
 
-- **Cancel a subscription:** turn auto-renew off under My account → Subscriptions.
+- **Cancel a subscription:** SafeSpace – in the app under Profile → Subscription → Cancel subscription. ShiftMate SA Pro – turn auto-renew off under My account → Subscriptions.
+- **SafeSpace refunds:** email [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za) from the Google address you use in the app, with the payment date and the PayFast reference from your receipt (SafeSpace payments are not listed in a website account).
 - **Request a refund:** log a billing ticket from your account at [Support → Log a ticket](/support/ticket/?type=billing), or email [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za).
 
 Include:

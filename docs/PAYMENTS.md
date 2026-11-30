@@ -20,7 +20,7 @@ Customer ── Buy ──► /checkout/ ── picks a plan ──► order sav
 ```
 
 - **Once-off** plans (e.g. CVForge, R15 per CV) are a single payment.
-- **Monthly / yearly** plans (SafeSpace R25/month; ShiftMate Pro R39.99/month or R299.99/year) become PayFast subscriptions. PayFast charges the card each
+- **Monthly / yearly** plans (ShiftMate Pro R39.99/month or R299.99/year) become PayFast subscriptions. **SafeSpace is not sold here:** it is downloaded from its product page and subscribed to inside the Android app (14-day trial, then R25/month through the app's own PayFast setup). Its website plan is switched off and the database refuses SafeSpace orders (migration `20261203000000_safespace_app_only.sql`). PayFast charges the card each
   period and notifies us; each renewal is recorded and extends the plan. When the customer turns auto-renew off in
   their account, the `subscription-cancel` function cancels the debit at PayFast; the plan stays active until the
   paid period ends, then a daily job ends it.
@@ -46,8 +46,8 @@ Customer ── Buy ──► /checkout/ ── picks a plan ──► order sav
 In the Supabase **SQL Editor**, run the migrations in order (each once):
 `20261128000000_catalog.sql` → `20261129000000_accounts.sql` → `20261130000000_payments_notifications.sql`.
 
-The last one adds the current plans (SafeSpace R25/month; ShiftMate Pro R39.99/month and R299.99/year; CVForge R15
-per CV), matching the Terms and Refund Policy. If you change a price, update `src/content/legal/` too. Edit prices,
+The last one adds the current plans (ShiftMate Pro R39.99/month and R299.99/year; CVForge R15
+per CV; the SafeSpace plan it adds is switched off again by `20261203000000_safespace_app_only.sql`), matching the Terms and Refund Policy. If you change a price, update `src/content/legal/` too. Edit prices,
 add plans or untick `active` in **Table Editor → product_plans**. `item_slug` must match the product's slug.
 
 ### 2. Accounts you need
