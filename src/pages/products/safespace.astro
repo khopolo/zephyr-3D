@@ -20,6 +20,7 @@ const item: CatalogItem = fromCatalog ?? {
 };
 const related = relatedTo(item, products);
 const download = `${SAFESPACE.apkUrl}?download=SafeSpace.apk`;
+const signIn = `/login/?next=${encodeURIComponent('/products/safespace/#download')}`;
 const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
 ---
 <Base
@@ -83,18 +84,20 @@ const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
         <p>SafeSpace alerts the people you choose. It is not an emergency service and doesn't replace calling for help: in danger, also call <b>10111</b> (SAPS), <b>112</b> from a cell phone, or <b>10177</b> (ambulance and fire). Alerts depend on your phone, battery, signal, permissions and network providers, and may be delayed. Read the <a href={SAFESPACE.privacyUrl} rel="noopener">SafeSpace app privacy policy</a>, our <a href="/legal/terms/">Terms</a> and the <a href="/legal/disclaimer/">Disclaimer</a>.</p>
       </article>
 
-      <aside class="panel side">
+      <aside class="panel side" id="download">
         <div class="tag">PRICING</div>
         <p class="price">{SAFESPACE.priceLabel}</p>
         <div class="ctas">
-          <a class="btn p" id="ss-download" href={download} download="SafeSpace.apk" type="application/vnd.android.package-archive">
-            Download SafeSpace <svg aria-hidden="true"><use href="#arr"/></svg>
+          <!-- Signed-out visitors go to sign in / sign up first; the script swaps in the file link once signed in. -->
+          <a class="btn p" id="ss-download" href={signIn} data-file={download}>
+            <span>Sign in to download</span> <svg aria-hidden="true"><use href="#arr"/></svg>
           </a>
           <a class="btn" href="#install">How to install</a>
           <a class="btn" href={enquire}>Ask a question</a>
         </div>
+        <p class="fine" id="ss-acct">A free Zephyr account is needed to download. <a href={signIn}>Sign in</a> or <a href={`/login/?next=${encodeURIComponent('/products/safespace/#download')}#signup`}>create an account</a> – you'll come straight back here.</p>
         <p class="fine ss-desktop" hidden>You're not on an Android phone. Open <b>zephyrconsulting.co.za/products/safespace/</b> on your Android phone to download and install SafeSpace.</p>
-        <p class="fine">Android 8.0 or newer · {SAFESPACE.apkSizeMb} MB download · version {SAFESPACE.version} ({SAFESPACE.releaseDate}). No Zephyr account needed – you sign in inside the app with Google.</p>
+        <p class="fine">Android 8.0 or newer · {SAFESPACE.apkSizeMb} MB download · version {SAFESPACE.version} ({SAFESPACE.releaseDate}). Inside the app you sign in with Google.</p>
         <p class="fine">Not available for iPhone or on the Google Play Store.</p>
         <details class="fine ss-hash"><summary>File check (SHA-256)</summary><code>{SAFESPACE.sha256}</code></details>
       </aside>
@@ -113,9 +116,32 @@ const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
 </Base>
 
 <script>
+  import { sb, displayName } from '../../scripts/sb.js';
+
   // On a computer or iPhone, explain that SafeSpace installs on Android phones only.
   if (!/Android/i.test(navigator.userAgent)) {
     document.querySelector<HTMLElement>('.ss-desktop')?.removeAttribute('hidden');
+  }
+
+  // Downloads are for signed-in customers. Until signed in, the button leads to /login/ and back.
+  const btn = document.getElementById('ss-download') as HTMLAnchorElement | null;
+  const acct = document.getElementById('ss-acct');
+  if (btn && acct) {
+    if (!sb) {
+      btn.removeAttribute('href');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.querySelector('span')!.textContent = 'Downloads opening soon';
+      acct.innerHTML = 'Customer accounts aren&rsquo;t switched on yet. Please <a href="/contact/?topic=SafeSpace">contact us</a> and we&rsquo;ll send you SafeSpace directly.';
+    } else {
+      sb.auth.getSession().then(({ data }) => {
+        const user = data.session?.user;
+        if (!user) return;
+        btn.href = btn.dataset.file!;
+        btn.setAttribute('download', 'SafeSpace.apk');
+        btn.querySelector('span')!.textContent = 'Download SafeSpace';
+        acct.textContent = `Signed in as ${displayName(user)}. Tap the button on your Android phone to download.`;
+      });
+    }
   }
 </script>
 
@@ -143,6 +169,8 @@ const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
   .ss-faq :global(a),.prose a{color:var(--gold2)}
   .ss-hash code{display:block;word-break:break-all;margin-top:6px;font-size:11px}
   .ss-hash summary{cursor:pointer}
-  @media(max-width:900px){.detail{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+  #ss-download[aria-disabled]{opacity:.6;cursor:not-allowed}
+  /* On phones the download box comes first, above the long description. */
+  @media(max-width:900px){.detail{grid-template-columns:minmax(0,1fr)}.side{position:static}#download{order:-1}}
   @media(max-width:600px){.ss-feats,.ss-plans{grid-template-columns:minmax(0,1fr)}.ss-req{grid-template-columns:minmax(0,1fr)}.ss-req dd{margin-bottom:8px}}
 </style>

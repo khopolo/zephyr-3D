@@ -78,7 +78,8 @@ export const SAFESPACE_REQUIREMENTS: { label: string; value: string }[] = [
 ];
 
 export const SAFESPACE_INSTALL_STEPS: string[] = [
-  'On your Android phone, tap <b>Download SafeSpace</b> on this page. Your browser downloads the app file (SafeSpace.apk).',
+  'On your Android phone, open this page and <b>sign in</b> to your Zephyr account – or create one for free (name, email and password). You come straight back here.',
+  'Tap <b>Download SafeSpace</b>. Your browser downloads the app file (SafeSpace.apk).',
   'When the download finishes, tap <b>Open</b> (or open it from your notifications or the <b>Downloads</b> folder).',
   'Android asks whether to allow installs from your browser. Tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back.',
   'Tap <b>Install</b>. If Google Play Protect shows a warning about an unknown app, tap <b>More details → Install anyway</b>. This appears for any app installed outside the Play Store.',
@@ -91,6 +92,7 @@ export const SAFESPACE_FAQ: { q: string; a: string }[] = [
   { q: 'How much does SafeSpace cost?', a: 'Downloading is free and every feature is unlocked for 14 days. After that, a subscription is R25 per month, paid inside the app through PayFast (card details go to PayFast, never to us). There is no once-off price and nothing is charged during the trial unless you subscribe.' },
   { q: 'What happens if I don’t subscribe after the trial?', a: 'The panic button, Volume-Up shortcut, accident detection, live tracking and alerts to your top-priority contact keep working for free. The map, Vault, history, assistant and extra contacts are locked until you subscribe. The app reminds you two days before the trial ends.' },
   { q: 'How do I cancel?', a: 'In the app: <b>Profile → Subscription → Cancel subscription</b>. You keep full access until the end of the month you’ve paid for, and no further payments are taken.' },
+  { q: 'Why do I need a Zephyr account to download?', a: 'Downloads are for registered customers only, so we know who has the app and can contact you about important updates and support. The account is free. Inside the app you then sign in with Google – that is where your trial and subscription live.' },
   { q: 'Can I buy SafeSpace on the website?', a: 'No – SafeSpace is downloaded from this page and the subscription is taken out inside the app, so it’s always linked to the account on your phone.' },
   { q: 'Is it on the Google Play Store or for iPhone?', a: 'Not at the moment. SafeSpace is available for Android only, as a direct download from this page.' },
   { q: 'Why does my phone warn me when installing?', a: 'Android shows a warning for every app that doesn’t come from the Play Store. SafeSpace is published by Zephyr Consulting (Pty) Ltd and only downloads from this website. Never install a SafeSpace file sent to you by someone else.' },
