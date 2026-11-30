@@ -1,8 +1,8 @@
 ---
 title: Website and Product Disclaimer
 short: Disclaimer
-effective: "[to be confirmed on approval]"
-status: draft
+effective: 30/11/2026
+status: approved
 order: 5
 summary: The limits of the information on this website and of what our products are designed to do.
 ---

@@ -1,5 +1,5 @@
 ---
-// One page per legal document in src/content/legal/. Drafts carry a visible "draft" banner.
+// One page per legal document in src/content/legal/.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { legalDocs, legalHref } from '../../lib/legal';
@@ -8,7 +8,7 @@ export function getStaticPaths() {
   return legalDocs.map((d) => ({ params: { slug: d.slug } }));
 }
 const doc = legalDocs.find((d) => d.slug === Astro.params.slug)!;
-const { title, effective, status, approvedBy, summary } = doc.frontmatter;
+const { title, effective, approvedBy, summary } = doc.frontmatter;
 const { Content } = doc;
 const headings = doc.getHeadings().filter((h) => h.depth === 2);
 ---
@@ -25,9 +25,6 @@ const headings = doc.getHeadings().filter((h) => h.depth === 2);
         <ul>{legalDocs.filter((d) => d.slug !== doc.slug).map((d) => <li><a href={legalHref(d.slug)}>{d.frontmatter.short}</a></li>)}</ul>
       </aside>
       <article class="panel legal-doc">
-        {status === 'draft' && (
-          <p class="legal-draft" role="note"><b>Draft for review.</b> This document has not yet been approved by Zephyr Consulting and may change. It is published for transparency; our approved <a href="/legal/terms/">Terms and Conditions</a> apply.</p>
-        )}
         <Content />
         <p class="fine legal-foot">Questions about this document? Email <a href="mailto:info@zephyrconsulting.co.za">info@zephyrconsulting.co.za</a>.</p>
       </article>

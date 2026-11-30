@@ -1,8 +1,8 @@
 ---
 title: Product Licence Terms (End-User Licence Agreement)
 short: Product Licence (EULA)
-effective: "[to be confirmed on approval]"
-status: draft
+effective: 30/11/2026
+status: approved
 order: 4
 summary: The licence that lets you use Zephyr Consulting software, and what you may and may not do with it.
 ---
@@ -24,7 +24,7 @@ The Software, including its source code, designs, interfaces, application logic,
 Subject to payment of any applicable fee and to your compliance with this Licence and the Terms and Conditions, Zephyr Consulting grants you a limited, non-exclusive, non-transferable licence to install and use the Software:
 
 - for your own personal use, or for the internal purposes of your business, in line with the Software's intended purpose;
-- on devices that you own or control; **[number of devices per licence to be confirmed, for example up to 2 devices per account]**; and
+- on one device that you own or control per account; and
 - in line with any limits published for the relevant product or plan.
 
 Business, team or multi-user licences are only available where expressly offered or agreed in writing.
