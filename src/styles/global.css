@@ -457,7 +457,6 @@ label.check input{min-height:0;width:18px;height:18px;padding:0;accent-color:var
 .legal-doc ul{margin:0 0 16px;padding-left:22px;display:grid;gap:6px}
 .legal-doc a{color:var(--gold2);text-decoration:underline;text-underline-offset:2px}
 .legal-doc strong{color:var(--ink)}
-.legal-draft{padding:14px 18px;border-radius:14px;border:1px solid #ffcf7a;background:rgba(255,207,122,.1);color:#ffe2a8!important}
 .legal-foot{margin-top:28px!important;padding-top:16px;border-top:1px solid var(--line)}
 .legal-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .legal-card{display:flex;flex-direction:column;gap:8px;transition:.2s}

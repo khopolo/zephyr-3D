@@ -11,7 +11,7 @@ import { legalDocs, legalHref } from '../../lib/legal';
     <div class="wrap legal-index">
       {legalDocs.map((d) => (
         <a class="panel legal-card" href={legalHref(d.slug)}>
-          <div class="tag">{d.frontmatter.status === 'draft' ? 'DRAFT FOR REVIEW' : `EFFECTIVE ${d.frontmatter.effective}`}</div>
+          <div class="tag">EFFECTIVE {d.frontmatter.effective}</div>
           <h2>{d.frontmatter.short}</h2>
           <p>{d.frontmatter.summary}</p>
           <span class="more">Read <svg width="16" height="16" aria-hidden="true"><use href="#arr"/></svg></span>
