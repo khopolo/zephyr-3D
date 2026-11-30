@@ -15,10 +15,10 @@ export const SAFESPACE = {
 
   // Download (always the latest version; the file name stays the same for every release).
   apkUrl: 'https://agbqtezxqgovuuxxvnur.supabase.co/storage/v1/object/public/downloads/SafeSpace.apk',
-  version: '1.0.0',
+  version: '1.0.1',
   releaseDate: '30 November 2026',
   apkSizeMb: 28,
-  sha256: '9cddcfabd59b2444b20a1919f66a61203b6b0ca8019e4a66f9da85fb93394e50',
+  sha256: 'e0673eb083d427b0dbf4222ff9386250e9343b87961b3d15356f44200c54312a',
 
   // Pricing (must match the app: server app_config price_cents=2500, trial_days=14).
   priceLabel: 'Free 14-day trial · then R25/month',
@@ -97,7 +97,7 @@ export const SAFESPACE_FAQ: { q: string; a: string }[] = [
   { q: 'Is it on the Google Play Store or for iPhone?', a: 'Not at the moment. SafeSpace is available for Android only, as a direct download from this page.' },
   { q: 'Why does my phone warn me when installing?', a: 'Android shows a warning for every app that doesn’t come from the Play Store. SafeSpace is published by Zephyr Consulting (Pty) Ltd and only downloads from this website. Never install a SafeSpace file sent to you by someone else.' },
   { q: 'Can the download install straight away without saving a file?', a: 'No – Android always downloads the app file first and then installs it. Once SafeSpace is installed, you can delete the SafeSpace.apk file from Downloads.' },
-  { q: 'How do I get updates?', a: 'Download the latest version from this page and install it over the existing app. Your account, contacts and settings are kept.' },
+  { q: 'How do I get updates?', a: 'SafeSpace tells you when a new version is out: a message when you open the app, a notification, and a line under <b>Profile</b>. Tap <b>Download update</b>, then <b>Install</b> – your account, contacts and settings are kept. You can also download the latest version from this page at any time.' },
   { q: 'Do my contacts need the app?', a: 'No. They receive an SMS and open the tracking link in any browser. If they also use SafeSpace, they get an extra alarm-style notification.' },
   { q: 'Does SafeSpace track me all the time?', a: 'No. Your location is only sent during an active emergency (and briefly when you search the map for nearby help). Location history from an emergency is deleted after 7 days.' },
   { q: 'Is SafeSpace an emergency service?', a: 'No. SafeSpace alerts the people you choose. It doesn’t contact the police or an ambulance for you. In danger, also call <b>10111</b> (SAPS), <b>112</b> from a cell phone, or <b>10177</b> (ambulance and fire).' },
