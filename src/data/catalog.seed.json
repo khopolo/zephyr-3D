@@ -16,9 +16,9 @@
   {
     "kind": "product", "slug": "patrolmate", "name": "PatrolMate SA", "category": "Business Software", "icon": "shield-star", "accent": "gold",
     "tagline": "Prove every patrol to your clients.",
-    "description": "Patrol verification for South African security firms. Guards scan QR checkpoints on their phones, recording the time and GPS location, and each of your clients automatically receives a daily patrol report.\n\nSupervisors are alerted when a patrol is missed, guards have a panic button, and shifts are clocked in and out on site. One plan: R249 per site per month with unlimited guards, and your first site is free for 30 days. Billing is handled inside the app.",
+    "description": "Patrol verification for South African security firms. Guards scan QR checkpoints on their phones, recording the time and GPS location, and each of your clients automatically receives a daily patrol report.\n\nSupervisors are alerted when a patrol is missed, guards have a panic button, and shifts are clocked in and out on site. One plan: R249 per active site per month with unlimited guards, after a 30-day free trial for your firm. Billing is handled inside the app.",
     "features": ["QR checkpoint scans with time and GPS", "Missed-patrol and panic alerts", "Daily patrol report for each client"],
-    "price_label": "R249 per site per month · first site free for 30 days", "featured": true, "sort_order": 25
+    "price_label": "R249 per site per month · 30-day free trial", "featured": true, "sort_order": 25
   },
   {
     "kind": "product", "slug": "docuflow", "name": "DocuFlow AI", "category": "Business Software", "icon": "doc-ai", "accent": "gold",

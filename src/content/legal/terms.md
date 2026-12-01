@@ -1,7 +1,7 @@
 ---
 title: Terms and Conditions
 short: Terms & Conditions
-effective: 30/11/2026
+effective: 01/12/2026
 status: approved
 order: 2
 summary: The terms that govern buying and using Zephyr Consulting software products and services.
@@ -68,7 +68,8 @@ The current intended retail prices are:
 **PatrolMate SA**
 
 - R249 per active site per month, with unlimited guards.
-- The first site is free for 30 days.
+- 30-day free trial for the firm, covering every site; no payment details are needed for the trial.
+- After the trial: a monthly subscription purchased by the firm owner inside PatrolMate SA and paid through PayFast. Adding or pausing a site changes the monthly amount from the next billing date; there are no part-month charges.
 
 **ECHOLOCK**
 
@@ -121,7 +122,7 @@ Payment purchases usage rights only. They do not confer ownership of the softwar
 
 ## 8. Licence duration and termination of access
 
-SafeSpace and ShiftMate SA Pro access is provided for each paid subscription period. If a subscription is cancelled, access to the paid features continues until the end of the period already paid for and then ends; if a subscription expires or a renewal payment fails, access may end in accordance with the subscription terms. Subscription payments do not transfer ownership of the application.
+SafeSpace, ShiftMate SA Pro and PatrolMate SA access is provided for each paid subscription period. If a subscription is cancelled, access to the paid features continues until the end of the period already paid for and then ends; if a subscription expires or a renewal payment fails, access may end in accordance with the subscription terms. Subscription payments do not transfer ownership of the application.
 
 A CVForge purchase gives the customer the right to save and download the CV paid for. It does not transfer ownership of the CVForge application, its templates or designs. The customer owns the personal content they enter into their CV.
 
