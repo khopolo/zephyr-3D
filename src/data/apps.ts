@@ -28,7 +28,7 @@ export const APP_ACCESS: Record<string, AppAccess> = {
     status: 'open',
     url: 'https://app.patrolmate.co',
     label: 'Start free trial',
-    note: 'Every site is free for your first 30 days. After that, the firm owner subscribes inside PatrolMate SA, paid securely through PayFast.',
+    note: 'The whole firm gets a 30-day free trial across all sites. After the trial, the firm owner subscribes inside PatrolMate SA; payment is handled securely through PayFast.',
     priceLabel: 'R249 per site per month · 30-day free trial',
   },
 };

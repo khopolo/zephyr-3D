@@ -9,11 +9,14 @@ apps still need logos.
 
 ---
 
-## Also to do: apply the pending website database migrations
+## Website database migrations (applied 1 December 2026)
 
-**Added 1 December 2026.** Do this when we next work on the website. The website's catalogue in Supabase still
-says PatrolMate's "first site is free for 30 days", and the old website plans are still on. The code on `main` is
-right (pull request #7); the database just hasn't had these migrations applied:
+**Added 1 December 2026.** The website's catalogue had said PatrolMate's "first site is free for 30 days",
+and the old website plans were still on. The code on `main` was right (pull request #7). All three migrations
+below were applied to the website project on 1 December 2026.
+The migration history records them, the PatrolMate price label now says "30-day free trial", and no website
+plans are active. The local `zephyr-3D` PatrolMate page was checked in a browser and shows the updated price and
+whole-firm trial wording.
 
 | Order | File | What it does |
 |---|---|---|
@@ -57,9 +60,9 @@ select count(*) from public.product_plans where active;
 
 Then open `/products/patrolmate/` on the website and check the price line and description say "30-day free trial".
 
-- [ ] Migrations 1–3 applied to `impigvngqvhjooegwvad`
-- [ ] Checks above pass
-- [ ] Ticked off in the SafeSpace launch checklist (`safe-space/launch checklist.md`: "Website database update")
+- [x] Migrations 1–3 applied to `impigvngqvhjooegwvad` (1 December 2026)
+- [x] Database checks above pass (PatrolMate price label and zero active website plans)
+- [x] Check `/products/patrolmate/` in the local `zephyr-3D` app: price and description show the whole-firm 30-day free trial (1 December 2026)
 
 ---
 
