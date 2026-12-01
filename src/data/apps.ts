@@ -9,7 +9,7 @@
 export type AppAccess =
   /** Has its own page with a download button (products/<slug>.astro). */
   | { status: 'download'; priceLabel?: string }
-  /** Free browser game, played on this website. */
+  /** Free browser game. */
   | { status: 'play'; url: string; label: string; note: string; priceLabel?: string }
   /** Web app hosted elsewhere; sign-up and billing happen there. */
   | { status: 'open'; url: string; label: string; note: string; priceLabel?: string }
@@ -19,7 +19,7 @@ export const APP_ACCESS: Record<string, AppAccess> = {
   safespace: { status: 'download' },
   echolock: {
     status: 'play',
-    url: '/play/echolock/',
+    url: 'https://zephyr-3d-nnk4oppgs-echolock.vercel.app/',
     label: 'Play free',
     note: 'Free to play in your browser on desktop, tablet or phone. Play the story, Daily Paradox and Time Attack; progress and scores stay in this browser.',
     priceLabel: 'Free to play',
