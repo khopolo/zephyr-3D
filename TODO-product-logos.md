@@ -9,6 +9,60 @@ apps still need logos.
 
 ---
 
+## Also to do: apply the pending website database migrations
+
+**Added 1 December 2026.** Do this when we next work on the website. The website's catalogue in Supabase still
+says PatrolMate's "first site is free for 30 days", and the old website plans are still on. The code on `main` is
+right (pull request #7); the database just hasn't had these migrations applied:
+
+| Order | File | What it does |
+|---|---|---|
+| 1 | `supabase/migrations/20261203000000_safespace_app_only.sql` | Stops website orders for SafeSpace |
+| 2 | `supabase/migrations/20261204000000_apps_paid_in_app.sql` | Switches off every website plan, refuses all website orders, **adds the PatrolMate catalogue row** |
+| 3 | `supabase/migrations/20261205000000_patrolmate_trial_wording.sql` | Changes PatrolMate's wording to the 30-day free trial for the whole firm |
+
+Run them **in this order**. Number 3 only updates the PatrolMate row that number 2 creates, so on its own it changes
+nothing. All three are safe to run again if one was already applied.
+
+**Which project:** the website's Supabase project is **`impigvngqvhjooegwvad`**. It is *not* the SafeSpace project
+(`agbqtezxqgovuuxxvnur`). The website's `.env` only has the public browser key, which can't change the database.
+
+### Option 1: Claude applies them with the Supabase CLI (recommended)
+
+1. The owner runs these in the Claude Code prompt (both ask for details in the terminal):
+   ```
+   ! npx supabase login
+   ! cd ../zephyr-3D && npx supabase link --project-ref impigvngqvhjooegwvad
+   ```
+   The second one asks for the website **database password** (Supabase dashboard → Project settings → Database).
+2. Claude runs `npx supabase migration list` first and checks which migrations the project has recorded.
+   **Don't run `supabase db push` blind:** if earlier migrations (`20261128` to `20261202`) were run by hand in the
+   SQL editor, they won't be in the history and `db push` would try to run them again. If that's the case, mark them
+   as already applied first with `npx supabase migration repair --status applied <version>`, then check the list again.
+3. When only `20261203`, `20261204` and `20261205` are missing, run `npx supabase db push`.
+
+### Option 2: the owner pastes the SQL into the dashboard
+
+Supabase dashboard → project `impigvngqvhjooegwvad` → **SQL Editor**. Open each file above, paste it and click
+**Run**, in the order 1, 2, 3.
+
+### Check it worked (SQL Editor or CLI)
+
+```sql
+select price_label from public.catalog_items where kind = 'product' and slug = 'patrolmate';
+-- expect: R249 per site per month · 30-day free trial
+select count(*) from public.product_plans where active;
+-- expect: 0
+```
+
+Then open `/products/patrolmate/` on the website and check the price line and description say "30-day free trial".
+
+- [ ] Migrations 1–3 applied to `impigvngqvhjooegwvad`
+- [ ] Checks above pass
+- [ ] Ticked off in the SafeSpace launch checklist (`safe-space/launch checklist.md`: "Website database update")
+
+---
+
 ## SafeSpace: done (pull request #4)
 
 The SafeSpace logo (shield + heart + house on a cream tile, same as the phone app icon) replaces the generic
@@ -49,7 +103,8 @@ already in pull request #4.
    then add `<slug>: '/images/products/<slug>.webp',` to `src/data/logos.ts`. Check it in the browser, on a
    phone width too.
 3. **Optional:** use each app's own logo as the browser-tab icon on its page? Not requested, so ask first.
-4. When all logos are in, delete the `product-logos` branch and this file.
+4. When all logos are in, delete the `product-logos` branch. Delete this file only once the database
+   migrations section above is done too (or move that section somewhere else first).
 
 ## Notes
 
