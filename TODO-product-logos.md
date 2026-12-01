@@ -63,6 +63,60 @@ Then open `/products/patrolmate/` on the website and check the price line and de
 
 ---
 
+## Also to do: deploy PatrolMate SA (needs its Supabase and Vercel access)
+
+**Added 1 December 2026.** The PatrolMate code is merged and CI passes on `main` of
+`khopolo/patrolmate-sa` (pull requests #2 and #3, merge commit `3df32cf`). Before that `main` goes live,
+someone with access to **PatrolMate's** Supabase project and its Vercel project has to do the steps below. This
+is a different Supabase project from both the website (`impigvngqvhjooegwvad`) and SafeSpace. The code is in
+`C:\Users\Administrator\patrolmate-sa`.
+
+### 1. Apply the database migrations, in this order
+
+| Order | File (in `patrolmate-sa/db/migrations/`) | What it adds |
+|---|---|---|
+| 1 | `20261201_owner_billing.sql` | Owner-managed per-site billing, payments table |
+| 2 | `20261201_alerts.sql` | Missed-patrol alerts table, `missed_patrol` incident type |
+| 3 | `20261201_firm_user_binding.sql` | Ties each dashboard user to their login (`users.auth_user_id`) |
+| 4 | `20261202_control_room.sql` | Control role, activity trail, guard sessions, panic acknowledgement |
+| 5 | `20261203_guard_pin_security.sql` | Guard PIN lockout columns; fixes old `27082…` phone numbers |
+| 6 | `20261204_billing_pin.sql` | Billing PIN and billing access |
+
+Same approach as the website: the owner runs `! npx supabase login` and
+`! cd ../patrolmate-sa && npx supabase link --project-ref <PatrolMate project ref>`, then Claude checks
+`npx supabase migration list` before applying anything. Or paste each file into PatrolMate's Supabase **SQL Editor**
+in the order above.
+
+### 2. Set the settings in Vercel (Project → Settings → Environment Variables)
+
+| Setting | Value |
+|---|---|
+| `CRON_SECRET` | Random secret; Vercel Cron sends it to the scheduled jobs |
+| `GUARD_TOKEN_SECRET` | At least 32 random characters (signs guard sign-ins) |
+| `PIN_PEPPER` | At least 32 random characters. **Keep a copy safe and never change it after go-live**: every guard PIN and the billing PIN would stop working |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` | Same Twilio account as SafeSpace; sender e.g. `PatrolMate`. Without these, panic alerts go by email only |
+| `PAYFAST_MERCHANT_ID`, `PAYFAST_MERCHANT_KEY`, `PAYFAST_PASSPHRASE`, `PAYFAST_SANDBOX=false` | The live Zephyr Consulting PayFast account (same as SafeSpace) |
+| `NEXT_PUBLIC_DEMO_MODE` | `false` in production |
+
+Generate secrets with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+
+### 3. Other settings
+
+- **Panic escalation** runs every minute (`vercel.json`): needs **Vercel Pro**, or move it to Supabase cron.
+- Supabase Auth: keep **Confirm email** on.
+- After deploying, open `/api/health`: it lists anything still missing.
+
+### 4. Test on the real services (still untested)
+
+- [ ] PayFast sandbox: subscribe, pause/activate a site, cancel; check the payment notification arrives
+- [ ] Owner and supervisor sign-in, staff invite email, control-room sign-in
+- [ ] Guard sign-in, POPIA consent, start shift, scan, OB entry, panic
+- [ ] Panic SMS arrives on a real phone, and the 2-minute escalation re-sends it
+- [ ] Owner sets the billing PIN; a supervisor given billing access can open Billing with it
+- [ ] Pilot smoke test in `patrolmate-sa/PHASE-12-COMPLETE.md`
+
+---
+
 ## SafeSpace: done (pull request #4)
 
 The SafeSpace logo (shield + heart + house on a cream tile, same as the phone app icon) replaces the generic
