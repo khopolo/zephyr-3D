@@ -1,7 +1,7 @@
 ---
 title: Refund, Cancellation and Subscription Policy
 short: Refund & Subscription Policy
-effective: 30/11/2026
+effective: 01/12/2026
 status: approved
 order: 3
 summary: How to request a refund, cancel a subscription, or stop using a Zephyr Consulting product.
@@ -55,7 +55,7 @@ Subscription pricing is:
 
 - **SafeSpace:** free download with a 14-day free trial, then R25 per month. SafeSpace is available on a monthly subscription only, purchased inside the SafeSpace app; there is no once-off purchase option. Nothing is charged during the trial unless you subscribe.
 - **ShiftMate SA Pro:** R39.99 per month, or R299.99 per year. The ShiftMate SA free plan has no charge.
-- **PatrolMate SA:** R249 per active site per month, with the first site free for 30 days.
+- **PatrolMate SA:** R249 per active site per month, after a 30-day free trial for the firm. Nothing is charged during the trial unless the owner subscribes.
 
 Subscriptions are purchased inside the relevant app, paid through Payfast at the start of each billing period, and renew automatically until cancelled.
 

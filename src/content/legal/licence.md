@@ -1,7 +1,7 @@
 ---
 title: Product Licence Terms (End-User Licence Agreement)
 short: Product Licence (EULA)
-effective: 30/11/2026
+effective: 01/12/2026
 status: approved
 order: 4
 summary: The licence that lets you use Zephyr Consulting software, and what you may and may not do with it.
@@ -33,13 +33,13 @@ Business, team or multi-user licences are only available where expressly offered
 
 CVForge is sold per CV (currently R15 per CV). Each payment gives you the right to save and download the CV you paid for as a PDF, and to use that PDF for your own job applications and career purposes. The personal content in your CV belongs to you. The CVForge application, templates and designs remain the property of Zephyr Consulting, and a purchase does not entitle you to reuse the templates for other people or to resell CVs made with them.
 
-## 5. Subscription licences (SafeSpace and ShiftMate SA Pro)
+## 5. Subscription licences (SafeSpace, ShiftMate SA Pro and PatrolMate SA)
 
 Where the Software or certain features are offered on a subscription, the licence to the paid features lasts for each paid subscription period and renews automatically until cancelled. Current subscriptions are:
 
 - **SafeSpace:** R25 per month (monthly only), after a 14-day free trial, purchased inside the SafeSpace app.
 - **ShiftMate SA Pro:** R39.99 per month or R299.99 per year. ShiftMate SA also has a free plan.
-- **PatrolMate SA:** R249 per active site per month, with unlimited guards and the first site free for 30 days, purchased inside PatrolMate SA.
+- **PatrolMate SA:** R249 per active site per month, with unlimited guards, after a 30-day free trial for the firm, purchased by the firm owner inside PatrolMate SA.
 
 Your subscription includes the updates and support we provide for the product while the subscription is active.
 
