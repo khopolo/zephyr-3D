@@ -31,7 +31,7 @@ const play = leadAccess?.status === 'play' ? leadAccess : null;
             <h2>{lead.name}</h2>
             {lead.tagline && <p>{lead.tagline}</p>}
             <div class="quick">
-              {play && <a class="btn v" href={play.url}>{play.label} <svg aria-hidden="true"><use href="#arr"/></svg></a>}
+              {play && <a class="btn v" href={play.url} {...(/^https?:\/\//.test(play.url) ? { rel: 'noopener', target: '_blank' } : {})}>{play.label} <svg aria-hidden="true"><use href="#arr"/></svg></a>}
               <a class={play ? 'btn' : 'btn v'} href={itemHref(lead)}>Explore {lead.name}{!play && <> <svg aria-hidden="true"><use href="#arr"/></svg></>}</a>
             </div>
           </div>

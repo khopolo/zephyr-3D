@@ -51,7 +51,7 @@ from `src/data/catalog.seed.json`, and the account pages say accounts aren't swi
 | `/business-solutions/` | Business Solutions services and Business Software products | |
 | `/about/`, `/support/`, `/contact/` | Static pages; Contact needs no account | |
 | `/login/` | Sign in / create account (sliding panels, draggable wasp coin) | |
-| `/play/echolock/` | Local ECHOLOCK build (built from the game project with `npm run build:echolock`); the Play free buttons link to the configured external deployment in `src/data/apps.ts` | |
+| `/play/echolock/` | Local ECHOLOCK build (built from the game project with `npm run build:echolock`); the Play free buttons open the external deployment configured in `src/data/apps.ts` in a new tab | |
 | `/support/ticket/` | Log a support or licence ticket | Yes |
 | `/account/` | Overview, support tickets, profile, security | Yes |
 
