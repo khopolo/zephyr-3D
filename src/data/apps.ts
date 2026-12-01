@@ -21,7 +21,7 @@ export const APP_ACCESS: Record<string, AppAccess> = {
     status: 'play',
     url: '/play/echolock/',
     label: 'Play free',
-    note: 'Free to play in your browser on a computer, tablet or phone. Nothing to download or pay for. Your progress is saved in the browser you play on.',
+    note: 'Free to play in your browser on desktop, tablet or phone. Play the story, Daily Paradox and Time Attack; progress and scores stay in this browser.',
     priceLabel: 'Free to play',
   },
   patrolmate: {

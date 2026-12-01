@@ -61,6 +61,9 @@ Supabase Dashboard, then **SQL Editor**:
 Or, with the Supabase CLI linked to the project, run `supabase db push`. The seed is generated from
 `src/data/catalog.seed.json` with `npm run seed:sql`.
 
+The ECHOLOCK copy update is also in `supabase/migrations/20261206000000_echolock_catalog_details.sql`, so existing
+catalogue rows receive it when migrations are applied. The generated seed inserts missing rows only.
+
 ### 2. Connect the website
 In Supabase, open **Project Settings**, then **API**, and copy the **Project URL** and the **publishable** key (or the legacy
 **anon** key). Set them as environment variables on the host, and in a local `.env` file (see `.env.example`):

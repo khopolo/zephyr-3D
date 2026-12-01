@@ -3,9 +3,7 @@
 **Asked for on 30 November 2026:** each app's page (and its product card) should show the app's **own logo**,
 not the generic gradient icons. SafeSpace first.
 
-**Status:** SafeSpace done (pull request #4, branch `safespace-logo`). The rest is not finished: the ECHOLOCK
-artwork is still only on the branch **`product-logos`** (commit `c437e65`, not merged into `main`), and four
-apps still need logos.
+**Status:** SafeSpace, PatrolMate SA and ECHOLOCK have logos. Four apps still need logos.
 
 ---
 
@@ -63,6 +61,7 @@ Then open `/products/patrolmate/` on the website and check the price line and de
 - [x] Migrations 1–3 applied to `impigvngqvhjooegwvad` (1 December 2026)
 - [x] Database checks above pass (PatrolMate price label and zero active website plans)
 - [x] Check `/products/patrolmate/` in the local `zephyr-3D` app: price and description show the whole-firm 30-day free trial (1 December 2026)
+- [x] Apply `20261206000000_echolock_catalog_details.sql` to the website catalogue (1 December 2026)
 
 ---
 
@@ -134,22 +133,14 @@ clearly on the dark theme, so it needs no border.
 | `src/lib/catalog.ts` | Uses the logo from `logos.ts` as the product's image, so it replaces the gradient icon everywhere |
 | `src/pages/products/safespace.astro` | Shows the SafeSpace logo at the top of the description (96 px) |
 
-## Still only on the `product-logos` branch
+## ECHOLOCK logo
 
-| File | What it does |
-|---|---|
-| `public/images/products/echolock.webp` | ECHOLOCK artwork, 500 × 500, 69 KB. From `Desktop/echolock_500x500.png` |
-
-To add it: copy the file from that branch (`git checkout product-logos -- public/images/products/echolock.webp`)
-and add `echolock: '/images/products/echolock.webp',` to `src/data/logos.ts`. Everything else on that branch is
-already in pull request #4.
+The deployed artwork is `public/images/products/echolock.png`, registered in `src/data/logos.ts`.
+The older WebP artwork remains on the `product-logos` branch and is not needed for this version.
 
 ## What's left
 
-1. **ECHOLOCK (optional, ask the owner first):** add it as above, then check `/game-studio/`, `/products/` and
-   `/products/echolock/` in the browser. The artwork is a busy picture, so check it still reads well at the small
-   card size (54 px). Card style is `.item-img` in `src/styles/global.css` (`object-fit:cover; border-radius:14px`).
-2. **Logos still missing.** They weren't found on the PC. The owner needs to supply them:
+1. **Logos still missing.** They weren't found on the PC. The owner needs to supply them:
    - [ ] ShiftMate SA → `public/images/products/shiftmate.webp`
    - [ ] CVForge → `public/images/products/cvforge.webp`
    - [ ] DocuFlow AI → `public/images/products/docuflow.webp`
@@ -159,8 +150,8 @@ already in pull request #4.
    `node -e "require('sharp')('in.png').resize(512,512).webp({quality:90}).toFile('public/images/products/<slug>.webp')"`
    then add `<slug>: '/images/products/<slug>.webp',` to `src/data/logos.ts`. Check it in the browser, on a
    phone width too.
-3. **Optional:** use each app's own logo as the browser-tab icon on its page? Not requested, so ask first.
-4. When all logos are in, delete the `product-logos` branch. Delete this file only once the database
+2. **Optional:** use each app's own logo as the browser-tab icon on its page? Not requested, so ask first.
+3. When all logos are in, delete the `product-logos` branch. Delete this file only once the database
    migrations section above is done too (or move that section somewhere else first).
 
 ## Notes
