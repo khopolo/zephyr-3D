@@ -19,7 +19,7 @@ export const APP_ACCESS: Record<string, AppAccess> = {
   safespace: { status: 'download' },
   echolock: {
     status: 'play',
-    url: 'https://zephyr-3d-nnk4oppgs-echolock.vercel.app/',
+    url: 'https://zephyr-3d-alpha.vercel.app/play/echolock/',
     label: 'Play free',
     note: 'Free to play in your browser on desktop, tablet or phone. Play the story, Daily Paradox and Time Attack; progress and scores stay in this browser.',
     priceLabel: 'Free to play',
