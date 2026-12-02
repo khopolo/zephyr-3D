@@ -33,5 +33,8 @@ export const APP_ACCESS: Record<string, AppAccess> = {
   },
 };
 
+// DocuFlow: launching soon, enquiries only (how customers buy it is decided later). Page: products/docuflow.astro.
+APP_ACCESS.docuflow = { status: 'coming-soon', priceLabel: 'Launching soon · plans from R399/month' };
+
 export const appAccess = (slug: string): AppAccess => APP_ACCESS[slug] ?? { status: 'coming-soon' };
 export const isComingSoon = (slug: string) => appAccess(slug).status === 'coming-soon';
