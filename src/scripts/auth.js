@@ -31,7 +31,13 @@ const busy = (form, on) => { const b = $('button[type=submit]', form); b.disable
 
 // Only same-site paths are allowed as a post-login destination.
 const nextParam = new URLSearchParams(location.search).get('next');
-const next = nextParam && /^\/(?!\/)/.test(nextParam) ? nextParam : null;
+// Only same-site paths. Reject "//x" and "/\x" (browsers read both as another site), and
+// anything that resolves to another origin.
+const safeNext = (p) => {
+  if (!p || !/^\/(?![\/\\])/.test(p) || /[\\\u0000-\u001f]/.test(p)) return null;
+  try { const u = new URL(p, location.origin); return u.origin === location.origin ? u.pathname + u.search + u.hash : null; } catch { return null; }
+};
+const next = safeNext(nextParam);
 if (next) $('#need-acct').hidden = false;
 
 // Supabase client: see sb.js (null when accounts are not configured).

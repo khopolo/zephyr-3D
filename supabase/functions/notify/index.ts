@@ -2,13 +2,14 @@
 // { table, id } and the shared secret in x-notify-secret (verify_jwt = false; the secret is the auth).
 import { admin, company, day, fail, json, rand, secret as getSecret, SITE_URL, STAFF_EMAIL } from '../_shared/common.ts';
 import { sendMail } from '../_shared/mail.ts';
+import { sameText } from '../_shared/payfast.ts';
 
 const CATEGORY: Record<string, string> = { technical: 'Something isn’t working', licence: 'Licence help', billing: 'Billing or refund', account: 'Account or sign-in', other: 'Other' };
 const clip = (s: string, n = 1200) => (s.length > n ? s.slice(0, n) + '…' : s);
 
 Deno.serve(async (req) => {
   const secret = await getSecret('NOTIFY_SECRET', 'notify_secret');
-  if (!secret || req.headers.get('x-notify-secret') !== secret) return fail('Forbidden', 403);
+  if (!secret || !sameText(req.headers.get('x-notify-secret') ?? '', secret)) return fail('Forbidden', 403);
   const { table, id } = await req.json().catch(() => ({}));
   const db = admin();
 

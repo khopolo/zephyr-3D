@@ -94,7 +94,7 @@ Optional: `COMPANY_VAT_NO` once you're VAT-registered. Invoices then become **Ta
 
 ### 4. Deploy the functions
 ```
-npx supabase functions deploy payfast-checkout payfast-itn subscription-cancel notify documents
+npx supabase functions deploy payfast-checkout payfast-itn subscription-cancel notify documents delete-account
 ```
 `supabase/config.jsonc` already marks `payfast-itn` and `notify` as public (they check PayFast's signature / the
 `NOTIFY_SECRET` themselves); the others require a signed-in customer.

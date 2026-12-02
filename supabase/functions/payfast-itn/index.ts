@@ -60,7 +60,13 @@ Deno.serve(async (req) => {
   // Subscriptions: first payment creates it, later ones extend it.
   let subId: string | null = null, renewal = false, periodEnd: Date | null = null;
   if (order.billing === 'month' || order.billing === 'year') {
-    if (existingSub) {
+    if (existingSub && ['cancelled', 'expired'].includes(existingSub.status)) {
+      // PayFast should have stopped debiting (e.g. the account was deleted). Record the money, keep the
+      // subscription ended, and ask staff to refund.
+      subId = existingSub.id;
+      await sendMail({ to: STAFF_EMAIL, subject: `Refund needed: payment on ended subscription ${existingSub.ref}`, heading: 'Payment received on an ended subscription',
+        lines: [`PayFast took ${rand(gross)} (reference ${pfId}) on subscription **${existingSub.ref}**, which is ${existingSub.status}.`, 'It was NOT re-activated. Refund the customer in the PayFast dashboard and check the recurring debit is cancelled there.'] });
+    } else if (existingSub) {
       renewal = true;
       const base = existingSub.current_period_end && new Date(existingSub.current_period_end) > new Date() ? new Date(existingSub.current_period_end) : new Date();
       periodEnd = addPeriod(base, order.billing);

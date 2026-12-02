@@ -456,7 +456,8 @@
     "payfast-itn": { "verify_jwt": false },
     "subscription-cancel": { "verify_jwt": true },
     "notify": { "verify_jwt": false },
-    "documents": { "verify_jwt": true }
+    "documents": { "verify_jwt": true },
+    "delete-account": { "verify_jwt": true }
   },
 
   "edge_runtime": {
