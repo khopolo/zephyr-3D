@@ -3,7 +3,7 @@
 **Asked for on 30 November 2026:** each app's page (and its product card) should show the app's **own logo**,
 not the generic gradient icons. SafeSpace first.
 
-**Status:** SafeSpace, PatrolMate SA, ECHOLOCK and DocuFlow AI have logos (DocuFlow: `public/images/products/docuflow.svg`, added 2 December 2026, in the app's purple with a Zephyr-gold flow line). ShiftMate SA, CVForge and Fieldnotes still need logos.
+**Status:** SafeSpace, PatrolMate SA, ECHOLOCK and DocuFlow AI have logos (DocuFlow: `public/images/products/docuflow.svg`, redrawn 3 December 2026: a page whose last line flows out as a gold arrow, on the app's purple). ShiftMate SA, CVForge and Fieldnotes still need logos.
 
 ---
 
@@ -143,7 +143,6 @@ The older WebP artwork remains on the `product-logos` branch and is not needed f
 1. **Logos still missing.** They weren't found on the PC. The owner needs to supply them:
    - [ ] ShiftMate SA → `public/images/products/shiftmate.webp`
    - [ ] CVForge → `public/images/products/cvforge.webp`
-   - [ ] DocuFlow AI → `public/images/products/docuflow.webp`
    - [ ] Fieldnotes → `public/images/products/fieldnotes.webp`
 
    Each one: a square image, ideally 512 × 512 PNG or WebP. Convert with sharp (already installed), for example:
