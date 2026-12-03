@@ -1,7 +1,7 @@
 // My account dashboard. Everything is read/written with the customer's own session; the database (RLS + the
 // self-service functions in the accounts migration) decides what they may see and change.
 // There are no orders, payments or subscriptions here: every app takes payment inside the app.
-import { sb, requireUser, displayName, esc } from './sb.js';
+import { sb, requireUser, displayName, esc, callJson } from './sb.js';
 import { gateNotLive, date, statusLabel } from './account-ui.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -142,7 +142,7 @@ pw.addEventListener('submit', async (e) => {
   e.preventDefault();
   const need = hasPassword();
   if (need && !pw.current.value) { pw.current.focus(); return say(pw, 'Enter your current password.'); }
-  if (pw.password.value.length < 8) { pw.password.focus(); return say(pw, 'Your new password must be at least 8 characters.'); }
+  if (pw.password.value.length < 12) { pw.password.focus(); return say(pw, 'Your new password must be at least 12 characters.'); }
   if (pw.password.value !== pw.confirm.value) { pw.confirm.focus(); return say(pw, 'The new passwords don’t match.'); }
   const btn = $('button[type=submit]', pw); btn.disabled = true;
   if (need) {
@@ -178,8 +178,9 @@ del.addEventListener('submit', async (e) => {
   if (del.confirm.value.trim() !== 'DELETE') { del.confirm.focus(); return say(del, 'Type DELETE (in capitals) to confirm.'); }
   if (!confirm('Last check: permanently delete your Zephyr account?')) return;
   const btn = $('button[type=submit]', del); btn.disabled = true;
-  const { error } = await sb.rpc('delete_my_account');
-  if (error) { btn.disabled = false; return say(del, `Couldn't delete your account: ${error.message}`); }
+  // The server cancels any PayFast debit first; if that fails, nothing is deleted.
+  try { await callJson('delete-account'); }
+  catch (error) { btn.disabled = false; return say(del, `Couldn't delete your account: ${error.message}`); }
   await sb.auth.signOut({ scope: 'local' }).catch(() => {});
   document.querySelector('[data-gate]').hidden = false;
   document.querySelector('[data-gate]').innerHTML = 'Your account has been deleted. Thank you for being a Zephyr customer. <a href="/">Back to the home page</a>.';

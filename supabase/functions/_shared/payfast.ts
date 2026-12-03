@@ -1,6 +1,6 @@
 // PayFast helpers: signatures, URLs, ITN validation and the subscriptions API.
 // Docs: https://developers.payfast.co.za/docs (custom integration, ITN, recurring billing, API).
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { env } from './common.ts';
 
 export const sandbox = () => env('PAYFAST_SANDBOX', 'true') !== 'false';
@@ -15,6 +15,11 @@ export const merchant = () => ({
 });
 
 const md5 = (s: string) => createHash('md5').update(s).digest('hex');
+/** Constant-time comparison, so response timing reveals nothing about the expected value. */
+export const sameText = (a: string, b: string) => {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  return x.length === y.length && timingSafeEqual(x, y);
+};
 
 /** PHP urlencode(), which PayFast's signatures are defined with: spaces become '+', hex is upper case. */
 export const pfEncode = (v: string) =>
@@ -50,13 +55,16 @@ export async function verifyItn(raw: string): Promise<{ ok: boolean; reason?: st
   }
   const paramString = parts.join('&');
   const { passphrase } = merchant();
+  // Live payments must be signed with our passphrase; without it anyone could compute a signature.
+  if (!sandbox() && !passphrase) return { ok: false, reason: 'PAYFAST_PASSPHRASE not set in live mode', data };
   const expected = md5(passphrase ? `${paramString}&passphrase=${pfEncode(passphrase.trim())}` : paramString);
-  if (expected !== data.signature) return { ok: false, reason: 'bad signature', data };
+  if (!sameText(expected, String(data.signature ?? '').toLowerCase())) return { ok: false, reason: 'bad signature', data };
   if (data.merchant_id !== merchant().id) return { ok: false, reason: 'wrong merchant', data };
   const res = await fetch(validateUrl(), {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: paramString,
+    signal: AbortSignal.timeout(15_000),
   });
   const text = (await res.text()).trim();
   if (text !== 'VALID') return { ok: false, reason: `validate said ${text.slice(0, 40)}`, data };
@@ -75,7 +83,7 @@ export async function cancelSubscription(token: string): Promise<void> {
   const sigData: Record<string, string> = { ...headers, ...(passphrase ? { passphrase } : {}) };
   const sig = md5(Object.keys(sigData).sort().map((k) => `${k}=${pfEncode(sigData[k])}`).join('&'));
   const url = `https://api.payfast.co.za/subscriptions/${encodeURIComponent(token)}/cancel${sandbox() ? '?testing=true' : ''}`;
-  const res = await fetch(url, { method: 'PUT', headers: { ...headers, signature: sig } });
+  const res = await fetch(url, { method: 'PUT', headers: { ...headers, signature: sig }, signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw new Error(`PayFast cancel failed: ${res.status} ${(await res.text()).slice(0, 200)}`);
 }
 

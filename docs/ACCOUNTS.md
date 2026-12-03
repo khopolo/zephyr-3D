@@ -10,11 +10,16 @@ no server to run. Until those are set, the page still shows, and submitting tell
    - Site URL: `https://zephyrconsulting.co.za`
    - Redirect URLs: add `https://zephyrconsulting.co.za/login/**` and `http://localhost:4321/login/**`
 2. **Authentication → Sign In / Providers → Email**: keep it on. Leave "Confirm email" on, so new customers
-   confirm their address before they can sign in. Set the minimum password length to 8 to match the form.
+   confirm their address before they can sign in. Set the minimum password length to **12** to match the form.
 3. **Social sign-in (optional)**: enable Google (and any others) under Providers with the client ID and secret
    from Google Cloud. List the ones you enabled in `SUPABASE_AUTH_PROVIDERS` (e.g. `google,facebook`).
 4. **Authentication → Emails**: edit the "Confirm signup" and "Reset password" templates with Zephyr branding.
    For real volume, set up custom SMTP (the built-in sender is rate-limited).
+5. **Authentication → Rate Limits**: keep the defaults or lower them (sign-in and sign-up per IP, emails per hour).
+6. **Authentication → Attack Protection**: turn on **leaked password protection** (paid plans) and, once a
+   Cloudflare Turnstile site key exists, **CAPTCHA** (the login form then needs the Turnstile widget).
+7. **Authentication → Multi-Factor**: allow **TOTP** (authenticator apps), and turn it on for every staff account.
+8. **Advisors → Security Advisor**: run it after every migration and fix anything it reports.
 
 ## What the page does
 
@@ -88,8 +93,11 @@ Every staff row needs the customer's **`user_id`**: copy it from one of their or
 
 ## Account deletion (POPIA)
 
-Customers delete their own account under **Security**. Their login, profile, tickets and messages are deleted and any
-active subscription is cancelled. Orders, payments and subscriptions are **kept for tax and company records** (5 years under the Tax Administration Act,
+Customers delete their own account under **Security**. This goes through the `delete-account` Edge Function, which
+first **cancels any PayFast debit at PayFast**; if PayFast can't be reached, nothing is deleted and the customer is asked
+to try again (so nobody is charged after deleting their account). Their login, profile, tickets and messages are then
+deleted and any active subscription is cancelled. The database function `delete_account` can only be called by the
+service role; customers can't delete directly. Orders, payments and subscriptions are **kept for tax and company records** (5 years under the Tax Administration Act,
 up to 7 years under the Companies Act) but
 detached from the person: no user id, no email, no notes.
 

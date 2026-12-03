@@ -100,3 +100,11 @@ reference/              Original single-file prototype + mockup
 Built but **not live yet**: the Supabase project still needs the three migrations and the Edge Functions deployed,
 and PayFast and Resend need accounts and keys (see the guides). Legal pages, a working contact form, hosting and
 launch are next; see [PLAN.md](PLAN.md).
+
+## Security
+
+- `vercel.json` sets the security headers (Content-Security-Policy, HSTS, frame and permission limits). Scripts are
+  never inlined (`assetsInlineLimit: 0`), so the policy only allows the site's own scripts.
+- `npm run test:db` applies every migration to a throwaway Postgres (PGlite) and checks the security rules: customer
+  limits on tickets and replies, refused website orders, and account deletion only through the `delete-account` function.
+- Customers can create at most 5 tickets and 30 ticket replies an hour (migration `20261207000000_security_hardening.sql`).

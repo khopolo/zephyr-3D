@@ -70,8 +70,8 @@ const eye = '<svg class="ico" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 
             <label>Full name<input name="name" required autocomplete="name" /></label>
             <label>Email<input name="email" type="email" required autocomplete="email" /></label>
             <label>Password
-              <span class="pw"><input name="password" type="password" required minlength="8" autocomplete="new-password" aria-describedby="pw-hint" /><button type="button" class="peek" aria-label="Show password" aria-pressed="false" set:html={eye} /></span>
-              <small id="pw-hint">At least 8 characters.</small>
+              <span class="pw"><input name="password" type="password" required minlength="12" autocomplete="new-password" aria-describedby="pw-hint" /><button type="button" class="peek" aria-label="Show password" aria-pressed="false" set:html={eye} /></span>
+              <small id="pw-hint">At least 12 characters. A few random words is easy to remember and hard to guess.</small>
             </label>
             <button class="btn p" type="submit">Sign up</button>
             <p class="fine">By creating an account you agree to our <a href="/legal/terms/" target="_blank">Terms</a> and <a href="/legal/privacy/" target="_blank">Privacy Policy</a>.</p>
@@ -114,7 +114,7 @@ const eye = '<svg class="ico" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 
         <div class="auth-state" id="state-reset" hidden>
           <form id="f-reset" novalidate>
             <h2>Choose a new password</h2>
-            <label>New password<input name="password" type="password" required minlength="8" autocomplete="new-password" /></label>
+            <label>New password<input name="password" type="password" required minlength="12" autocomplete="new-password" /></label>
             <button class="btn p" type="submit">Save password</button>
             <p class="auth-msg" role="status" aria-live="polite"></p>
           </form>
