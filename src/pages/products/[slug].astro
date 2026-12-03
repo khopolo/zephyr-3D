@@ -4,11 +4,12 @@ import Base from '../../layouts/Base.astro';
 import ItemDetail from '../../components/ItemDetail.astro';
 import { getProducts, relatedTo, type CatalogItem } from '../../lib/catalog';
 import { SAFESPACE } from '../../data/safespace';
+import { DOCUFLOW } from '../../data/docuflow';
 
 export async function getStaticPaths() {
   const items = await getProducts();
-  // SafeSpace has its own page (products/safespace.astro) with the download button.
-  return items.filter((item) => item.slug !== SAFESPACE.slug).map((item) => ({
+  // SafeSpace and DocuFlow have their own pages (products/safespace.astro, products/docuflow.astro).
+  return items.filter((item) => item.slug !== SAFESPACE.slug && item.slug !== DOCUFLOW.slug).map((item) => ({
     params: { slug: item.slug },
     props: { item, related: relatedTo(item, items) },
 

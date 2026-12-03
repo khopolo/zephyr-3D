@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">DocuFlow AI</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a28af9"/>
+      <stop offset="1" stop-color="#6a45d8"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#f5c84c"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2a1569" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- stacked pages: the documents DocuFlow reads -->
+  <g filter="url(#soft)">
+    <rect x="170" y="96" width="196" height="252" rx="22" fill="#fff" opacity=".28" transform="rotate(8 268 222)"/>
+    <rect x="158" y="104" width="196" height="252" rx="22" fill="#fff" opacity=".5" transform="rotate(3 256 230)"/>
+    <path d="M150 128a22 22 0 0 1 22-22h112l66 66v170a22 22 0 0 1-22 22H172a22 22 0 0 1-22-22z" fill="#fff"/>
+    <path d="M284 106v44a22 22 0 0 0 22 22h44z" fill="#d9cffd"/>
+  </g>
+  <!-- extracted lines of data -->
+  <rect x="186" y="198" width="120" height="16" rx="8" fill="#7652e2"/>
+  <rect x="186" y="234" width="132" height="16" rx="8" fill="#b6a5f4"/>
+  <rect x="186" y="270" width="96" height="16" rx="8" fill="#b6a5f4"/>
+  <!-- the flow: documents out, finished -->
+  <path d="M118 410c70-40 130-40 190-12s110 22 158-26" fill="none" stroke="url(#flow)" stroke-width="26" stroke-linecap="round"/>
+  <circle cx="466" cy="372" r="22" fill="#f5c84c"/>
+</svg>

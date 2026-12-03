@@ -4,6 +4,7 @@
 // (the previous deploy stays live).
 import seed from '../data/catalog.seed.json';
 import { SAFESPACE } from '../data/safespace';
+import { DOCUFLOW } from '../data/docuflow';
 import { PRODUCT_LOGOS } from '../data/logos';
 import { appAccess } from '../data/apps';
 
@@ -105,6 +106,21 @@ function withAppAccess(i: CatalogItem): CatalogItem {
   return { ...i, price_label: a.priceLabel ?? i.price_label, cta_url: null, cta_label: a.status === 'download' ? i.cta_label : null };
 }
 
+/** DocuFlow's wording comes from data/docuflow.ts, whatever the Supabase row says (same rule as SafeSpace). */
+function withDocuFlowFacts(i: CatalogItem): CatalogItem {
+  return {
+    ...i,
+    name: DOCUFLOW.name,
+    tagline: DOCUFLOW.tagline,
+    description: DOCUFLOW.description,
+    features: [...DOCUFLOW.cardFeatures],
+    price_label: DOCUFLOW.priceLabel,
+    category: i.category ?? 'Business Software',
+    cta_label: null,
+    cta_url: null,
+  };
+}
+
 let cache: Promise<CatalogItem[]> | undefined;
 
 /** All published items, sorted. Fetched once per build and shared by every page. */
@@ -125,6 +141,7 @@ export function getCatalog(): Promise<CatalogItem[]> {
       .map(normalize)
       .map((i) => (i && i.kind === 'product' ? withAppAccess(i) : i))
       .map((i) => (i && i.kind === 'product' && i.slug === SAFESPACE.slug ? withSafeSpaceFacts(i) : i))
+      .map((i) => (i && i.kind === 'product' && i.slug === DOCUFLOW.slug ? withDocuFlowFacts(i) : i))
       // Official app logos (data/logos.ts) replace the generic icon.
       .map((i) => (i && i.kind === 'product' && PRODUCT_LOGOS[i.slug] ? { ...i, image_url: PRODUCT_LOGOS[i.slug] } : i))
       .filter((i): i is CatalogItem => {

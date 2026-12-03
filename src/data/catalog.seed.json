@@ -22,10 +22,10 @@
   },
   {
     "kind": "product", "slug": "docuflow", "name": "DocuFlow AI", "category": "Business Software", "icon": "doc-ai", "accent": "gold",
-    "tagline": "Work smarter with AI-powered documents.",
-    "description": "Draft, summarise and organise business documents with AI assistance.",
-    "features": ["Smart templates", "Summaries in seconds", "Export to PDF and Word"],
-    "price_label": null, "featured": true, "sort_order": 30
+    "tagline": "From piles of paperwork to checked data and finished documents.",
+    "description": "DocuFlow reads your business documents (PDFs, Word files, spreadsheets, scans and photos), pulls out the details that matter, checks them, and turns your data into hundreds of finished PDF or Word documents in one go. It flags risky contract clauses, tracks when compliance certificates expire, and keeps a tamper-evident record of every action. Built in South Africa for teams that can’t afford mistakes: when DocuFlow isn’t sure, it tells you instead of guessing.",
+    "features": ["Reads PDFs, scans, Word and Excel", "Bulk PDF and Word documents from your templates", "Contract Guard flags risky clauses"],
+    "price_label": "Launching soon · plans from R399/month", "featured": true, "sort_order": 30
   },
   {
     "kind": "product", "slug": "cvforge", "name": "CVForge", "category": "App", "icon": "cv", "accent": "violet",

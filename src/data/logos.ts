@@ -8,4 +8,5 @@ export const PRODUCT_LOGOS: Record<string, string> = {
   safespace: '/images/products/safespace.webp',
   patrolmate: '/images/products/patrolmate.webp',
   echolock: '/images/products/echolock.png',
+  docuflow: '/images/products/docuflow.svg',
 };

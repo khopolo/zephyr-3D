@@ -3,7 +3,7 @@
 **Asked for on 30 November 2026:** each app's page (and its product card) should show the app's **own logo**,
 not the generic gradient icons. SafeSpace first.
 
-**Status:** SafeSpace, PatrolMate SA and ECHOLOCK have logos. Four apps still need logos.
+**Status:** SafeSpace, PatrolMate SA, ECHOLOCK and DocuFlow AI have logos (DocuFlow: `public/images/products/docuflow.svg`, added 2 December 2026, in the app's purple with a Zephyr-gold flow line). ShiftMate SA, CVForge and Fieldnotes still need logos.
 
 ---
 

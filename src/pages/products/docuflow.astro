@@ -1,0 +1,122 @@
+---
+// DocuFlow AI: product page. Not on sale yet: the page explains DocuFlow and invites enquiries; how customers
+// buy it will be decided later (no buy or sign-up button until then). Every fact comes from data/docuflow.ts.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ItemIcon from '../../components/ItemIcon.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { getProducts, relatedTo, type CatalogItem } from '../../lib/catalog';
+import { PRODUCT_LOGOS } from '../../data/logos';
+import { DOCUFLOW, DOCUFLOW_FEATURE_GROUPS, DOCUFLOW_PLANS, DOCUFLOW_FAQ } from '../../data/docuflow';
+
+const products = await getProducts();
+const fromCatalog = products.find((p) => p.slug === DOCUFLOW.slug);
+const item: CatalogItem = fromCatalog ?? {
+  kind: 'product', slug: DOCUFLOW.slug, name: DOCUFLOW.name, tagline: DOCUFLOW.tagline, description: DOCUFLOW.description,
+  features: [...DOCUFLOW.cardFeatures], price_label: DOCUFLOW.priceLabel, category: 'Business Software', icon: 'doc-ai',
+  image_url: PRODUCT_LOGOS.docuflow, accent: 'gold', cta_label: null, cta_url: null, featured: true, sort_order: 30,
+};
+const related = relatedTo(item, products);
+const enquire = `/contact/?topic=${encodeURIComponent('DocuFlow AI')}`;
+---
+<Base
+  title="DocuFlow AI: document processing for South African businesses — Zephyr Consulting"
+  description="DocuFlow reads PDFs, scans, Word and Excel files, checks the details, flags risky contract clauses, tracks compliance expiry dates and creates hundreds of PDF or Word documents from your templates. Launching soon."
+>
+  <PageHero
+    eyebrow="DOCUMENT PROCESSING · FOR BUSINESSES"
+    title="DocuFlow AI"
+    intro={DOCUFLOW.tagline}
+    crumbs={[{ href: '/products/', label: 'Products' }, { href: '', label: 'DocuFlow AI' }]}
+  />
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap detail">
+      <article class="panel prose">
+        <div class="detail-ico"><ItemIcon item={item} size={96} uid="d-docuflow" /></div>
+        <p>{DOCUFLOW.description}</p>
+        <p>DocuFlow runs in your web browser, for one person or a whole team. Documents, extracted data and generated files stay in your private workspace, and every action is recorded.</p>
+
+        {DOCUFLOW_FEATURE_GROUPS.map((group, i) => (
+          <>
+            <h2 id={i === 0 ? 'features' : undefined}>{group.title}</h2>
+            <ul class="df-feats">
+              {group.items.map((f) => (
+                <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg><div><b>{f.title}</b><span>{f.text}</span></div></li>
+              ))}
+            </ul>
+          </>
+        ))}
+
+        <h2 id="plans">Plans at launch</h2>
+        <div class="df-plans">
+          {DOCUFLOW_PLANS.map((p) => (
+            <div class={`df-plan${'highlight' in p && p.highlight ? ' on' : ''}`}>
+              <div class="tag">{p.name.toUpperCase()}</div>
+              <p class="price">{p.price}<small> / month</small></p>
+              <p class="df-allow">{p.allowances}</p>
+              <ul class="ticks">{p.includes.map((f) => <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg>{f}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <p class="df-note">Every new account will start with a <b>{DOCUFLOW.trialDays}-day free trial</b> with Business features, no payment details needed. Monthly plans, cancel any time. DocuFlow isn't on sale yet; <a href={enquire}>contact us</a> to hear when it opens or to arrange a demonstration.</p>
+
+        <h2 id="faq">Questions</h2>
+        <div class="df-faq">
+          {DOCUFLOW_FAQ.map((f) => (
+            <details><summary>{f.q}</summary><p set:html={f.a} /></details>
+          ))}
+        </div>
+
+        <h2 id="important">Important</h2>
+        <p>DocuFlow helps you read, check and produce documents; you stay responsible for reviewing what it extracts and the documents you send. Contract Guard and the compliance register are aids, not legal or tax advice. See our <a href="/legal/terms/">Terms</a>, <a href="/legal/privacy/">Privacy Policy</a> and <a href="/legal/disclaimer/">Disclaimer</a>.</p>
+      </article>
+
+      <aside class="panel side" id="enquire">
+        <div class="tag">{DOCUFLOW.status.toUpperCase()}</div>
+        <p class="price">Plans from R399<small> / month</small></p>
+        <p class="fine">{DOCUFLOW.trialDays}-day free trial when it opens.</p>
+        <div class="ctas">
+          <a class="btn p" href={enquire}><span>Ask about DocuFlow</span> <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="btn" href="#plans">See the plans</a>
+          <a class="btn" href="#features">What it does</a>
+        </div>
+        <p class="fine">For businesses of any size: one person, a team, or connected to your own systems through the API.</p>
+        <p class="fine">Works in the browser on computers and tablets. Built in South Africa, with POPIA in mind.</p>
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="band" style="padding-top:0">
+      <div class="wrap">
+        <div class="eyebrow">MORE PRODUCTS</div>
+        <h2 class="sec-t">You might also like</h2>
+        <div class="prods">{related.map((r) => <ItemCard item={r} uid={`r-${r.slug}`} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .df-feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+  .df-feats li{display:flex;gap:10px;align-items:flex-start}
+  .df-feats li svg{color:var(--gold2);flex:none;margin-top:2px}
+  .df-feats b{display:block;color:var(--ink)}
+  .df-feats span{display:block;color:#d8cab0;font-size:15px}
+  .df-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .df-plan{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(11,9,6,.45)}
+  .df-plan.on{border-color:var(--gold2);box-shadow:0 0 18px rgba(245,200,76,.15)}
+  .df-plan .price{margin:6px 0 8px}
+  .df-plan .price small{font-family:"Exo 2",system-ui,sans-serif;font-size:15px;color:var(--mut);font-weight:400}
+  .prose p.df-allow{font-size:13px;color:var(--mut);margin:0 0 12px}
+  .prose p.df-note{font-size:15px;color:#d8cab0;margin-top:16px}
+  .df-faq{display:grid;gap:10px}
+  .df-faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:rgba(11,9,6,.45)}
+  .df-faq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  .df-faq details p{margin:10px 0 0;font-size:16px}
+  .df-faq :global(a),.prose a{color:var(--gold2)}
+  @media(max-width:1100px){.df-plans{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:900px){.detail{grid-template-columns:minmax(0,1fr)}.side{position:static}#enquire{order:-1}}
+  @media(max-width:600px){.df-feats{grid-template-columns:minmax(0,1fr)}}
+</style>
