@@ -1,6 +1,6 @@
 ---
-// DocuFlow AI: product page. Not on sale yet: the page explains DocuFlow and invites enquiries; how customers
-// buy it will be decided later (no buy or sign-up button until then). Every fact comes from data/docuflow.ts.
+// DocuFlow AI: product page. Customers start with a demo request (no sign-up button until the app has a public
+// address). Every fact comes from data/docuflow.ts.
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ItemIcon from '../../components/ItemIcon.astro';
@@ -21,7 +21,7 @@ const enquire = `/contact/?topic=${encodeURIComponent('DocuFlow AI')}`;
 ---
 <Base
   title="DocuFlow AI: document processing for South African businesses — Zephyr Consulting"
-  description="DocuFlow reads PDFs, scans, Word and Excel files, checks the details, flags risky contract clauses, tracks compliance expiry dates and creates hundreds of PDF or Word documents from your templates. Launching soon."
+  description="DocuFlow reads PDFs, scans, Word and Excel files, checks the details, flags risky contract clauses, tracks compliance expiry dates and creates hundreds of PDF or Word documents from your templates."
 >
   <PageHero
     eyebrow="DOCUMENT PROCESSING · FOR BUSINESSES"
@@ -48,7 +48,7 @@ const enquire = `/contact/?topic=${encodeURIComponent('DocuFlow AI')}`;
           </>
         ))}
 
-        <h2 id="plans">Plans at launch</h2>
+        <h2 id="plans">Plans</h2>
         <div class="df-plans">
           {DOCUFLOW_PLANS.map((p) => (
             <div class={`df-plan${'highlight' in p && p.highlight ? ' on' : ''}`}>
@@ -59,7 +59,7 @@ const enquire = `/contact/?topic=${encodeURIComponent('DocuFlow AI')}`;
             </div>
           ))}
         </div>
-        <p class="df-note">Every new account will start with a <b>{DOCUFLOW.trialDays}-day free trial</b> with Business features, no payment details needed. Monthly plans, cancel any time. DocuFlow isn't on sale yet; <a href={enquire}>contact us</a> to hear when it opens or to arrange a demonstration.</p>
+        <p class="df-note">Every new account starts with a <b>{DOCUFLOW.trialDays}-day free trial</b> with Business features, no payment details needed. Monthly plans, cancel any time. To get started, <a href={enquire}>request a demo</a>.</p>
 
         <h2 id="faq">Questions</h2>
         <div class="df-faq">
@@ -73,11 +73,11 @@ const enquire = `/contact/?topic=${encodeURIComponent('DocuFlow AI')}`;
       </article>
 
       <aside class="panel side" id="enquire">
-        <div class="tag">{DOCUFLOW.status.toUpperCase()}</div>
+        <div class="tag">PRICING</div>
         <p class="price">Plans from R399<small> / month</small></p>
-        <p class="fine">{DOCUFLOW.trialDays}-day free trial when it opens.</p>
+        <p class="fine">{DOCUFLOW.trialDays}-day free trial, no payment details needed.</p>
         <div class="ctas">
-          <a class="btn p" href={enquire}><span>Ask about DocuFlow</span> <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="btn p" href={enquire}><span>Request a demo</span> <svg aria-hidden="true"><use href="#arr"/></svg></a>
           <a class="btn" href="#plans">See the plans</a>
           <a class="btn" href="#features">What it does</a>
         </div>

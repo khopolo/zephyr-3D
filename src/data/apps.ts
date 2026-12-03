@@ -13,6 +13,8 @@ export type AppAccess =
   | { status: 'play'; url: string; label: string; note: string; priceLabel?: string }
   /** Web app hosted elsewhere; sign-up and billing happen there. */
   | { status: 'open'; url: string; label: string; note: string; priceLabel?: string }
+  /** Ready, but customers start by contacting us (no public sign-up address yet). Has its own page. */
+  | { status: 'enquire'; priceLabel?: string }
   | { status: 'coming-soon'; priceLabel?: string };
 
 export const APP_ACCESS: Record<string, AppAccess> = {
@@ -33,8 +35,9 @@ export const APP_ACCESS: Record<string, AppAccess> = {
   },
 };
 
-// DocuFlow: launching soon, enquiries only (how customers buy it is decided later). Page: products/docuflow.astro.
-APP_ACCESS.docuflow = { status: 'coming-soon', priceLabel: 'Launching soon · plans from R399/month' };
+// DocuFlow: customers start with a demo request. Page: products/docuflow.astro.
+// Once the app is hosted, change this to status 'open' with its address and add the sign-up button to that page.
+APP_ACCESS.docuflow = { status: 'enquire', priceLabel: 'Plans from R399/month · 14-day free trial' };
 
 export const appAccess = (slug: string): AppAccess => APP_ACCESS[slug] ?? { status: 'coming-soon' };
 export const isComingSoon = (slug: string) => appAccess(slug).status === 'coming-soon';

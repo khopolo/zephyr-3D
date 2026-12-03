@@ -1,8 +1,8 @@
 // DocuFlow AI: the single source of truth for everything the website says about DocuFlow.
 //
 // DocuFlow is a document-processing service for South African businesses (repo khopolo/fictional-meme).
-// It is NOT on sale yet: the page explains it and invites enquiries. How customers buy it will be decided
-// later; until then there is no buy or sign-up button.
+// Customers start by asking for a demo. The app has no public address yet, so there is no sign-up button;
+// add one (and set status 'open' in data/apps.ts) once it is hosted.
 //
 // Every claim here must match the app. Plans and allowances mirror PLANS / TRIAL_LIMITS in the app's
 // server/billing.js. AI features are not switched on yet, so they are listed as coming, never as available.
@@ -19,9 +19,8 @@ export const DOCUFLOW = {
     'Bulk PDF and Word documents from your templates',
     'Contract Guard flags risky clauses',
   ],
-  priceLabel: 'Launching soon · plans from R399/month',
+  priceLabel: 'Plans from R399/month · 14-day free trial',
   trialDays: 14,
-  status: 'Launching soon',
 } as const;
 
 export const DOCUFLOW_FEATURE_GROUPS: { title: string; items: { title: string; text: string }[] }[] = [
@@ -83,8 +82,8 @@ export const DOCUFLOW_PLANS = [
 ] as const;
 
 export const DOCUFLOW_FAQ: { q: string; a: string }[] = [
-  { q: 'Can I buy DocuFlow now?', a: 'Not yet: DocuFlow is launching soon. <a href="/contact/?topic=DocuFlow%20AI">Contact us</a> to be told when it opens, or to arrange a demonstration for your team.' },
-  { q: 'Is there a free trial?', a: 'Yes. When DocuFlow opens, every new account gets a 14-day free trial with Business features. No payment details are needed for the trial.' },
+  { q: 'How do I get started?', a: '<a href="/contact/?topic=DocuFlow%20AI">Request a demo</a>. We’ll show you DocuFlow, talk through what your team needs and agree the next steps with you. There is no online sign-up on this website.' },
+  { q: 'Is there a free trial?', a: 'Yes. Every new account gets a 14-day free trial with Business features. No payment details are needed for the trial.' },
   { q: 'Where is my data kept, and who can see it?', a: 'Each workspace is private to its members, with access enforced on the server. Documents are only sent to an outside text-recognition service if you choose high-accuracy OCR for an upload. You can export or delete everything at any time.' },
   { q: 'Is Contract Guard legal advice?', a: 'No. It points out clauses that often need attention and quotes them, so you can ask the right questions. For important contracts, speak to a qualified legal adviser.' },
   { q: 'Do signatures in DocuFlow count as electronic signatures?', a: 'They are images of your signature placed on documents, each batch authorised by you. They are not advanced electronic signatures; where the law requires one, use a service that provides it.' },
