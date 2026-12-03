@@ -1,7 +1,7 @@
 ---
 title: Terms and Conditions
 short: Terms & Conditions
-effective: 01/12/2026
+effective: 03/12/2026
 status: approved
 order: 2
 summary: The terms that govern buying and using Zephyr Consulting software products and services.
@@ -150,7 +150,7 @@ The user is responsible for reviewing work records, pay rates, overtime settings
 
 ## 11. Customer responsibilities
 
-Customers must provide accurate information where required, protect their login credentials, use products lawfully, and notify us of suspected unauthorised access. A customer account is personal to the account holder and may not be shared, sold or transferred. Customers can update their details, change their password or delete their account at any time under My account.
+Customers must provide accurate information where required, protect their login credentials, use products lawfully, and notify us of suspected unauthorised access. A customer account is personal to the account holder and may not be shared, sold or transferred. Customers can update their details, change their password or delete their account at any time under My account. Deleting a website account first cancels any running Payfast subscription linked to it, so no further payments are taken. We recommend two-step login wherever a product offers it (for example DocuFlow AI).
 
 Customers are responsible for their device, operating system, network access, backups of information they need to retain, and any permissions they grant to the application.
 
