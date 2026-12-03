@@ -1,7 +1,7 @@
 ---
 title: Website and Product Disclaimer
 short: Disclaimer
-effective: 30/11/2026
+effective: 03/12/2026
 status: approved
 order: 5
 summary: The limits of the information on this website and of what our products are designed to do.
@@ -23,9 +23,19 @@ SafeSpace is designed to help you alert nominated contacts and share safety info
 
 In an emergency, contact emergency services directly: **SAPS 10111**, **ambulance and fire 10177**, or **112** from any mobile phone.
 
-## 4. ShiftMate SA provides estimates
+## 4. Estimates, automated results and patrol records
+
+### ShiftMate SA provides estimates
 
 ShiftMate SA calculates estimated earnings from the hours, rates and pay rules that you enter. Estimates are not a guarantee of wages and are not a payslip, an employer's official payroll record or legal advice about your employment rights. Check your results against your payslip and employment contract, and contact the Department of Employment and Labour or a qualified adviser for advice on labour matters.
+
+### DocuFlow AI results must be checked
+
+DocuFlow AI reads documents automatically. Recognised text, extracted values, document types and compliance dates can be wrong, especially with poor scans or handwriting, so review them before you rely on them. Contract Guard highlights clauses that often need attention; it is not legal advice and can miss risks. A signature placed by DocuFlow is an image of your signature, not an advanced electronic signature.
+
+### PatrolMate SA supports, but does not replace, security operations
+
+PatrolMate SA records patrols and sends alerts to help security firms supervise their sites. Locations depend on the phone's GPS and can be inaccurate, and alerts depend on phones, networks and message providers, so they may be delayed or fail. PatrolMate is not an armed-response or emergency service: in an emergency, guards and supervisors must also follow their firm's procedures and contact the police (10111) or emergency services.
 
 ## 5. Consulting and software services
 

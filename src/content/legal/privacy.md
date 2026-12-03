@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy and Personal Information Protection
 short: Privacy Policy (POPIA)
-effective: 30/11/2026
+effective: 03/12/2026
 status: approved
 order: 1
 summary: How Zephyr Consulting handles personal information under the Protection of Personal Information Act (POPIA).
@@ -19,23 +19,51 @@ Zephyr Consulting (Pty) Ltd, registration number 2026/772679/07, is the responsi
 
 Zephyr Consulting's intended approach is to minimise the collection and retention of customer personal information.
 
-We do not intend to maintain a central company database containing the personal information that customers enter into ShiftMate SA. Where an application is designed to keep information on the customer's own device, the customer remains responsible for controlling that information on the device. SafeSpace works differently because it has to alert other people: what it stores on our servers, and what stays on the phone, is described in section 3 and in the SafeSpace app privacy policy.
+We do not intend to maintain a central company database containing the personal information that customers enter into ShiftMate SA. Where an application is designed to keep information on the customer's own device, the customer remains responsible for controlling that information on the device. SafeSpace, DocuFlow AI and PatrolMate SA work differently, because they store information on our servers to provide their service. Section 3 summarises each of them, and each app has its own detailed privacy notice.
 
 However, certain limited information needs to be processed or retained in connection with customer accounts, purchases, payment verification, subscriptions, invoices, support requests, security, and legal obligations. This is described in sections 5 to 9. Payfast and the other service providers listed in section 8 process information necessary to provide their services.
 
 We will not claim that information is stored exclusively on a customer's device unless the application's actual technical architecture has been verified to support that statement.
 
-## 3. Information relating to SafeSpace
+## 3. Information relating to SafeSpace, DocuFlow AI and PatrolMate SA
+
+### SafeSpace
 
 SafeSpace is an Android app that is downloaded from our website and used with its own account (Google sign-in). It has its own detailed privacy policy, which applies to the app: [SafeSpace app privacy policy](https://marvelous-sorbet-738f4a.netlify.app/privacy.html). In summary:
 
 - **Stored on SafeSpace's servers:** your Google account email, your name and phone number, your emergency contacts' names and numbers, your subscription and payment status, a salted hash of your date-of-birth closing code (never the date itself), your device's notification token, and records of emergencies you start.
 - **Location:** sent to the server only during an active emergency, so your chosen contacts can follow you on a private live-tracking link, and briefly when you search the map for nearby help. Emergency location history is deleted automatically after 7 days, and the tracking link stops working when the emergency ends (or after 24 hours at most).
 - **Kept on your phone only (encrypted):** your medical details and everything in the Vault (photos, videos, voice recordings and notes). A short medical summary is included in an alert only if you leave medical sharing switched on.
-- **Service providers:** Supabase (database, Ireland), Google (sign-in and notifications), PayFast (in-app subscription payments), Twilio and Meta/WhatsApp (sending alerts, when enabled), map and place-search providers, and Netlify (the live-tracking page).
+- **Alert messages:** our server sends alert SMS to South African numbers only, within daily limits that stop abuse of the SMS service. When the server can't send one, the phone sends it itself; an alert is never stopped by a limit.
+- **Nearby-help assistant:** your question, the conversation's recent messages (at most 20) and your approximate location are sent to Anthropic to write the answer; the conversation isn't saved.
+- **Service providers:** Supabase (database, Ireland), Google (sign-in and notifications), PayFast (in-app subscription payments), Twilio and Meta/WhatsApp (sending alerts, when enabled), map and place-search providers, Anthropic (the assistant), Netlify (the live-tracking page) and GitHub (encrypted backups).
 - **Deleting your data:** in the app under Profile → Delete account & erase data, or by emailing [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za) from the Google address you signed in with.
 
 SafeSpace does not show ads and we do not sell SafeSpace users' information. Users should only add emergency contacts they are authorised to provide, and should let those contacts know they may receive alerts.
+
+### DocuFlow AI
+
+DocuFlow AI is a document workspace (reading documents, extracting values, compliance tracking and generating documents). Its detailed terms and privacy notice are inside the app (Terms & privacy). In summary:
+
+- **Two roles:** for your DocuFlow account, Zephyr Consulting is the responsible party. For the documents and data you upload, you (or your company) are the responsible party and Zephyr Consulting is your operator, processing them only to provide DocuFlow.
+- **Stored on our servers:** your account, team memberships, roles and positions, your files and the values extracted from them, templates, generated documents, signatures, an audit log of actions (including the network address used), your email notification choices, and plan, usage and payment records.
+- **Two-step login:** optional for each person, and team owners can require it. Our sign-in provider (Supabase) keeps the authenticator registration; DocuFlow never sees the codes.
+- **Email notifications:** sent only for the events each person chooses, through our email provider. They contain the notification (for example a document's name), never the contents of documents.
+- **Zephyr Consulting staff access:** named staff use an admin console for support, payments and stopping misuse. It shows account details and counts, never document contents; every look-up needs a reason and is logged.
+- **Service providers:** Supabase (database and sign-in), PayFast (payments), OCR.space (only for pages you send to high-accuracy text recognition), our email provider, and GitHub (encrypted backups).
+- **Deleting:** documents can be deleted at any time, and an account or team, with all its records and files, in Settings → Your data & account. Download your data there first if you need it.
+
+### PatrolMate SA
+
+PatrolMate SA helps security firms run guard patrols. Its detailed privacy notice is in the app (the "Privacy notice" link on the PatrolMate sign-in page). In summary:
+
+- **Two roles:** the security firm is the responsible party for its guards', sites' and clients' information, and Zephyr Consulting is its operator. Zephyr Consulting is the responsible party for firm owner and staff accounts and for billing.
+- **Location** is recorded only when a guard clocks in, scans a checkpoint or presses the panic button. It is never tracked continuously, in the background or off duty.
+- **Photos** a guard chooses to take at a checkpoint or for an incident are stored privately and shown through links that expire.
+- **Who sees it:** the firm's owners, supervisors and control room. The firm's client receives patrol reports for its site (checkpoints, times, guard names and incidents, not exact locations). A panic alert sends the guard's location to supervisors by SMS (Twilio) and email.
+- **Kept for 90 days:** locations, photos and network addresses are deleted automatically after 90 days; open incidents keep theirs until resolved. The record that a checkpoint was scanned, and when, stays as the firm's proof of the patrol.
+- **Service providers:** Supabase (database, sign-in and photo storage), Vercel (hosting), Twilio (SMS alerts), our email provider, PayFast (payments) and GitHub (encrypted backups).
+- **Guards and clients** should direct requests about their information to their security firm first; we help the firm respond.
 
 ## 4. Information relating to ShiftMate SA
 
@@ -86,6 +114,7 @@ We use the following service providers (operators) to run our website and servic
 | **Resend** (United States) | Sending account, receipt and ticket emails | Name, email address and the content of the email |
 | **Google** (United States) | Optional "Sign in with Google"; web fonts used on our website | For sign-in: name, email address, profile picture. For fonts: your IP address and browser details when the page loads |
 | Our website hosting provider | Serving the website to your browser | IP address and technical request information |
+| **GitHub** (United States) | Storing encrypted weekly backups of our databases and uploaded files, used only to recover from a failure | Everything in the backed-up databases, locked with a key that only Zephyr Consulting holds |
 
 Some of these providers are located in, or store information in, countries outside South Africa (for example, the United States). Where personal information is transferred outside South Africa, we do so in accordance with section 72 of POPIA: either the recipient is subject to a law, binding corporate rules or a binding agreement that provides an adequate level of protection, or the transfer is necessary to perform our agreement with you.
 
@@ -114,12 +143,12 @@ We will only send you marketing emails about new products and offers if you have
 
 ## 12. Customer control and rights
 
-Customers retain the rights provided to them under applicable South African law regarding their personal information. These may include rights to request access to information held about them, request correction or deletion where legally permissible, object to certain processing, and lodge a complaint with the Information Regulator ([inforeg.org.za](https://inforeg.org.za)).
+Customers retain the rights provided to them under applicable South African law regarding their personal information. These may include rights to request access to information held about them, request correction or deletion where legally permissible, object to certain processing, and lodge a complaint with the Information Regulator ([inforegulator.org.za](https://inforegulator.org.za)).
 
 Signed-in customers can exercise many of these rights themselves under My account:
 
 - **Profile:** view and correct your name, phone number and company, and change your marketing preference.
-- **Security:** change your email address or password, sign out of all devices, and delete your account.
+- **Security:** change your email address or password, sign out of all devices, and delete your account. Deleting asks for your password again and first cancels any running Payfast subscription, so you aren't charged again; if Payfast can't be reached, nothing is deleted and you're asked to try again.
 - **Support:** view your support tickets and our replies.
 
 For anything else, contact our Information Officer (section 16).
@@ -138,11 +167,13 @@ Specifically:
 - **Support tickets and messages** are kept while your account is open and are deleted when you delete your account.
 - **Payment and subscription records** must be kept for the periods required by tax and company law (currently five years under the Tax Administration Act 28 of 2011, and up to seven years for accounting records under the Companies Act 71 of 2008). Where such records are linked to a website account that is deleted, your name and email address are removed from them so that they no longer identify you.
 - **Contact-form messages and emails** are kept for as long as needed to deal with the enquiry and any follow-up.
+- **Backups:** encrypted weekly copies of our databases are kept for up to 90 days, and of uploaded files for up to 4 weeks. Information you delete therefore disappears from backups within that time. Backups are used only to recover from a failure.
+- **App-specific periods** (for example SafeSpace emergency locations after 7 days, PatrolMate locations and photos after 90 days) are set out in section 3 and in each app's privacy notice.
 - Information held by **Payfast** and our other service providers is retained under their own legal obligations and policies.
 
 ## 14. Security
 
-We apply reasonable technical and organisational safeguards appropriate to the information processed. These include encrypted (HTTPS) connections, hashed passwords, access controls that allow each customer to see only their own account information and tickets, limited staff access, and keeping card details with Payfast rather than on our systems.
+We apply reasonable technical and organisational safeguards appropriate to the information processed. These include encrypted (HTTPS) connections, hashed passwords, access controls that allow each customer to see only their own account information and tickets, limits on sign-in attempts, tickets and other requests to stop abuse, two-step login in DocuFlow AI, encrypted backups, limited and logged staff access, and keeping card details with Payfast rather than on our systems.
 
 Customers should use secure devices, protect account credentials, install updates, and exercise care when sharing sensitive information. Please do not include passwords, card details or medical information in support tickets.
 
