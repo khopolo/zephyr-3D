@@ -2,6 +2,9 @@
 // One page per published service, generated from the catalogue.
 import Base from '../../layouts/Base.astro';
 import ItemDetail from '../../components/ItemDetail.astro';
+import ServiceMore from '../../components/ServiceMore.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { seoFor } from '../../data/seo';
 import { getServices, relatedTo, type CatalogItem } from '../../lib/catalog';
 
 export async function getStaticPaths() {
@@ -14,7 +17,11 @@ export async function getStaticPaths() {
 }
 interface Props { item: CatalogItem; related: CatalogItem[] }
 const { item, related } = Astro.props;
+const seo = seoFor(item);
 ---
-<Base title={`${item.name} — Zephyr Consulting`} description={item.tagline ?? `${item.name} from Zephyr Consulting.`}>
-  <ItemDetail item={item} related={related} />
+<Base title={seo.title} description={seo.description}>
+  <JsonLd data={{ '@type': 'Service', name: item.name, serviceType: item.name, description: seo.description, url: new URL(Astro.url.pathname, Astro.site).href, provider: { '@id': new URL('/#organization', Astro.site).href, '@type': 'Organization', name: 'Zephyr Consulting' }, areaServed: { '@type': 'Country', name: 'South Africa' } }} />
+  <ItemDetail item={item} related={related}>
+    {seo.more && <ServiceMore more={seo.more} name={item.name} />}
+  </ItemDetail>
 </Base>

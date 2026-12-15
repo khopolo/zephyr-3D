@@ -1,5 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path((?!play/|_astro/|images/|email/).*)",
+      "has": [{ "type": "host", "value": "zephyr-3d-alpha.vercel.app" }],
+      "destination": "https://zephyrconsulting.co.za/:path",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

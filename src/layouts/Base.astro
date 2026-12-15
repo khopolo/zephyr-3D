@@ -4,6 +4,8 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Overlays from '../components/Overlays.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { contact } from '../data/site.js';
 import logo from '../assets/zephyr-logo.png';
 import { getCatalog, itemHref } from '../lib/catalog';
 
@@ -19,10 +21,11 @@ const searchIndex = [
   { n: 'Contact', s: 'Talk to us', k: 'Page', h: '/contact/' },
 ];
 
-interface Props { title?: string; description?: string }
+interface Props { title?: string; description?: string; noindex?: boolean }
 const {
-  title = 'Zephyr Consulting — Technology That Moves Your Business Forward',
-  description = 'Zephyr Consulting is a South African technology studio: intelligent software, digital products, IT consulting and the Zephyr Game Studio. A gentle breeze of wealth.',
+  title = 'Zephyr Consulting | Software & IT Services in South Africa',
+  description = 'Zephyr Consulting builds websites, custom software and apps, and provides IT consulting and support for businesses and individuals across South Africa.',
+  noindex = false,
 } = Astro.props;
 // Public Supabase config for customer accounts (the publishable key is safe in the browser; RLS protects data).
 const env = (k: string): string | undefined => (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
@@ -30,6 +33,7 @@ const sbConfig = { url: env('SUPABASE_URL') ?? '', key: env('SUPABASE_PUBLISHABL
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: logo, width: 1200, height: 1200, format: 'jpeg', quality: 82 });
 const ogUrl = new URL(og.src, Astro.site);
+const home = new URL('/', Astro.site).href;
 ---
 <!doctype html>
 <html lang="en-ZA">
@@ -38,10 +42,12 @@ const ogUrl = new URL(og.src, Astro.site);
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
   <meta name="theme-color" content="#0b0906" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zephyr Consulting" />
+  <meta property="og:locale" content="en_ZA" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
@@ -50,6 +56,16 @@ const ogUrl = new URL(og.src, Astro.site);
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  {Astro.url.pathname === '/' && <JsonLd data={{ '@graph': [
+    {
+      '@type': 'Organization', '@id': `${home}#organization`, name: 'Zephyr Consulting', legalName: 'Zephyr Consulting (Pty) Ltd',
+      url: home, logo: ogUrl.href, email: contact.email, description,
+      address: { '@type': 'PostalAddress', addressRegion: 'Gauteng', addressCountry: 'ZA' },
+      areaServed: { '@type': 'Country', name: 'South Africa' },
+      sameAs: ['https://www.linkedin.com/company/zephyr-consulting-sa/', 'https://www.tiktok.com/@zephyr_consulting'],
+    },
+    { '@type': 'WebSite', '@id': `${home}#website`, name: 'Zephyr Consulting', url: home, inLanguage: 'en-ZA', publisher: { '@id': `${home}#organization` } },
+  ] }} />}
 </head>
 <body>
   <!-- Shared SVG gradients + symbols -->

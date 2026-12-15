@@ -431,9 +431,9 @@ function makeParticles(count) {
 /**
  * Mount the hero scene on `canvas`. Returns a dispose() function.
  * @param {HTMLCanvasElement} canvas
- * @param {{ reducedMotion?: boolean, onReady?: () => void }} [opts]
+ * @param {{ reducedMotion?: boolean, onReady?: () => void, onTooSlow?: () => void }} [opts]
  */
-export function initHero(canvas, { reducedMotion = false, onReady } = {}) {
+export function initHero(canvas, { reducedMotion = false, onReady, onTooSlow } = {}) {
   // Quality tier: start lower on weak devices, then adapt to measured frame times.
   const nav = /** @type {any} */ (navigator);
   const lowEnd = (nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4;
@@ -594,16 +594,20 @@ export function initHero(canvas, { reducedMotion = false, onReady } = {}) {
   }
 
   // Adaptive quality: sample frame times; if the average is below ~40 fps, drop bloom, then resolution.
-  let sampleN = 0, sampleSum = 0, downgrades = 0;
+  // A device that still can't keep up (below ~20 fps), or is hopeless from the start (below ~10 fps), gets the still
+  // picture back, so the page stays quick to respond.
+  let sampleN = 0, sampleSum = 0, warmSum = 0, warmN = 0, downgrades = 0, tooSlow = false;
   const adapt = (dt) => {
-    if (downgrades >= 2) return;
+    if (downgrades >= 3) return;
+    // Skip warm-up (shader compile, texture upload): 20 frames, or 1.5 seconds on a slow device.
+    if (sampleN === 0 && (warmSum += dt) < 1.5 && ++warmN <= 20) return;
     sampleN++;
-    if (sampleN <= 20) return; // skip warm-up (shader compile, texture upload)
     sampleSum += dt;
-    if (sampleN < 110) return;
-    const avg = sampleSum / (sampleN - 20);
-    sampleN = 0; sampleSum = 0;
-    if (avg <= 1 / 40) { downgrades = 2; return; } // fast enough: stop measuring
+    if (sampleN < 90 && (sampleSum < 2 || sampleN < 8)) return;
+    const avg = sampleSum / sampleN;
+    sampleN = 0; sampleSum = 0; warmSum = 0; warmN = 0;
+    if (avg > 1 / 10 || (downgrades === 2 && avg > 1 / 20)) { downgrades = 3; tooSlow = true; stop(); onTooSlow?.(); return; }
+    if (avg <= 1 / 40 || downgrades === 2) { downgrades = 3; return; } // fast enough, or as light as it gets: stop measuring
     downgrades++;
     if (quality.bloom) quality.bloom = false;
     else { renderer.setPixelRatio(1); resize(); }
@@ -614,7 +618,7 @@ export function initHero(canvas, { reducedMotion = false, onReady } = {}) {
   // Time accumulates only while running, so the animation resumes where it paused.
   let raf = 0, running = false, onScreen = true, elapsed = 0, lastNow = 0;
   const frame = (now) => {
-    const dt = Math.min((now - lastNow) / 1000, 0.1);
+    const real = (now - lastNow) / 1000, dt = Math.min(real, 0.1);
     lastNow = now;
     elapsed += dt;
     cur.x += (target.x - cur.x) * 0.05;
@@ -622,11 +626,11 @@ export function initHero(canvas, { reducedMotion = false, onReady } = {}) {
     scrollCur += (scrollT - scrollCur) * 0.08;
     pose(elapsed);
     render();
-    adapt(dt);
-    raf = requestAnimationFrame(frame);
+    adapt(real);
+    if (running) raf = requestAnimationFrame(frame);
   };
   const start = () => {
-    if (running || !onScreen || document.hidden || reducedMotion) return;
+    if (running || tooSlow || !onScreen || document.hidden || reducedMotion) return;
     running = true;
     lastNow = performance.now(); // resets the delta only; `elapsed` carries on
     raf = requestAnimationFrame(frame);

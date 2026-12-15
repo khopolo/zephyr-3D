@@ -1,0 +1,25 @@
+---
+// Extra reading and questions on a service page. Wording: data/seo.ts.
+import type { PageSeo } from '../data/seo';
+interface Props { more: NonNullable<PageSeo['more']>; name: string }
+const { more, name } = Astro.props;
+---
+<section class="band" style="padding-top:0">
+  <div class="wrap svc-more">
+    <div class="prose">
+      <h2>{more.heading}</h2>
+      {more.text.map((t) => <p>{t}</p>)}
+      <p>See <a href="/services/#quotations">how our quotations work</a>, or <a href={`/contact/?topic=${encodeURIComponent(name)}`}>tell us what you need</a>.</p>
+    </div>
+    <div>
+      <h2 class="q">Common questions</h2>
+      <div class="faq">{more.faq.map((f) => <details class="panel"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </div>
+</section>
+<style>
+  .svc-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+  .svc-more .prose h2,.svc-more .q{font-size:28px;margin:0 0 16px}
+  .prose a{color:var(--gold2)}
+  @media(max-width:900px){.svc-more{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>

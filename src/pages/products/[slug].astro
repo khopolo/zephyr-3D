@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import ItemDetail from '../../components/ItemDetail.astro';
 import { getProducts, relatedTo, type CatalogItem } from '../../lib/catalog';
+import { seoFor } from '../../data/seo';
 import { SAFESPACE } from '../../data/safespace';
 import { DOCUFLOW } from '../../data/docuflow';
 
@@ -17,7 +18,8 @@ export async function getStaticPaths() {
 }
 interface Props { item: CatalogItem; related: CatalogItem[] }
 const { item, related } = Astro.props;
+const seo = seoFor(item);
 ---
-<Base title={`${item.name} — Zephyr Consulting`} description={item.tagline ?? `${item.name} by Zephyr Consulting.`}>
+<Base title={seo.title} description={seo.description}>
   <ItemDetail item={item} related={related} />
 </Base>

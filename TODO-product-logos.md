@@ -135,7 +135,7 @@ clearly on the dark theme, so it needs no border.
 
 ## ECHOLOCK logo
 
-The deployed artwork is `public/images/products/echolock.png`, registered in `src/data/logos.ts`.
+The deployed artwork is `public/images/products/echolock-192.webp` (made from `echolock.png`), registered in `src/data/logos.ts`.
 The older WebP artwork remains on the `product-logos` branch and is not needed for this version.
 
 ## What's left

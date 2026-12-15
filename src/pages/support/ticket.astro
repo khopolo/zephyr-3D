@@ -6,7 +6,7 @@ import PageHero from '../../components/PageHero.astro';
 import { getCatalog } from '../../lib/catalog';
 const names = (await getCatalog()).map((i) => i.name);
 ---
-<Base title="Log a ticket — Zephyr Consulting" description="Log a support or licence ticket with Zephyr Consulting.">
+<Base title="Log a ticket — Zephyr Consulting" description="Log a support or licence ticket with Zephyr Consulting." noindex>
   <PageHero eyebrow="SUPPORT" title="Log a ticket"
     intro="Tell us what's wrong and we'll get back to you within one business day. You can follow your tickets from your account."
     crumbs={[{ href: '/support/', label: 'Support' }, { href: '', label: 'Log a ticket' }]} />

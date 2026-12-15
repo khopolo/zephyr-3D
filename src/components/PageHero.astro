@@ -1,8 +1,11 @@
 ---
 // Header band for inner pages: breadcrumb, eyebrow, title, intro.
+import JsonLd from './JsonLd.astro';
 interface Props { eyebrow?: string; title: string; intro?: string; crumbs?: { href: string; label: string }[]; tone?: 'gold' | 'violet' }
 const { eyebrow, title, intro, crumbs = [], tone = 'gold' } = Astro.props;
+const trail = [{ href: '/', label: 'Home' }, ...crumbs.map((c) => ({ ...c, href: c.href || Astro.url.pathname }))];
 ---
+{crumbs.length > 0 && <JsonLd data={{ '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, Astro.site).href })) }} />}
 <section class:list={['page-hero', tone]}>
   <div class="wrap">
     {crumbs.length > 0 && (

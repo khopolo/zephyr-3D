@@ -33,7 +33,9 @@
   function hasWebGL() {
     try {
       const c = document.createElement('canvas');
-      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+      // Without a graphics chip the 3D runs on the processor and freezes the page for seconds: keep the SVG there.
+      const opts = { failIfMajorPerformanceCaveat: true };
+      return !!(c.getContext('webgl2', opts) || c.getContext('webgl', opts));
     } catch { return false; }
   }
 
@@ -41,13 +43,14 @@
     if (!scene || !canvas || saveData || !hasWebGL()) return;
     try {
       const { initHero } = await import('../scripts/hero3d.js');
-      initHero(canvas, { reducedMotion, onReady: () => scene.classList.add('gl') });
+      initHero(canvas, { reducedMotion, onReady: () => scene.classList.add('gl'), onTooSlow: () => scene.classList.remove('gl') });
     } catch (err) {
       console.warn('[zephyr] 3D hero unavailable, keeping SVG fallback', err);
     }
   }
 
   // Let the page paint first, then load the 3D.
-  if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1500 });
-  else setTimeout(boot, 300);
+  const later = () => ('requestIdleCallback' in window ? requestIdleCallback(() => boot(), { timeout: 1500 }) : setTimeout(boot, 300));
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later, { once: true });
 </script>
