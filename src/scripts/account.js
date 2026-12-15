@@ -1,7 +1,7 @@
 // My account dashboard. Everything is read/written with the customer's own session; the database (RLS + the
 // self-service functions in the accounts migration) decides what they may see and change.
 // There are no orders, payments or subscriptions here: every app takes payment inside the app.
-import { sb, requireUser, displayName, esc, callJson } from './sb.js';
+import { sb, requireUser, displayName, esc, callJson, emailNotice, NOTICES } from './sb.js';
 import { gateNotLive, date, statusLabel } from './account-ui.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -200,6 +200,16 @@ requireUser().then((u) => {
   $('#acct').hidden = false;
   greet(); fillProfile();
   if (!hasPassword()) { $('[data-current]').hidden = true; $('h2', pw).textContent = 'Set a password'; }
+  if (emailNotice) showEmailNotice();
   showTab();
   load();
 });
+
+/** Signed in and just followed a change-of-email link: say what happened, next to the email form. */
+async function showEmailNotice() {
+  history.replaceState(null, '', '/account/#security');
+  if (emailNotice !== 'email-done') return say(em, NOTICES[emailNotice], emailNotice === 'email-half' ? 'ok' : 'err');
+  const { data: fresh } = await sb.auth.refreshSession();
+  if (fresh?.user) { user = fresh.user; greet(); }
+  say(em, `Link accepted. Your email address is now ${user.email}.`, 'ok');
+}

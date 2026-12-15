@@ -1,6 +1,6 @@
 // Login page behaviour: mode switching, password peek, and Supabase Auth (email + password, social, reset).
 // "Remember me" keeps the session in localStorage; unticked, it lives in sessionStorage and ends with the tab.
-import { sb, REMEMBER, displayName, recoveryLink, linkError, sendPasswordReset } from './sb.js';
+import { sb, REMEMBER, displayName, recoveryLink, linkError, sendPasswordReset, NOTICES } from './sb.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const auth = $('#auth');
@@ -38,6 +38,8 @@ const safeNext = (p) => {
   try { const u = new URL(p, location.origin); return u.origin === location.origin ? u.pathname + u.search + u.hash : null; } catch { return null; }
 };
 const next = safeNext(nextParam);
+const notice = new URLSearchParams(location.search).get('notice');
+if (notice && Object.hasOwn(NOTICES, notice)) $('#need-acct').textContent = NOTICES[notice];
 if (next) $('#need-acct').hidden = false;
 
 // Supabase client: see sb.js (null when accounts are not configured).

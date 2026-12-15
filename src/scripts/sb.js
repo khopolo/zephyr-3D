@@ -27,6 +27,19 @@ export const recoveryLink = onLogin && hash.get('type') === 'recovery' && hash.g
 export const linkError = onLogin ? hash.get('error_code') || query.get('error_code') : null;
 if (recoveryLink || linkError) history.replaceState(null, '', location.pathname);
 
+// Change-of-email links land on /account/, often in a browser that isn't signed in. The first of the two links adds
+// "message", the second adds "code", a dead link adds "error_code". Only our own fixed texts are ever shown.
+const linkPart = (k) => hash.get(k) || query.get(k);
+/** What to tell someone who has just followed a change-of-email link (a key of NOTICES), or null. */
+export const emailNotice = !location.pathname.startsWith('/account') ? null
+  : linkPart('error_code') ? 'email-expired' : linkPart('message') ? 'email-half' : linkPart('code') ? 'email-done' : null;
+export const NOTICES = {
+  'email-half': 'Link accepted. Now open the link we sent to your other email address to finish the change.',
+  'email-done': 'Link accepted. Your email address has been changed, so please sign in with your new address.',
+  'email-expired': 'That link has expired or was already used. If your email address hasn’t changed, sign in and request the change again.',
+};
+if (emailNotice && emailNotice !== 'email-done') history.replaceState(null, '', location.pathname + '#security');
+
 export const sb = cfg.url && cfg.key
   ? createClient(cfg.url, cfg.key, { auth: { storage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } })
   : null;
@@ -66,7 +79,7 @@ export async function requireUser() {
   if (!sb) return null;
   const { data } = await sb.auth.getSession();
   if (data.session?.user) return data.session.user;
-  location.replace(loginUrl());
+  location.replace(emailNotice ? `${loginUrl('/account/#security')}&notice=${emailNotice}` : loginUrl());
   return new Promise(() => {});
 }
 
