@@ -1,6 +1,6 @@
 // Login page behaviour: mode switching, password peek, and Supabase Auth (email + password, social, reset).
 // "Remember me" keeps the session in localStorage; unticked, it lives in sessionStorage and ends with the tab.
-import { sb, REMEMBER, displayName } from './sb.js';
+import { sb, REMEMBER, displayName, recoveryLink, linkError, sendPasswordReset } from './sb.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const auth = $('#auth');
@@ -76,10 +76,27 @@ function showSigned(user) {
 }
 function showForms() { auth.classList.remove('done'); $('#state-signed').hidden = true; $('#state-reset').hidden = true; }
 
+// Choosing a new password: stays on screen until it's saved, whatever the session does meanwhile.
+let resetting = false;
+function showReset() { resetting = true; auth.classList.add('done'); $('#state-signed').hidden = true; $('#state-reset').hidden = false; $('input', fReset).focus(); }
+const linkExpired = () => say(fIn, 'That link has expired or was already used. To reset your password, enter your email and tap “Forgot password?” for a new link.', 'info');
+
 if (sb) {
+  const arrivedWithCode = new URLSearchParams(location.search).has('code');
+  if (recoveryLink) {
+    showReset(); busy(fReset, true);
+    sb.auth.setSession(recoveryLink).then(({ error }) => {
+      busy(fReset, false);
+      if (error) { resetting = false; showForms(); linkExpired(); }
+    });
+  } else if (linkError) linkExpired();
+  else if (arrivedWithCode) sb.auth.getSession().then(({ data }) => {
+    if (!data.session) say(fIn, 'Please sign in to continue. If you were resetting your password, enter your email and tap “Forgot password?” for a new link.', 'info');
+  });
   sb.auth.onAuthStateChange((event, session) => {
-    if (event === 'PASSWORD_RECOVERY') { auth.classList.add('done'); $('#state-signed').hidden = true; $('#state-reset').hidden = false; $('input', fReset).focus(); return; }
-    if (session?.user && $('#state-reset').hidden) {
+    if (event === 'PASSWORD_RECOVERY') return showReset();
+    if (resetting) return;
+    if (session?.user) {
       if (next && (event === 'SIGNED_IN')) { location.assign(next); return; }
       showSigned(session.user);
     } else if (!session) showForms();
@@ -135,7 +152,10 @@ $('#forgot').addEventListener('click', async () => {
   const email = fIn.email.value.trim();
   if (!email || !fIn.email.checkValidity()) { fIn.email.focus(); return say(fIn, 'Enter your email above, then tap “Forgot password?” again.', 'info'); }
   if (!sb) return notLive(fIn);
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL('/login/', location.origin).href });
+  // One email per tap: a second request would cancel the link in the first email.
+  const b = $('#forgot'); if (b.disabled) return; b.disabled = true; say(fIn, 'Sending…', 'info');
+  const { error } = await sendPasswordReset(email);
+  b.disabled = false;
   say(fIn, error ? friendly(error) : `If there's an account for ${email}, a reset link is on its way.`, error ? 'err' : 'ok');
 });
 
@@ -147,7 +167,8 @@ fReset.addEventListener('submit', async (e) => {
   const { data, error } = await sb.auth.updateUser({ password: fReset.password.value });
   busy(fReset, false);
   if (error) return say(fReset, friendly(error));
-  $('#state-reset').hidden = true; showSigned(data.user);
+  resetting = false; fReset.reset(); showSigned(data.user);
+  $('#pw-saved').hidden = false;
 });
 
 // Sign out

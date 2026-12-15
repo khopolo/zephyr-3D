@@ -99,13 +99,12 @@ These keys are safe to expose: they can only *read published* rows. **Never** us
 Without these variables, the site builds from `src/data/catalog.seed.json` (useful for local development).
 
 ### 3. Auto-publish (rebuild when the table changes)
-1. On the host, create a **Deploy Hook** URL:
-   - Vercel: Project, then Settings, then Git, then Deploy Hooks
-   - Netlify: Site configuration, then Build & deploy, then Build hooks
-   - Cloudflare Pages: Settings, then Builds, then Deploy hooks
-2. In Supabase, open **Database**, then **Webhooks**, then **Create a new hook**:
-   - Table: `catalog_items`. Events: **Insert, Update, Delete**
-   - Type: **HTTP Request**, Method **POST**, URL: *the deploy hook URL*
-3. Save. Every change to the table now triggers a fresh build, about 1 minute until it's live.
+Set up on 15 December 2026. The trigger in `supabase/migrations/20261215000000_catalog_auto_publish.sql` calls a Vercel
+deploy hook (`catalogue-auto-publish`, branch `main`) after every change. The hook URL is in Supabase Vault as
+`deploy_hook_url`. To replace it, create a new hook in Vercel (Project, Settings, Git, Deploy Hooks) and run:
+
+```sql
+select vault.update_secret((select id from vault.secrets where name = 'deploy_hook_url'), '<new hook URL>');
+```
 
 Treat the deploy hook URL like a password: anyone who has it can trigger builds.

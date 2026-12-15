@@ -122,6 +122,7 @@ const eye = '<svg class="ico" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 
           <svg class="mark" aria-hidden="true"><use href="#wasp"/></svg>
           <h2>Welcome, <span id="who">friend</span></h2>
           <p class="lead">You're signed in<span id="who-mail"></span>.</p>
+          <p class="fine" id="pw-saved" role="status" hidden>Your new password has been saved.</p>
           <div class="ctas">
             <a class="btn p" id="continue" href="/products/">Continue <svg aria-hidden="true"><use href="#arr"/></svg></a>
             <button type="button" class="btn" id="signout">Sign out</button>
@@ -130,7 +131,10 @@ const eye = '<svg class="ico" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 
         <div class="auth-state" id="state-reset" hidden>
           <form id="f-reset" novalidate>
             <h2>Choose a new password</h2>
-            <label>New password<input name="password" type="password" required minlength="12" autocomplete="new-password" /></label>
+            <label>New password
+              <span class="pw"><input name="password" type="password" required minlength="12" autocomplete="new-password" aria-describedby="pw-hint-new" /><button type="button" class="peek" aria-label="Show password" aria-pressed="false" set:html={eye} /></span>
+              <small id="pw-hint-new">At least 12 characters.</small>
+            </label>
             <button class="btn p" type="submit">Save password</button>
             <p class="auth-msg" role="status" aria-live="polite"></p>
           </form>

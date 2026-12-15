@@ -17,9 +17,24 @@ const storage = {
   removeItem: (k) => { localStorage.removeItem(k); sessionStorage.removeItem(k); },
 };
 
+// Password-reset links carry their own session in the address (#access_token…&type=recovery), so they work in any
+// browser, not only the one that asked for the reset. Take it out of the address bar before the client starts.
+const onLogin = location.pathname.startsWith('/login');
+const hash = new URLSearchParams(location.hash.slice(1)), query = new URLSearchParams(location.search);
+export const recoveryLink = onLogin && hash.get('type') === 'recovery' && hash.get('access_token') && hash.get('refresh_token')
+  ? { access_token: hash.get('access_token'), refresh_token: hash.get('refresh_token') } : null;
+/** Error code from an email link that has expired or was already used. */
+export const linkError = onLogin ? hash.get('error_code') || query.get('error_code') : null;
+if (recoveryLink || linkError) history.replaceState(null, '', location.pathname);
+
 export const sb = cfg.url && cfg.key
   ? createClient(cfg.url, cfg.key, { auth: { storage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } })
   : null;
+
+/** Email a password-reset link. Uses the implicit flow so the link also works in another browser or on another device. */
+export const sendPasswordReset = (email) =>
+  createClient(cfg.url, cfg.key, { auth: { flowType: 'implicit', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'zephyr-reset' } })
+    .auth.resetPasswordForEmail(email, { redirectTo: new URL('/login/', location.origin).href });
 
 /** Call one of our Supabase Edge Functions as the signed-in customer. Returns the raw Response. */
 export async function callFunction(name, { method = 'POST', body, query } = {}) {
