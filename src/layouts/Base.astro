@@ -60,7 +60,7 @@ const home = new URL('/', Astro.site).href;
     {
       '@type': 'Organization', '@id': `${home}#organization`, name: 'Zephyr Consulting', legalName: 'Zephyr Consulting (Pty) Ltd',
       url: home, logo: ogUrl.href, email: contact.email, description,
-      address: { '@type': 'PostalAddress', addressRegion: 'Gauteng', addressCountry: 'ZA' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Johannesburg', addressRegion: 'Gauteng', addressCountry: 'ZA' },
       areaServed: { '@type': 'Country', name: 'South Africa' },
       sameAs: ['https://www.linkedin.com/company/zephyr-consulting-sa/', 'https://www.tiktok.com/@zephyr_consulting'],
     },

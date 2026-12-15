@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { contact } from '../data/site.js';
 ---
-<Base title="Contact Zephyr Consulting | Request a Quotation" description="Request a quotation for a website, custom software or IT support, or ask about our products. Zephyr Consulting in South Africa replies within one business day.">
+<Base title="Contact Zephyr Consulting | Request a Quotation" description="Request a quotation for a website, custom software or IT support, or ask about our products. Based in Johannesburg, working across South Africa.">
   <PageHero eyebrow="CONTACT" title="Let's build something that works for you."
     intro="Tell us what you need, whether that's a product question, a custom build or support with a licence. We'll get back to you within one business day."
     crumbs={[{ href: '', label: 'Contact' }]} />
@@ -14,7 +14,8 @@ import { contact } from '../data/site.js';
         <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
         <div><dt>Website</dt><dd>{contact.site}</dd></div>
         <div><dt>Hours</dt><dd>{contact.hours}</dd></div>
-        <div><dt>Based in</dt><dd>South Africa · working with clients everywhere</dd></div>
+        <div><dt>Based in</dt><dd>Johannesburg, South Africa · working with clients everywhere</dd></div>
+        <div><dt>Meetings</dt><dd>By appointment, in person in Johannesburg or online</dd></div>
       </dl>
       <ContactForm />
     </div>

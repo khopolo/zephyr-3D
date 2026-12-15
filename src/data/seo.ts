@@ -8,7 +8,7 @@ export interface PageSeo {
   description: string;
   /** Page heading, when it should say more than the catalogue name. */
   h1?: string;
-  more?: { heading: string; text: string[]; faq: { q: string; a: string }[] };
+  more?: { heading: string; text: string[]; work?: { intro: string; links: { label: string; href: string; note: string }[] }; faq: { q: string; a: string }[] };
 }
 
 const BRAND = 'Zephyr Consulting';
@@ -25,8 +25,16 @@ export const SERVICE_SEO: Record<string, PageSeo> = {
         'We start with your customers and what you want them to do: call, send an enquiry or ask for a quotation. Then we plan the pages, design and build your website, test it on different screen sizes and help you put the site live.',
         'Already have a website? We can modernise it and keep the wording and pages that still work for you.',
       ],
+      work: {
+        intro: 'You can judge our work for yourself. We designed and built this website, and these are our own products:',
+        links: [
+          { label: 'SafeSpace', href: '/products/safespace/', note: 'a personal safety app for Android' },
+          { label: 'DocuFlow AI', href: '/products/docuflow/', note: 'document software that runs in the browser' },
+          { label: 'ECHOLOCK', href: '/products/echolock/', note: 'a puzzle game you can play online' },
+        ],
+      },
       faq: [
-        { q: 'Do you design websites for businesses anywhere in South Africa?', a: 'Yes. Most of our work is done remotely, so we can design and build your website wherever you are in the country.' },
+        { q: 'Do you design websites for businesses anywhere in South Africa?', a: 'Yes. Most of our work is done remotely, so we can design and build your website wherever you are in the country. We’re based in Johannesburg and can meet by appointment, in person there or online.' },
         { q: 'What’s the difference between web design and web development?', a: 'Web design is how a website looks and how easy it is to use. Web development is the work that makes it run. We do both, so you deal with one team.' },
         { q: 'What do you need from me to start?', a: 'A short description of your business, your logo if you have one, and examples of websites you like. If you don’t have wording or pictures yet, tell us, and we’ll include what you need in the quotation.' },
         { q: 'How long does a website take?', a: 'It depends on the number of pages and how quickly the wording and pictures are ready. We confirm the timeline in writing before work starts.' },

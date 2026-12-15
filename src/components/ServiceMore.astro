@@ -9,6 +9,12 @@ const { more, name } = Astro.props;
     <div class="prose">
       <h2>{more.heading}</h2>
       {more.text.map((t) => <p>{t}</p>)}
+      {more.work && (
+        <>
+          <p>{more.work.intro}</p>
+          <ul>{more.work.links.map((l) => <li><a href={l.href}>{l.label}</a>, {l.note}</li>)}</ul>
+        </>
+      )}
       <p>See <a href="/services/#quotations">how our quotations work</a>, or <a href={`/contact/?topic=${encodeURIComponent(name)}`}>tell us what you need</a>.</p>
     </div>
     <div>
@@ -20,6 +26,7 @@ const { more, name } = Astro.props;
 <style>
   .svc-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
   .svc-more .prose h2,.svc-more .q{font-size:28px;margin:0 0 16px}
+  .prose ul{margin:0 0 16px;padding-left:1.2em;display:grid;gap:8px;color:#e6dac2;font-size:17px}
   .prose a{color:var(--gold2)}
   @media(max-width:900px){.svc-more{grid-template-columns:minmax(0,1fr);gap:32px}}
 </style>
