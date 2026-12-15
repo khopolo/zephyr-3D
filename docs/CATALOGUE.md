@@ -21,7 +21,10 @@ Add, edit or hide items there and the site updates by itself.
 | `icon` | Optional built-in icon (list below) | `shield-star` |
 | `image_url` | Optional picture (must start with `https://`). Replaces the icon. | Supabase Storage public URL |
 | `accent` | `gold` (default), `amber` or `violet` | `gold` |
-| `cta_label` / `cta_url` | Optional main button, e.g. a Play Store link. Leave empty to send people to the contact form. | `Get it on Google Play` / `https://play.google.com/...` |
+| `access_type` | For products: `coming-soon` (default), `enquire` (SaaS demo), `download`, `play` or `open`. See below. | `download` |
+| `download_path` | For `download`: file name in the private download bucket. | `MyApp.apk` |
+| `cta_label` / `cta_url` | For `play` or `open`: button label and HTTP(S) address. Do not use a public download link. | `Play free` / `https://game.example.com` |
+| `access_note` | Optional explanation shown beside a `play` or `open` button. | `Free to play in your browser` |
 | `featured` | Tick to show on the home page | ✓ |
 | `sort_order` | Lower numbers come first | `70` |
 | `published` | **Tick to put it live.** Untick to hide it without deleting. | ✓ |
@@ -29,10 +32,27 @@ Add, edit or hide items there and the site updates by itself.
 3. Save. The site rebuilds automatically (see "Auto-publish" below), and the item appears within about a minute:
    its own page, the Products or Services listing, the nav dropdown, site search and the contact-form topics.
 
+### Choose how customers access a new product
+
+- **SaaS:** set `access_type` to `enquire` for a Request a demo email button. Use category `Business Software`
+  to include it on the Business Solutions page. If it also has a web app, use `open`, enter its `cta_url`
+  and `cta_label`, and keep the `Business Software` category; it will have both demo and open buttons.
+- **Downloadable app:** upload the file to the private `zephyr-app-downloads` bucket in the website's Supabase
+  project, set `access_type` to `download`, and enter its exact file name in `download_path`. Use a simple
+  filename with letters, numbers, dots, underscores or hyphens, starting with a letter or number; no folders.
+  Published downloads require a signed-in website account. Do not make the bucket public.
+- **Browser game:** set `access_type` to `play`, provide `cta_url` and `cta_label`, and use category `Game`.
+- **Not ready:** leave `access_type` as `coming-soon`.
+
+SafeSpace, DocuFlow, ECHOLOCK and PatrolMate have existing product-specific code and retain their special pages or
+access settings. The steps above apply to new products; their catalogue descriptions, features, prices and images
+control their standard pages.
+
 ### Special categories
 - **`Game`** (products): also listed on **Game Studio**. The first one is featured there.
 - **`Business Solutions`** (services): also listed on **Business Solutions**.
-- **`Business Software`** (products): also listed on **Business Solutions** under "Our business software".
+- **`Business Software`** (products): also listed on **Business Solutions** under "Our business software"; product
+  pages include a Request a demo email button.
 
 ### Built-in icons
 `shield-star` · `calendar-clock` · `doc-ai` · `cv` · `gamepad` · `notes` · `consulting` · `code` · `software` ·
@@ -55,8 +75,8 @@ paste it into `image_url`. Square images (at least 256×256) work best.
 
 ### 1. Create the table
 Supabase Dashboard, then **SQL Editor**:
-1. Paste and run `supabase/migrations/20261128000000_catalog.sql` (table, security rules, timestamps).
-2. Paste and run `supabase/seed.sql` (the current 6 products and 6 services, already published).
+1. Apply all SQL files in `supabase/migrations/` in filename order, including the private-download migration.
+2. Paste and run `supabase/seed.sql` (starter products and services, already published).
 
 Or, with the Supabase CLI linked to the project, run `supabase db push`. The seed is generated from
 `src/data/catalog.seed.json` with `npm run seed:sql`.

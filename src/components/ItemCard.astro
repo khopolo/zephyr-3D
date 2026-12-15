@@ -5,7 +5,7 @@ import { isComingSoon } from '../data/apps';
 import ItemIcon from './ItemIcon.astro';
 interface Props { item: CatalogItem; uid?: string }
 const { item, uid } = Astro.props;
-const soon = item.kind === 'product' && isComingSoon(item.slug);
+const soon = item.kind === 'product' && isComingSoon(item);
 ---
 <a class="pc" href={itemHref(item)}>
   {soon && <span class="soon-tag">COMING SOON</span>}

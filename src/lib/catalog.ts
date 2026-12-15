@@ -6,7 +6,7 @@ import seed from '../data/catalog.seed.json';
 import { SAFESPACE } from '../data/safespace';
 import { DOCUFLOW } from '../data/docuflow';
 import { PRODUCT_LOGOS } from '../data/logos';
-import { appAccess } from '../data/apps';
+import { appAccess, type AppAccess } from '../data/apps';
 
 export type Kind = 'product' | 'service';
 export type Accent = 'gold' | 'amber' | 'violet';
@@ -27,9 +27,10 @@ export interface CatalogItem {
   cta_url: string | null;
   featured: boolean;
   sort_order: number;
+  access?: AppAccess;
 }
 
-const COLUMNS = 'kind,slug,name,tagline,description,features,price_label,category,icon,image_url,accent,cta_label,cta_url,featured,sort_order';
+const COLUMNS = 'kind,slug,name,tagline,description,features,price_label,category,icon,image_url,accent,cta_label,cta_url,featured,sort_order,access_type,download_path,access_note';
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const env = (k: string): string | undefined => (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
@@ -58,6 +59,22 @@ function normalize(raw: any): CatalogItem | null {
   }
   const url = str(raw.cta_url);
   const img = str(raw.image_url);
+  let access: AppAccess = { status: 'coming-soon' };
+  if (raw.kind === 'product') {
+    const type = raw.access_type ?? 'coming-soon';
+    if (type === 'download') {
+      const path = str(raw.download_path);
+      if (!path || !/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(path)) throw new Error(`[catalog] ${slug}: invalid download_path`);
+      access = { status: 'download', path };
+    } else if (type === 'play' || type === 'open') {
+      if (!url || !/^https?:\/\//.test(url)) throw new Error(`[catalog] ${slug}: ${type} requires an HTTP(S) cta_url`);
+      access = { status: type, url, label: str(raw.cta_label) ?? (type === 'play' ? 'Play' : 'Open app'), note: str(raw.access_note) ?? '' };
+    } else if (type === 'enquire') {
+      access = { status: 'enquire' };
+    } else if (type !== 'coming-soon') {
+      throw new Error(`[catalog] ${slug}: invalid access_type`);
+    }
+  }
   return {
     kind: raw.kind,
     slug,
@@ -75,6 +92,7 @@ function normalize(raw: any): CatalogItem | null {
     cta_url: url && /^https?:\/\//.test(url) ? url : null,
     featured: !!raw.featured,
     sort_order: Number.isFinite(Number(raw.sort_order)) ? Number(raw.sort_order) : 100,
+    access,
   };
 }
 
@@ -102,7 +120,7 @@ function withSafeSpaceFacts(i: CatalogItem): CatalogItem {
  * wording come from data/apps.ts, whatever the Supabase row says.
  */
 function withAppAccess(i: CatalogItem): CatalogItem {
-  const a = appAccess(i.slug);
+  const a = appAccess(i);
   return { ...i, price_label: a.priceLabel ?? i.price_label, cta_url: null, cta_label: a.status === 'download' ? i.cta_label : null };
 }
 

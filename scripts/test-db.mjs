@@ -10,7 +10,7 @@ const q = (sql, params) => db.query(sql, params);
 
 await db.exec(`
   create role anon; create role authenticated; create role service_role; create role postgres_admin;
-  create schema auth; create schema extensions; create schema net; create schema cron; create schema vault;
+  create schema auth; create schema extensions; create schema net; create schema cron; create schema vault; create schema storage;
   create table auth.users (id uuid primary key default gen_random_uuid(), email text, raw_user_meta_data jsonb default '{}');
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   create function auth.role() returns text language sql stable as $$ select current_setting('request.jwt.claim.role', true) $$;
@@ -24,6 +24,11 @@ await db.exec(`
   create view vault.decrypted_secrets as select name, secret as decrypted_secret from vault.secrets;
   create function vault.create_secret(s text, n text) returns uuid language sql as $$ insert into vault.secrets values (n, s); select gen_random_uuid() $$;
   grant usage on schema net, vault to service_role, authenticated, anon;
+  create table storage.buckets (id text primary key, name text, public boolean default false);
+  create table storage.objects (bucket_id text, name text);
+  alter table storage.objects enable row level security;
+  grant usage on schema storage to anon, authenticated;
+  grant select on storage.objects to anon, authenticated;
 `);
 
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".sql")).sort();
@@ -50,8 +55,29 @@ const err = async (p) => { try { await p; return null; } catch (e) { return e.me
 
 const u1 = (await q(`insert into auth.users (email) values ('a@test.co.za') returning id`)).rows[0].id;
 const u2 = (await q(`insert into auth.users (email) values ('b@test.co.za') returning id`)).rows[0].id;
+await q(`insert into public.catalog_items (kind, slug, name, published, access_type, download_path) values
+  ('product', 'published-download', 'Published download', true, 'download', 'published.apk'),
+  ('product', 'draft-download', 'Draft download', false, 'download', 'draft.apk')`);
+await q(`insert into storage.objects (bucket_id, name) values
+  ('zephyr-app-downloads', 'SafeSpace.apk'), ('zephyr-app-downloads', 'published.apk'),
+  ('zephyr-app-downloads', 'draft.apk'), ('zephyr-app-downloads', 'other.apk')`);
+const bucket = (await q("select public from storage.buckets where id = 'zephyr-app-downloads'")).rows[0];
+check(bucket && !bucket.public, "app download bucket is private");
+const anonDownloads = await as(null, "anon", () => q("select name from storage.objects"));
+check(anonDownloads.rows.length === 0, "anonymous users cannot read download objects");
+const signedInDownloads = await as(u1, "authenticated", () => q("select name from storage.objects"));
+check(signedInDownloads.rows.length === 2 && signedInDownloads.rows.some((r) => r.name === "SafeSpace.apk")
+  && signedInDownloads.rows.some((r) => r.name === "published.apk"), "signed-in users can read published app downloads, but not drafts or unrelated files");
+const noUserDownloads = await as(null, "authenticated", () => q("select name from storage.objects"));
+check(noUserDownloads.rows.length === 0, "a missing user identity cannot read download objects");
+await q("update public.catalog_items set published = false where slug = 'published-download'");
+const afterUnpublish = await as(u1, "authenticated", () => q("select name from storage.objects"));
+check(!afterUnpublish.rows.some((r) => r.name === "published.apk"), "unpublishing a product revokes download access");
+const invalidPath = await err(q(`insert into public.catalog_items (kind, slug, name, access_type)
+  values ('product', 'invalid-download', 'Invalid download', 'download')`));
+check(!!invalidPath, "download products require a valid file name");
 const item = (await q(`select c.slug from public.catalog_items c
-  where c.slug not in ('safespace','shiftmate','cvforge','patrolmate','echolock') limit 1`).catch(async () => ({ rows: [] }))).rows[0]?.slug;
+  where c.published and c.slug not in ('safespace','shiftmate','cvforge','patrolmate','echolock') limit 1`).catch(async () => ({ rows: [] }))).rows[0]?.slug;
 let slug = item;
 if (!slug) {
   const cols = (await q(`select column_name from information_schema.columns where table_schema='public' and table_name='catalog_items' and is_nullable='NO' and column_default is null`)).rows.map((r) => r.column_name);

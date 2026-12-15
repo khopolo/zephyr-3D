@@ -42,6 +42,19 @@ Customers appear in Supabase under **Authentication → Users**.
 | Manage the account | `/account/` | **Yes** |
 | Contact us, ask a question, request a service | `/contact/` | No |
 
+### Private app downloads
+
+The website's Supabase project must have all migrations applied, including
+`20261210000000_private_app_downloads.sql`. Upload `SafeSpace.apk` to the private
+`zephyr-app-downloads` Storage bucket in that project. Signed-in customers get a short-lived signed download URL;
+anonymous visitors cannot create one. Upload replacement APKs to the same bucket and path. New downloadable
+products can be added in the catalogue without code; see [CATALOGUE.md](CATALOGUE.md).
+
+The old SafeSpace APK is in a **different project** at a public URL. Making the website bucket private does not
+protect that old copy. Before claiming downloads require an account, remove public access to the old copy after
+checking whether existing SafeSpace update links depend on it. Test signup, signed-in download, and anonymous
+access against the deployed projects. Until the migration and upload are complete, the website download fails.
+
 Signed-out visitors who open an account-only page are sent to /login/ with a "please sign in" note, then brought
 straight back after signing in or confirming a new account. Products with an external store link (`cta_url`, e.g.
 Google Play) still link to the store, because the purchase happens there.

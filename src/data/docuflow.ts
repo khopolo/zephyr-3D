@@ -8,6 +8,8 @@
 // server/billing.js. AI features are not switched on yet, so they are listed as coming, never as available.
 // The catalogue row in Supabase is overridden by these values (see lib/catalog.ts).
 
+import { demoEmail } from './apps';
+
 export const DOCUFLOW = {
   slug: 'docuflow',
   name: 'DocuFlow AI',
@@ -82,7 +84,7 @@ export const DOCUFLOW_PLANS = [
 ] as const;
 
 export const DOCUFLOW_FAQ: { q: string; a: string }[] = [
-  { q: 'How do I get started?', a: '<a href="/contact/?topic=DocuFlow%20AI">Request a demo</a>. We’ll show you DocuFlow, talk through what your team needs and agree the next steps with you. There is no online sign-up on this website.' },
+  { q: 'How do I get started?', a: `<a href="${demoEmail('DocuFlow AI')}">Request a demo</a>. We’ll show you DocuFlow, talk through what your team needs and agree the next steps with you. There is no online sign-up on this website.` },
   { q: 'Is there a free trial?', a: 'Yes. Every new account gets a 14-day free trial with Business features. No payment details are needed for the trial.' },
   { q: 'Where is my data kept, and who can see it?', a: 'Each workspace is private to its members, with access enforced on the server. Documents are only sent to an outside text-recognition service if you choose high-accuracy OCR for an upload. You can export or delete everything at any time.' },
   { q: 'Is Contract Guard legal advice?', a: 'No. It points out clauses that often need attention and quotes them, so you can ask the right questions. For important contracts, speak to a qualified legal adviser.' },

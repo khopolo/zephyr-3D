@@ -11,7 +11,8 @@
     "astro": "astro",
     "seed:sql": "node scripts/seed-sql.mjs",
     "build:echolock": "node scripts/build-echolock.mjs",
-    "test:db": "node scripts/test-db.mjs"
+    "test:db": "node scripts/test-db.mjs",
+    "test:catalog": "node scripts/test-catalog.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

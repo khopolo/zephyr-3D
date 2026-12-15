@@ -1,14 +1,11 @@
 // How people get each app, and what its page and card say about it.
 //
 // Every app takes payment INSIDE the app. Nothing is sold through this website: there is no website checkout.
-// A product that isn't listed here shows as "Coming soon", with a button to ask us about it.
-// When an app is ready, add it here (and its logo in data/logos.ts).
-//
-// These values win over the Supabase catalogue row, so the website can't show a buying route the app doesn't have.
+// Existing product-specific settings take precedence; new products use their Supabase catalogue settings.
 
 export type AppAccess =
-  /** Has its own page with a download button (products/<slug>.astro). */
-  | { status: 'download'; priceLabel?: string }
+  /** Private Storage object available to signed-in customers. */
+  | { status: 'download'; path: string; priceLabel?: string }
   /** Free browser game. */
   | { status: 'play'; url: string; label: string; note: string; priceLabel?: string }
   /** Web app hosted elsewhere; sign-up and billing happen there. */
@@ -18,7 +15,7 @@ export type AppAccess =
   | { status: 'coming-soon'; priceLabel?: string };
 
 export const APP_ACCESS: Record<string, AppAccess> = {
-  safespace: { status: 'download' },
+  safespace: { status: 'download', path: 'SafeSpace.apk' },
   echolock: {
     status: 'play',
     url: 'https://zephyr-3d-alpha.vercel.app/play/echolock/',
@@ -28,7 +25,7 @@ export const APP_ACCESS: Record<string, AppAccess> = {
   },
   patrolmate: {
     status: 'open',
-    url: 'https://app.patrolmate.co',
+    url: 'https://patrolmate.zephyrconsulting.co.za',
     label: 'Start free trial',
     note: 'The whole firm gets a 30-day free trial across all sites. After the trial, the firm owner subscribes inside PatrolMate SA; payment is handled securely through PayFast.',
     priceLabel: 'R249 per site per month · 30-day free trial',
@@ -39,5 +36,7 @@ export const APP_ACCESS: Record<string, AppAccess> = {
 // Once the app is hosted, change this to status 'open' with its address and add the sign-up button to that page.
 APP_ACCESS.docuflow = { status: 'enquire', priceLabel: 'Plans from R399/month · 14-day free trial' };
 
-export const appAccess = (slug: string): AppAccess => APP_ACCESS[slug] ?? { status: 'coming-soon' };
-export const isComingSoon = (slug: string) => appAccess(slug).status === 'coming-soon';
+export const appAccess = (item: { slug: string; access?: AppAccess }): AppAccess =>
+  APP_ACCESS[item.slug] ?? item.access ?? { status: 'coming-soon' };
+export const isComingSoon = (item: { slug: string; access?: AppAccess }) => appAccess(item).status === 'coming-soon';
+export const demoEmail = (name: string) => `mailto:info@zephyrconsulting.co.za?subject=${encodeURIComponent(`Demo request: ${name}`)}`;

@@ -8,6 +8,7 @@ import ItemIcon from '../../components/ItemIcon.astro';
 import ItemCard from '../../components/ItemCard.astro';
 import { getProducts, relatedTo, type CatalogItem } from '../../lib/catalog';
 import { PRODUCT_LOGOS } from '../../data/logos';
+import { appAccess } from '../../data/apps';
 import {
   SAFESPACE, SAFESPACE_FEATURES, SAFESPACE_PLANS, SAFESPACE_REQUIREMENTS, SAFESPACE_INSTALL_STEPS, SAFESPACE_FAQ,
 } from '../../data/safespace';
@@ -20,7 +21,8 @@ const item: CatalogItem = fromCatalog ?? {
   accent: 'gold', cta_label: 'Download SafeSpace', cta_url: null, featured: true, sort_order: 10,
 };
 const related = relatedTo(item, products);
-const download = `${SAFESPACE.apkUrl}?download=SafeSpace.apk`;
+const access = appAccess(item);
+if (access.status !== 'download') throw new Error('SafeSpace must be configured as a download');
 const signIn = `/login/?next=${encodeURIComponent('/products/safespace/#download')}`;
 const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
 ---
@@ -90,13 +92,13 @@ const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
         <p class="price">{SAFESPACE.priceLabel}</p>
         <div class="ctas">
           <!-- Signed-out visitors go to sign in / sign up first; the script swaps in the file link once signed in. -->
-          <a class="btn p" id="ss-download" href={signIn} data-file={download}>
+          <a class="btn p" id="ss-download" data-app-download href={signIn} data-file={access.path}>
             <span>Sign in to download</span> <svg aria-hidden="true"><use href="#arr"/></svg>
           </a>
           <a class="btn" href="#install">How to install</a>
           <a class="btn" href={enquire}>Ask a question</a>
         </div>
-        <p class="fine" id="ss-acct">A free Zephyr account is needed to download. <a href={signIn}>Sign in</a> or <a href={`/login/?next=${encodeURIComponent('/products/safespace/#download')}#signup`}>create an account</a> – you'll come straight back here.</p>
+        <p class="fine" data-download-account>A free Zephyr account is needed to download. <a href={signIn}>Sign in</a> or <a href={`/login/?next=${encodeURIComponent('/products/safespace/#download')}#signup`}>create an account</a> – you'll come straight back here.</p>
         <p class="fine ss-desktop" hidden>You're not on an Android phone. Open <b>zephyrconsulting.co.za/products/safespace/</b> on your Android phone to download and install SafeSpace.</p>
         <p class="fine">Android 8.0 or newer · {SAFESPACE.apkSizeMb} MB download · version {SAFESPACE.version} ({SAFESPACE.releaseDate}). Inside the app you sign in with Google.</p>
         <p class="fine">Not available for iPhone or on the Google Play Store.</p>
@@ -117,33 +119,14 @@ const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
 </Base>
 
 <script>
-  import { sb, displayName } from '../../scripts/sb.js';
+  import { initAppDownloads } from '../../scripts/app-download.js';
+  initAppDownloads();
 
   // On a computer or iPhone, explain that SafeSpace installs on Android phones only.
   if (!/Android/i.test(navigator.userAgent)) {
     document.querySelector<HTMLElement>('.ss-desktop')?.removeAttribute('hidden');
   }
 
-  // Downloads are for signed-in customers. Until signed in, the button leads to /login/ and back.
-  const btn = document.getElementById('ss-download') as HTMLAnchorElement | null;
-  const acct = document.getElementById('ss-acct');
-  if (btn && acct) {
-    if (!sb) {
-      btn.removeAttribute('href');
-      btn.setAttribute('aria-disabled', 'true');
-      btn.querySelector('span')!.textContent = 'Downloads opening soon';
-      acct.innerHTML = 'Customer accounts aren&rsquo;t switched on yet. Please <a href="/contact/?topic=SafeSpace">contact us</a> and we&rsquo;ll send you SafeSpace directly.';
-    } else {
-      sb.auth.getSession().then(({ data }) => {
-        const user = data.session?.user;
-        if (!user) return;
-        btn.href = btn.dataset.file!;
-        btn.setAttribute('download', 'SafeSpace.apk');
-        btn.querySelector('span')!.textContent = 'Download SafeSpace';
-        acct.textContent = `Signed in as ${displayName(user)}. Tap the button on your Android phone to download.`;
-      });
-    }
-  }
 </script>
 
 <style>

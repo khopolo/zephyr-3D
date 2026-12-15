@@ -7,7 +7,7 @@ import { getProducts, itemHref } from '../lib/catalog';
 import { appAccess } from '../data/apps';
 const games = (await getProducts()).filter((p) => p.category?.toLowerCase() === 'game');
 const lead = games[0];
-const leadAccess = lead ? appAccess(lead.slug) : null;
+const leadAccess = lead ? appAccess(lead) : null;
 const play = leadAccess?.status === 'play' ? leadAccess : null;
 ---
 <Base title="Game Studio — Zephyr Consulting" description="Zephyr Game Studio: ECHOLOCK and our growing collection of games.">
