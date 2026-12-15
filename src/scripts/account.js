@@ -164,7 +164,7 @@ em.addEventListener('submit', async (e) => {
   const { error } = await sb.auth.updateUser({ email }, { emailRedirectTo: new URL('/account/#security', location.origin).href });
   btn.disabled = false;
   if (error) return say(em, error.message);
-  em.reset(); say(em, `Check ${email} for a confirmation link. Your email changes once you click it.`, 'ok');
+  em.reset(); say(em, `We’ve sent a link to ${email} and one to ${user.email}. Your email changes once you’ve opened both.`, 'ok');
 });
 
 $('#signout-all').addEventListener('click', async () => {

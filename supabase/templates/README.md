@@ -7,3 +7,4 @@ emails: paste the new version into the dashboard too.
 |---|---|---|
 | `confirmation.html` | Confirm sign up | Confirm your Zephyr Consulting account |
 | `recovery.html` | Reset password | Reset your Zephyr Consulting password |
+| `email_change.html` | Change email address | Confirm your change of email address |
