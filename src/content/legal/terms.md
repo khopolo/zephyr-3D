@@ -1,7 +1,7 @@
 ---
 title: Terms and Conditions
 short: Terms & Conditions
-effective: 03/12/2026
+effective: 15/12/2026
 status: approved
 order: 2
 summary: The terms that govern buying and using Zephyr Consulting software products and services.
@@ -30,22 +30,23 @@ If you do not agree to these terms, do not download, install, access, or use the
 Zephyr Consulting develops and intends to supply software applications and technology services, including:
 
 - SafeSpace personal safety and emergency assistance application.
-- ShiftMate SA work-hours and estimated-earnings application.
-- CVForge CV builder.
-- DocuFlow AI, Fieldnotes and the ECHOLOCK game, as and when each is released.
+- PatrolMate SA patrol-verification software for security firms.
+- DocuFlow AI document-processing software for businesses.
+- ECHOLOCK browser game.
+- ShiftMate SA work-hours and estimated-earnings application, CVForge CV builder and Fieldnotes note-taking application, as and when each is released.
 - Website design and development.
 - Web application and mobile application development.
 - Custom software and business management software.
 - IT support, technical troubleshooting, and software maintenance.
-- Technology consultancy and digital transformation support.
-- Business process and operational technology support.
+- IT consulting and digital transformation support.
+- Workflow automation, and setting up business software.
 - Application integration and other agreed IT services.
 
 The availability of each product or service depends on its development status and the relevant product or service agreement. Planned features are not guaranteed to be available until they have been implemented and tested.
 
 ## 4. Pricing
 
-The current intended retail prices are:
+The current retail prices are below. Prices for ShiftMate SA and CVForge are planned prices, because those apps have not been released yet.
 
 **SafeSpace**
 
@@ -71,6 +72,12 @@ The current intended retail prices are:
 - 30-day free trial for the firm, covering every site; no payment details are needed for the trial.
 - After the trial: a monthly subscription purchased by the firm owner inside PatrolMate SA and paid through PayFast. Adding or pausing a site changes the monthly amount from the next billing date; there are no part-month charges.
 
+**DocuFlow AI**
+
+- Starter: R399 per month. Pro: R899 per month. Business: R1,999 per month. The monthly allowances of each plan are listed on the [DocuFlow AI page](/products/docuflow/#plans) and inside the app.
+- 14-day free trial with Business features after a demo; no payment details are needed for the trial.
+- After the trial: a monthly subscription purchased inside DocuFlow AI and paid through PayFast.
+
 **ECHOLOCK**
 
 - Free to play in the browser on our website.
@@ -79,13 +86,21 @@ All paid products are purchased inside the relevant app and paid through PayFast
 
 Subscriptions renew automatically at the end of each billing period until cancelled (see section 13).
 
-IT services are quoted individually. A quotation will specify the agreed scope, price, deliverables, payment milestones, and applicable terms.
+**IT and software services**
 
-Prices will be displayed inside the app before you pay. Any applicable taxes or additional charges will be disclosed as required by law.
+Services are quoted individually and no service prices are published on the website. Unless your written quotation says otherwise:
+
+- We first assess what you need, then send a written quotation with the agreed scope, price, deliverables and applicable terms. Project timelines are confirmed in writing.
+- An 80% deposit is paid before work starts. The remaining 20% is paid when the project is complete and we deliver the final product.
+- Hosting, domains, licences, third-party services and external API charges are quoted separately unless included in writing.
+
+Cancelling a project is dealt with in section 6 of the [Refund, Cancellation and Subscription Policy](/legal/refunds/).
+
+App prices will be displayed inside the app before you pay. Any applicable taxes or additional charges will be disclosed as required by law.
 
 ## 5. Product development and availability
 
-ShiftMate SA must complete the relevant testing and readiness checks before paid access is enabled. SafeSpace is available as a direct download for Android phones that meet the requirements listed on its product page.
+SafeSpace is available as a direct download for Android phones that meet the requirements listed on its product page. PatrolMate SA and DocuFlow AI are available to businesses after a demo, which you can request through our website. ECHOLOCK can be played in the browser. ShiftMate SA, CVForge and Fieldnotes have not been released yet; they must complete the relevant testing and readiness checks first.
 
 The existence of a product page or website listing does not by itself mean that the product is ready for delivery.
 
@@ -93,13 +108,13 @@ Zephyr Consulting will not knowingly represent a product as available when it is
 
 ## 6. Payment processing
 
-Payments are intended to be processed through Payfast for products and services supplied directly by Zephyr Consulting.
+App payments are processed through Payfast. IT and software services are not paid for through the website; your quotation or invoice will say how to pay.
 
 We do not intend to process payments on behalf of unrelated third-party sellers.
 
 A purchase is subject to successful payment verification and product availability. Customers should retain their payment reference (the PayFast reference on their receipt).
 
-Purchases are made inside the relevant app. Payment is made on Payfast's secure payment page; Zephyr Consulting does not receive or store full payment card details. For subscriptions, the customer authorises Payfast to charge the subscription fee at the start of each billing period until the subscription is cancelled.
+App purchases are made inside the relevant app. Payment is made on Payfast's secure payment page; Zephyr Consulting does not receive or store full payment card details. For subscriptions, the customer authorises Payfast to charge the subscription fee at the start of each billing period until the subscription is cancelled.
 
 ## 7. Software ownership and licence
 
@@ -118,11 +133,13 @@ Unless expressly authorised in writing or permitted by law, customers must not:
 - Use the product for unlawful activities or to interfere with another person's rights.
 - Remove ownership notices or misrepresent the application as their own.
 
-Payment purchases usage rights only. They do not confer ownership of the software.
+Paying for a product buys usage rights only. It does not confer ownership of the software.
+
+This section applies to our own products. For websites and custom software that we build for a client, ownership, licensing, intellectual property and maintenance are set out in the service agreement.
 
 ## 8. Licence duration and termination of access
 
-SafeSpace, ShiftMate SA Pro and PatrolMate SA access is provided for each paid subscription period. If a subscription is cancelled, access to the paid features continues until the end of the period already paid for and then ends; if a subscription expires or a renewal payment fails, access may end in accordance with the subscription terms. Subscription payments do not transfer ownership of the application.
+SafeSpace, ShiftMate SA Pro, PatrolMate SA and DocuFlow AI access is provided for each paid subscription period. If a subscription is cancelled, access to the paid features continues until the end of the period already paid for and then ends; if a subscription expires or a renewal payment fails, access may end in accordance with the subscription terms. Subscription payments do not transfer ownership of the application.
 
 A CVForge purchase gives the customer the right to save and download the CV paid for. It does not transfer ownership of the CVForge application, its templates or designs. The customer owns the personal content they enter into their CV.
 
@@ -150,13 +167,13 @@ The user is responsible for reviewing work records, pay rates, overtime settings
 
 ## 11. Customer responsibilities
 
-Customers must provide accurate information where required, protect their login credentials, use products lawfully, and notify us of suspected unauthorised access. A customer account is personal to the account holder and may not be shared, sold or transferred. Customers can update their details, change their password or delete their account at any time under My account. Deleting a website account first cancels any running Payfast subscription linked to it, so no further payments are taken. We recommend two-step login wherever a product offers it (for example DocuFlow AI).
+Customers must provide accurate information where required, protect their login credentials, use products lawfully, and notify us of suspected unauthorised access. A customer account is personal to the account holder and may not be shared, sold or transferred. Customers can update their details, change their password or delete their account at any time under My account. Deleting a website account does not cancel a subscription bought inside an app; cancel it inside that app first (see section 13). We recommend two-step login wherever a product offers it (for example DocuFlow AI).
 
 Customers are responsible for their device, operating system, network access, backups of information they need to retain, and any permissions they grant to the application.
 
 ## 12. Data and privacy
 
-Zephyr Consulting's intended data-handling practices are described in the [Privacy Policy](/legal/privacy/).
+How Zephyr Consulting handles personal information is described in the [Privacy Policy](/legal/privacy/).
 
 Customers retain the rights provided by applicable privacy law concerning their personal information. The fact that Zephyr Consulting owns the software does not give the company ownership of the customer's personal information.
 
@@ -166,7 +183,7 @@ Refunds and cancellations are governed by the published [Refund and Cancellation
 
 Any administrative or usage-related deduction must be lawful and must not reduce a refund below an amount the law requires to be returned.
 
-SafeSpace subscriptions may be cancelled at any time inside the app under Profile → Subscription → Cancel subscription, or by contacting us. ShiftMate SA subscriptions may be cancelled at any time inside the ShiftMate SA app, or by contacting us. PatrolMate SA subscriptions may be cancelled at any time by the firm owner inside PatrolMate SA, or by contacting us. Cancellation stops future renewals; access to the paid features continues until the end of the period already paid for, as set out in the [Refund, Cancellation and Subscription Policy](/legal/refunds/#5-subscriptions).
+SafeSpace subscriptions may be cancelled at any time inside the app under Profile → Subscription → Cancel subscription, or by contacting us. ShiftMate SA subscriptions may be cancelled at any time inside the ShiftMate SA app, or by contacting us. PatrolMate SA subscriptions may be cancelled at any time by the firm owner inside PatrolMate SA, or by contacting us. DocuFlow AI subscriptions may be cancelled at any time inside DocuFlow AI under Settings → Plan → Cancel subscription, or by contacting us. Cancellation stops future renewals; access to the paid features continues until the end of the period already paid for, as set out in the [Refund, Cancellation and Subscription Policy](/legal/refunds/#5-subscriptions).
 
 Nothing in these terms removes mandatory statutory rights.
 
@@ -203,3 +220,5 @@ These terms are governed by the laws of the Republic of South Africa. Any disput
 - Registered office: 103 Park Mansions, Van der Merwe Street, Hillbrow, Gauteng, 2001, South Africa
 - Website: [https://zephyrconsulting.co.za](https://zephyrconsulting.co.za)
 - Email: [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za)
+- Contact form: [zephyrconsulting.co.za/contact](/contact/)
+- Hours: Monday to Friday, 08:00 to 17:00 (South African time). Meetings are by appointment, in person in Johannesburg or online.

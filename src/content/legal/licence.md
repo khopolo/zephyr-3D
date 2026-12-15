@@ -1,7 +1,7 @@
 ---
 title: Product Licence Terms (End-User Licence Agreement)
 short: Product Licence (EULA)
-effective: 01/12/2026
+effective: 15/12/2026
 status: approved
 order: 4
 summary: The licence that lets you use Zephyr Consulting software, and what you may and may not do with it.
@@ -9,11 +9,13 @@ summary: The licence that lets you use Zephyr Consulting software, and what you 
 
 ## 1. About this licence
 
-This End-User Licence Agreement ("Licence") applies to software supplied by Zephyr Consulting (Pty) Ltd ("Zephyr Consulting", "we", "us"), including SafeSpace, ShiftMate SA, CVForge, ECHOLOCK and any other application, game, web application or downloadable software we supply (each, the "Software").
+This End-User Licence Agreement ("Licence") applies to software supplied by Zephyr Consulting (Pty) Ltd ("Zephyr Consulting", "we", "us"), including SafeSpace, PatrolMate SA, DocuFlow AI, ECHOLOCK, ShiftMate SA, CVForge and any other application, game, web application or downloadable software we supply (each, the "Software").
 
 This Licence must be read together with our [Terms and Conditions](/legal/terms/), [Refund, Cancellation and Subscription Policy](/legal/refunds/) and [Privacy Policy](/legal/privacy/). If this Licence and the Terms and Conditions conflict, the Terms and Conditions apply, except where a product-specific licence states otherwise.
 
 By installing, accessing or using the Software, you ("you", "the user") agree to this Licence. If you do not agree, do not install, access or use the Software.
+
+This Licence does not cover websites or custom software that we build for a client. Ownership and licensing of that work are set out in the service agreement.
 
 ## 2. Ownership
 
@@ -24,26 +26,27 @@ The Software, including its source code, designs, interfaces, application logic,
 Subject to payment of any applicable fee and to your compliance with this Licence and the Terms and Conditions, Zephyr Consulting grants you a limited, non-exclusive, non-transferable licence to install and use the Software:
 
 - for your own personal use, or for the internal purposes of your business, in line with the Software's intended purpose;
-- on one device that you own or control per account; and
+- on one device that you own or control per account, except where the product is made for use on several devices or by a team (such as PatrolMate SA, DocuFlow AI and ECHOLOCK); and
 - in line with any limits published for the relevant product or plan.
 
 Business, team or multi-user licences are only available where expressly offered or agreed in writing.
 
 ## 4. Pay-per-use purchases (CVForge)
 
-CVForge is sold per CV (currently R15 per CV). Each payment gives you the right to save and download the CV you paid for as a PDF, and to use that PDF for your own job applications and career purposes. The personal content in your CV belongs to you. The CVForge application, templates and designs remain the property of Zephyr Consulting, and a purchase does not entitle you to reuse the templates for other people or to resell CVs made with them.
+CVForge has not been released yet. It will be sold per CV (planned price: R15 per CV). Each payment gives you the right to save and download the CV you paid for as a PDF, and to use that PDF for your own job applications and career purposes. The personal content in your CV belongs to you. The CVForge application, templates and designs remain the property of Zephyr Consulting, and a purchase does not entitle you to reuse the templates for other people or to resell CVs made with them.
 
-## 5. Subscription licences (SafeSpace, ShiftMate SA Pro and PatrolMate SA)
+## 5. Subscription licences (SafeSpace, ShiftMate SA Pro, PatrolMate SA and DocuFlow AI)
 
 Where the Software or certain features are offered on a subscription, the licence to the paid features lasts for each paid subscription period and renews automatically until cancelled. Current subscriptions are:
 
 - **SafeSpace:** R25 per month (monthly only), after a 14-day free trial, purchased inside the SafeSpace app.
-- **ShiftMate SA Pro:** R39.99 per month or R299.99 per year. ShiftMate SA also has a free plan.
+- **ShiftMate SA Pro:** R39.99 per month or R299.99 per year (planned prices; the app has not been released yet). ShiftMate SA will also have a free plan.
 - **PatrolMate SA:** R249 per active site per month, with unlimited guards, after a 30-day free trial for the firm, purchased by the firm owner inside PatrolMate SA.
+- **DocuFlow AI:** Starter R399, Pro R899 or Business R1,999 per month, after a 14-day free trial with Business features, purchased inside DocuFlow AI.
 
 Your subscription includes the updates and support we provide for the product while the subscription is active.
 
-You can cancel at any time: SafeSpace inside the app (Profile → Subscription → Cancel subscription), ShiftMate SA Pro inside the ShiftMate SA app, and PatrolMate SA by the firm owner inside PatrolMate SA. Your paid features then remain available until the end of the period you have already paid for, after which the licence to those features ends. Where a free plan exists, you may continue to use the free features. Refunds are dealt with under the [Refund, Cancellation and Subscription Policy](/legal/refunds/).
+You can cancel at any time: SafeSpace inside the app (Profile → Subscription → Cancel subscription), ShiftMate SA Pro inside the ShiftMate SA app, PatrolMate SA by the firm owner inside PatrolMate SA, and DocuFlow AI inside the app (Settings → Plan → Cancel subscription). Your paid features then remain available until the end of the period you have already paid for, after which the licence to those features ends. Where a free plan exists, you may continue to use the free features. Refunds are dealt with under the [Refund, Cancellation and Subscription Policy](/legal/refunds/).
 
 ## 6. Free versions and trials
 

@@ -1,7 +1,7 @@
 ---
 title: Refund, Cancellation and Subscription Policy
 short: Refund & Subscription Policy
-effective: 01/12/2026
+effective: 15/12/2026
 status: approved
 order: 3
 summary: How to request a refund, cancel a subscription, or stop using a Zephyr Consulting product.
@@ -43,7 +43,7 @@ The 30% deduction will not apply where prohibited by law or where it would unlaw
 
 ## 4. CVForge purchases
 
-CVForge is priced at R15 per CV. Each payment lets the customer save and download the CV paid for as a PDF. There is no CVForge subscription and nothing renews.
+CVForge has not been released yet. Its planned price is R15 per CV. Each payment lets the customer save and download the CV paid for as a PDF. There is no CVForge subscription and nothing renews.
 
 Refund requests will be handled under the 14-day policy above, subject to mandatory consumer rights. After 14 days, discretionary requests will be investigated and any deduction will be applied only where lawful.
 
@@ -54,8 +54,9 @@ If a CV that was paid for cannot be saved or downloaded, or the product is mater
 Subscription pricing is:
 
 - **SafeSpace:** free download with a 14-day free trial, then R25 per month. SafeSpace is available on a monthly subscription only, purchased inside the SafeSpace app; there is no once-off purchase option. Nothing is charged during the trial unless you subscribe.
-- **ShiftMate SA Pro:** R39.99 per month, or R299.99 per year. The ShiftMate SA free plan has no charge.
+- **ShiftMate SA Pro:** R39.99 per month, or R299.99 per year (planned prices; the app has not been released yet). The ShiftMate SA free plan has no charge.
 - **PatrolMate SA:** R249 per active site per month, after a 30-day free trial for the firm. Nothing is charged during the trial unless the owner subscribes.
+- **DocuFlow AI:** Starter R399, Pro R899 or Business R1,999 per month, after a 14-day free trial with Business features. Nothing is charged during the trial unless you subscribe.
 
 Subscriptions are purchased inside the relevant app, paid through Payfast at the start of each billing period, and renew automatically until cancelled.
 
@@ -64,6 +65,9 @@ Customers may cancel a subscription at any time, or contact us as described in s
 - **SafeSpace:** inside the app, under **Profile → Subscription → Cancel subscription**.
 - **ShiftMate SA Pro:** inside the ShiftMate SA app.
 - **PatrolMate SA:** the firm owner cancels inside PatrolMate SA.
+- **DocuFlow AI:** inside the app, under **Settings → Plan → Cancel subscription**.
+
+Deleting your website account does not cancel a subscription bought inside an app.
 
 Cancellation stops future renewals once it has been successfully processed, and no further payments will be taken. Access to the paid features continues until the end of the billing period already paid for, and then ends. No cancellation fee will be charged.
 
@@ -73,9 +77,9 @@ Cancelling a subscription does not automatically entitle a customer to a refund 
 
 ## 6. IT and software services
 
-IT services are quoted individually. The quotation or service agreement will describe the project scope, payment milestones, deliverables, and cancellation arrangements.
+IT services are quoted individually. The quotation or service agreement will describe the project scope, deliverables, and cancellation arrangements. Unless it says otherwise, an 80% deposit is paid before work starts and the remaining 20% is paid when the project is complete and we deliver the final product.
 
-Where a customer cancels a project after work has begun, Zephyr Consulting may charge for work properly performed or costs lawfully incurred under the accepted agreement. Any cancellation charge must be fair, disclosed, and lawful.
+Where a customer cancels a project after work has begun, Zephyr Consulting may charge for work properly performed or costs lawfully incurred under the accepted agreement. Any cancellation charge must be fair, disclosed, and lawful. The charge is taken from the deposit, and any part of the deposit above it is refunded.
 
 Refunds for undelivered services, defective work, or other qualifying issues will be handled in accordance with the agreement and applicable law.
 
@@ -91,8 +95,8 @@ Customers remain entitled to any data-access, export, or other rights provided b
 
 ## 8. How to request a refund or cancel
 
-- **Cancel a subscription:** SafeSpace – in the app under Profile → Subscription → Cancel subscription. ShiftMate SA Pro – inside the ShiftMate SA app. PatrolMate SA – the firm owner, inside PatrolMate SA.
-- **Request a refund:** log a billing ticket from your account at [Support → Log a ticket](/support/ticket/?type=billing), or email [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za) from the email address you use in the app, with the payment date and the PayFast reference from your receipt. App payments are not listed in your website account.
+- **Cancel a subscription:** SafeSpace – in the app under Profile → Subscription → Cancel subscription. ShiftMate SA Pro – inside the ShiftMate SA app. PatrolMate SA – the firm owner, inside PatrolMate SA. DocuFlow AI – in the app under Settings → Plan → Cancel subscription.
+- **Request a refund:** log a billing ticket from your account at [Support → Log a ticket](/support/ticket/?type=billing), or email [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za) from the email address you use in the app, with the payment date and the PayFast reference from your receipt. App payments are not listed in your website account. For a service or project, email us with your quotation or invoice number instead.
 
 Include:
 

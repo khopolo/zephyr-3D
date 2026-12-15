@@ -1,7 +1,7 @@
 ---
 title: Website and Product Disclaimer
 short: Disclaimer
-effective: 03/12/2026
+effective: 15/12/2026
 status: approved
 order: 5
 summary: The limits of the information on this website and of what our products are designed to do.
@@ -15,7 +15,7 @@ The information on zephyrconsulting.co.za (the "website") is provided by Zephyr 
 
 Product pages describe what our software does or is intended to do. Some features may be planned, in development or not yet available on every device. A product page or listing does not by itself mean that a product or feature is ready for delivery, and planned features are not guaranteed until they have been released. Screenshots, images and examples are illustrative.
 
-Prices shown on the website are confirmed inside the app before you pay. Your purchase is governed by our [Terms and Conditions](/legal/terms/), [Product Licence](/legal/licence/) and [Refund, Cancellation and Subscription Policy](/legal/refunds/).
+App prices shown on the website are confirmed inside the app before you pay. Prices marked as planned may change before an app is released. Your purchase is governed by our [Terms and Conditions](/legal/terms/), [Product Licence](/legal/licence/) and [Refund, Cancellation and Subscription Policy](/legal/refunds/).
 
 ## 3. SafeSpace is not an emergency service
 
@@ -39,7 +39,9 @@ PatrolMate SA records patrols and sends alerts to help security firms supervise 
 
 ## 5. Consulting and software services
 
-Information about our IT, software development and business solutions is general. Outcomes depend on each client's circumstances, and specific scope, deliverables, timelines and prices are set out in a written quotation or service agreement. Case examples and benefits described on the website are not a promise of a particular result.
+Information about our IT, software development and business solutions is general. Outcomes depend on each client's circumstances, and specific scope, deliverables, timelines and prices are set out in a written quotation or service agreement. Case examples and benefits described on the website are not a promise of a particular result. We do not guarantee a particular position in search results or a number of enquiries from a website.
+
+The sample websites shown on our web design page were made to demonstrate our work. The businesses, menus, prices and opening hours in them are invented, and their forms do not make bookings or send requests. The plumbing tips in the plumber sample are part of the demonstration and are not professional advice.
 
 ## 6. "A gentle breeze of wealth"
 
@@ -47,7 +49,7 @@ Information about our IT, software development and business solutions is general
 
 ## 7. Links and third-party services
 
-The website may link to, or our products may use, third-party websites and services, such as app stores, Payfast, maps or messaging providers. We do not control those services and are not responsible for their content, availability or privacy practices. Their own terms and policies apply.
+The website may link to, or our products may use, third-party websites and services, such as app stores, Payfast, LinkedIn, TikTok, maps or messaging providers. We do not control those services and are not responsible for their content, availability or privacy practices. Their own terms and policies apply.
 
 ## 8. Accuracy and availability of the website
 

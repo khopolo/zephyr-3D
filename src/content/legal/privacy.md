@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy and Personal Information Protection
 short: Privacy Policy (POPIA)
-effective: 03/12/2026
+effective: 15/12/2026
 status: approved
 order: 1
 summary: How Zephyr Consulting handles personal information under the Protection of Personal Information Act (POPIA).
@@ -11,7 +11,7 @@ summary: How Zephyr Consulting handles personal information under the Protection
 
 Zephyr Consulting (Pty) Ltd respects privacy and intends to handle personal information in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA), its applicable regulations, and other relevant South African laws.
 
-This policy explains the intended handling of personal information in connection with our website, customer accounts, software applications, purchases, subscriptions, support requests, and IT services.
+This policy explains how we handle personal information in connection with our website, contact form, customer accounts, software applications, purchases, subscriptions, support requests, and IT services.
 
 Zephyr Consulting (Pty) Ltd, registration number 2026/772679/07, is the responsible party for the personal information described in this policy.
 
@@ -65,7 +65,13 @@ PatrolMate SA helps security firms run guard patrols. Its detailed privacy notic
 - **Service providers:** Supabase (database, sign-in and photo storage), Vercel (hosting), Twilio (SMS alerts), our email provider, PayFast (payments) and GitHub (encrypted backups).
 - **Guards and clients** should direct requests about their information to their security firm first; we help the firm respond.
 
+### ECHOLOCK
+
+ECHOLOCK is a free game played in your browser. Your progress, scores and settings, and anything you enter on the game's own account screen, are saved only in that browser on your device. They are not sent to Zephyr Consulting. Clearing your browser's data for the game removes them. The game opens on our hosting address, zephyr-3d-alpha.vercel.app.
+
 ## 4. Information relating to ShiftMate SA
+
+ShiftMate SA has not been released yet. This section describes how it is intended to work.
 
 Depending on the features used, ShiftMate SA may process shift dates, working hours, job descriptions, pay rates, overtime settings, public holiday settings, and estimated earnings.
 
@@ -89,19 +95,25 @@ Where a customer requests IT or software services, Zephyr Consulting may receive
 
 The scope and retention of such information will depend on the service agreement. Information will be handled for the agreed purpose and in accordance with applicable law.
 
-When you use our contact form or email us, we receive your name, email address and message, and use them to respond to you.
+**Contact form.** When you send a message through our contact form, we receive your name, email address, the topic you chose and your message. The form sends it directly from the website: a copy is saved in our database and emailed to our staff mailbox, and we use it only to respond to you. To stop abuse, we also store a scrambled (salted and hashed) form of your network address with the message and use it only to limit how many messages can be sent. We remove it once it is more than a day old, the next time someone uses the form.
+
+**Email and meetings.** When you email us or arrange a meeting, we receive your contact details and whatever you choose to share. Meetings are by appointment, in person in Johannesburg or online. An online meeting is also subject to the privacy policy of the meeting service used.
+
+**Remote support.** Where you ask for remote support, we connect to your computer only with your permission, and you can end the session at any time. Please close anything private before the session starts.
+
+**Sample websites.** The forms on the sample websites shown on our web design page are demonstrations. What you type there is not sent to us or stored.
 
 ## 7. Customer accounts, support tickets and emails
 
-A free customer account is needed to buy products, manage subscriptions and log support tickets on our website.
+A free customer account is needed to log and follow support tickets on our website. Products are not bought through this account: each app is bought, and its subscription managed, inside the app itself.
 
-**Account information.** When you create an account we collect your full name, email address and password. Your password is stored by our authentication provider in a protected (hashed) form; we cannot see it. In your profile you may also add a phone number and company name (used on invoices), and choose whether to receive marketing emails. If you choose to sign in with Google, Google shares your name, email address and profile picture with us.
+**Account information.** When you create an account we collect your full name, email address and password. Your password is stored by our authentication provider in a protected (hashed) form; we cannot see it. In your profile you may also add a phone number and company name, and choose whether to receive marketing emails. Website accounts use an email address and password; sign-in with Google is not currently offered on the website.
 
 **Support tickets.** When you log a ticket we store its category, the product concerned, the subject, your messages, our replies, and the ticket status, so that we can help you and you can follow the conversation in your account.
 
-**Emails we send.** We send emails that are necessary for your account and purchases: email confirmation and password reset links, payment receipts, ticket confirmations and replies, and notices about your subscriptions. Our staff also receive an email alert containing the relevant ticket details when you log or reply to a ticket.
+**Emails we send.** The website sends only the emails needed for your account and tickets: links to confirm your email address, change it or reset your password, and ticket confirmations and replies. Emails about payments and subscriptions come from the app concerned or from Payfast. Our staff also receive an email alert containing the relevant ticket details when you log or reply to a ticket.
 
-**Why we process it.** We process this information to create and secure your account, perform our agreement with you (providing products, subscriptions and support), comply with legal obligations such as tax recordkeeping, and pursue our legitimate interest in protecting our services against fraud and misuse.
+**Why we process it.** We process this information to create and secure your account, perform our agreement with you (providing support and the products and services you use), comply with legal obligations such as tax recordkeeping, and pursue our legitimate interest in protecting our services against fraud and misuse.
 
 ## 8. Service providers and cross-border transfers
 
@@ -109,14 +121,15 @@ We use the following service providers (operators) to run our website and servic
 
 | Provider | What they do for us | Information involved |
 |---|---|---|
-| **Payfast** (South Africa) | Card and Instant EFT payments, recurring subscription billing | Name, email address, payment details, amounts and payment references |
-| **Supabase** (United States) | Database, customer accounts and sign-in, and the server functions that send our emails | Account, profile and ticket information, and the payment and subscription records of apps that use Supabase |
-| **Resend** (United States) | Sending account, receipt and ticket emails | Name, email address and the content of the email |
-| **Google** (United States) | Optional "Sign in with Google"; web fonts used on our website | For sign-in: name, email address, profile picture. For fonts: your IP address and browser details when the page loads |
-| Our website hosting provider | Serving the website to your browser | IP address and technical request information |
-| **GitHub** (United States) | Storing encrypted weekly backups of our databases and uploaded files, used only to recover from a failure | Everything in the backed-up databases, locked with a key that only Zephyr Consulting holds |
+| **Payfast** (South Africa) | Card and Instant EFT payments and recurring subscription billing inside our apps (not used by the website) | Name, email address, payment details, amounts and payment references |
+| **Supabase** (United States; our website database is stored in Ireland) | Database, customer accounts and sign-in, and the server functions that handle the contact form and send our emails | Account, profile and ticket information, contact-form messages, and the payment and subscription records of apps that use Supabase |
+| **Resend** (United States) | Sending account and ticket emails, and delivering contact-form messages to our staff | Name, email address and the content of the email |
+| **CyberCircuit** (mail server in Germany) | Our company mailboxes and domain name | Emails you send to us and our replies, including contact-form messages and ticket alerts delivered to our staff |
+| **Google** (United States) | Web fonts used on our website | Your IP address and browser details when the page loads |
+| **Vercel** (United States) | Hosting the website and the ECHOLOCK game | IP address and technical request information |
+| **GitHub** (United States) | Storing encrypted backups, used only to recover from a failure. The website's database is backed up weekly; where we back up an app's database or uploaded files, the same protection applies | Everything in the backed-up databases and files, encrypted with a key controlled by Zephyr Consulting |
 
-Some of these providers are located in, or store information in, countries outside South Africa (for example, the United States). Where personal information is transferred outside South Africa, we do so in accordance with section 72 of POPIA: either the recipient is subject to a law, binding corporate rules or a binding agreement that provides an adequate level of protection, or the transfer is necessary to perform our agreement with you.
+Some of these providers are located in, or store information in, countries outside South Africa (for example, the United States, Ireland and Germany). Where personal information is transferred outside South Africa, we do so in accordance with section 72 of POPIA: either the recipient is subject to a law, binding corporate rules or a binding agreement that provides an adequate level of protection, or the transfer is necessary to perform our agreement with you.
 
 ## 9. Information sharing
 
@@ -134,8 +147,9 @@ Our website uses your browser's local storage, not advertising cookies, for the 
 
 - **Signing you in:** when you sign in, a secure session token is stored in your browser so that you stay signed in. If you untick "Remember me", it is kept only until you close the browser tab.
 - **Remembering your "Remember me" choice.**
+- **Saving your ECHOLOCK game**, as described in section 3.
 
-Signing out removes the session from your browser. Payfast's payment pages and Google's sign-in pages set their own cookies under their own policies. If we introduce analytics or other tracking tools in future, we will update this policy first and ask for consent where required.
+Signing out removes the session from your browser. Other websites we link to, such as our LinkedIn and TikTok pages, and the Payfast and Google pages used by our apps, set their own cookies under their own policies. If we introduce analytics or other tracking tools in future, we will update this policy first and ask for consent where required.
 
 ## 11. Direct marketing
 
@@ -148,7 +162,7 @@ Customers retain the rights provided to them under applicable South African law 
 Signed-in customers can exercise many of these rights themselves under My account:
 
 - **Profile:** view and correct your name, phone number and company, and change your marketing preference.
-- **Security:** change your email address or password, sign out of all devices, and delete your account. Deleting asks for your password again and first cancels any running Payfast subscription, so you aren't charged again; if Payfast can't be reached, nothing is deleted and you're asked to try again.
+- **Security:** change your email address or password, sign out of all devices, and delete your account. Deleting your website account does not cancel a subscription bought inside an app or delete that app's account; do that inside the app (see section 3).
 - **Support:** view your support tickets and our replies.
 
 For anything else, contact our Information Officer (section 16).
@@ -166,14 +180,14 @@ Specifically:
 - **Account and profile information** is kept while your account is open and is deleted when you delete your account.
 - **Support tickets and messages** are kept while your account is open and are deleted when you delete your account.
 - **Payment and subscription records** must be kept for the periods required by tax and company law (currently five years under the Tax Administration Act 28 of 2011, and up to seven years for accounting records under the Companies Act 71 of 2008). Where such records are linked to a website account that is deleted, your name and email address are removed from them so that they no longer identify you.
-- **Contact-form messages and emails** are kept for as long as needed to deal with the enquiry and any follow-up.
-- **Backups:** encrypted weekly copies of our databases are kept for up to 90 days, and of uploaded files for up to 4 weeks. Information you delete therefore disappears from backups within that time. Backups are used only to recover from a failure.
+- **Contact-form messages and emails** are kept for as long as needed to deal with the enquiry and any follow-up. They are separate from your website account, so deleting the account does not delete them; email us if you would like them removed.
+- **Backups:** encrypted backup copies of databases are kept for up to 90 days, and of uploaded files, where backed up, for up to 4 weeks. Information you delete therefore disappears from backups within that time. Backups are used only to recover from a failure.
 - **App-specific periods** (for example SafeSpace emergency locations after 7 days, PatrolMate locations and photos after 90 days) are set out in section 3 and in each app's privacy notice.
 - Information held by **Payfast** and our other service providers is retained under their own legal obligations and policies.
 
 ## 14. Security
 
-We apply reasonable technical and organisational safeguards appropriate to the information processed. These include encrypted (HTTPS) connections, hashed passwords, access controls that allow each customer to see only their own account information and tickets, limits on sign-in attempts, tickets and other requests to stop abuse, two-step login in DocuFlow AI, encrypted backups, limited and logged staff access, and keeping card details with Payfast rather than on our systems.
+We apply reasonable technical and organisational safeguards appropriate to the information processed. These include encrypted (HTTPS) connections, hashed passwords, access controls that allow each customer to see only their own account information and tickets, limits on sign-in attempts, tickets, contact-form messages and other requests to stop abuse, two-step login in DocuFlow AI, encrypted backups, limited and logged staff access, and keeping card details with Payfast rather than on our systems.
 
 Customers should use secure devices, protect account credentials, install updates, and exercise care when sharing sensitive information. Please do not include passwords, card details or medical information in support tickets.
 
