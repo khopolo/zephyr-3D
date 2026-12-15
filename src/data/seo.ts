@@ -6,6 +6,8 @@ import type { CatalogItem } from '../lib/catalog';
 export interface PageSeo {
   title: string;
   description: string;
+  /** Page heading, when it should say more than the catalogue name. */
+  h1?: string;
   more?: { heading: string; text: string[]; faq: { q: string; a: string }[] };
 }
 
@@ -13,16 +15,19 @@ const BRAND = 'Zephyr Consulting';
 
 export const SERVICE_SEO: Record<string, PageSeo> = {
   'website-development': {
-    title: 'Website Development in South Africa | Zephyr Consulting',
-    description: 'Professional, mobile-friendly websites for South African businesses: company websites, landing pages, redesigns, hosting setup and maintenance. Get a quotation.',
+    title: 'Web Design South Africa | Websites by Zephyr Consulting',
+    description: 'Web design and development for businesses across South Africa: company websites, landing pages, redesigns, hosting setup and maintenance. Request a quotation.',
+    h1: 'Web Design & Development',
     more: {
-      heading: 'A website that brings in enquiries',
+      heading: 'Web design that brings in enquiries',
       text: [
         'Most people look a business up online before they call. Your website should quickly tell them what you do, why they can trust you and how to reach you, on a phone as well as on a computer.',
-        'We start with your customers and what you want them to do: call, send an enquiry or ask for a quotation. Then we plan the pages, design and build them, test them on different screen sizes and help you put the site live.',
+        'We start with your customers and what you want them to do: call, send an enquiry or ask for a quotation. Then we plan the pages, design and build your website, test it on different screen sizes and help you put the site live.',
         'Already have a website? We can modernise it and keep the wording and pages that still work for you.',
       ],
       faq: [
+        { q: 'Do you design websites for businesses anywhere in South Africa?', a: 'Yes. Most of our work is done remotely, so we can design and build your website wherever you are in the country.' },
+        { q: 'What’s the difference between web design and web development?', a: 'Web design is how a website looks and how easy it is to use. Web development is the work that makes it run. We do both, so you deal with one team.' },
         { q: 'What do you need from me to start?', a: 'A short description of your business, your logo if you have one, and examples of websites you like. If you don’t have wording or pictures yet, tell us, and we’ll include what you need in the quotation.' },
         { q: 'How long does a website take?', a: 'It depends on the number of pages and how quickly the wording and pictures are ready. We confirm the timeline in writing before work starts.' },
         { q: 'Can you help with a domain name, hosting and email?', a: 'Yes. We help you set them up. Domain and hosting fees are quoted separately unless your quotation says they’re included.' },

@@ -7,8 +7,8 @@ import PageHero from './PageHero.astro';
 import ItemIcon from './ItemIcon.astro';
 import ItemCard from './ItemCard.astro';
 
-interface Props { item: CatalogItem; related: CatalogItem[] }
-const { item, related } = Astro.props;
+interface Props { item: CatalogItem; related: CatalogItem[]; heading?: string }
+const { item, related, heading } = Astro.props;
 const isProduct = item.kind === 'product';
 const section = isProduct ? { href: '/products/', label: 'Products' } : { href: '/services/', label: 'Services' };
 const enquire = `/contact/?topic=${encodeURIComponent(item.name)}`;
@@ -24,7 +24,7 @@ const signIn = `/login/?next=${encodeURIComponent(`/products/${item.slug}/#downl
 ---
 <PageHero
   eyebrow={item.category ?? (isProduct ? 'Product' : 'Service')}
-  title={item.name}
+  title={heading ?? item.name}
   intro={item.tagline ?? undefined}
   crumbs={[section, { href: '', label: item.name }]}
   tone={item.accent === 'violet' ? 'violet' : 'gold'}

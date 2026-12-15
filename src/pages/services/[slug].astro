@@ -21,7 +21,7 @@ const seo = seoFor(item);
 ---
 <Base title={seo.title} description={seo.description}>
   <JsonLd data={{ '@type': 'Service', name: item.name, serviceType: item.name, description: seo.description, url: new URL(Astro.url.pathname, Astro.site).href, provider: { '@id': new URL('/#organization', Astro.site).href, '@type': 'Organization', name: 'Zephyr Consulting' }, areaServed: { '@type': 'Country', name: 'South Africa' } }} />
-  <ItemDetail item={item} related={related}>
+  <ItemDetail item={item} related={related} heading={seo.h1}>
     {seo.more && <ServiceMore more={seo.more} name={item.name} />}
   </ItemDetail>
 </Base>
