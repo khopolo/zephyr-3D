@@ -15,9 +15,10 @@ const products = [
   { slug: 'safespace', name: 'SafeSpace', category: 'App', access_type: 'coming-soon' },
 ].map((item) => ({ kind: 'product', featured: true, sort_order: 10, ...item }));
 
+let googleEnabled = false;
 const server = createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify(products));
+  res.end(JSON.stringify(req.url === '/auth/v1/settings' ? { external: { google: googleEnabled } } : products));
 });
 const outDir = await mkdtemp(join(tmpdir(), 'zephyr-catalog-test-'));
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -26,6 +27,7 @@ try {
     ...process.env,
     SUPABASE_URL: `http://127.0.0.1:${server.address().port}`,
     SUPABASE_PUBLISHABLE_KEY: 'test-key',
+    SUPABASE_AUTH_PROVIDERS: 'google',
   };
   const astro = fileURLToPath(new URL('../node_modules/astro/bin/astro.mjs', import.meta.url));
   const build = spawn(process.execPath, [astro, 'build', '--outDir', outDir], { env, stdio: 'inherit' });
@@ -53,6 +55,18 @@ try {
   assert.match(docuflow, /mailto:info@zephyrconsulting\.co\.za\?subject=Demo%20request%3A%20DocuFlow%20AI/);
   assert.doesNotMatch(docuflow, /Start free trial/i);
   assert.match(docuflow, /free trial after your demo/);
+  const login = await readFile(join(outDir, 'login', 'index.html'), 'utf8');
+  assert.doesNotMatch(login, /data-provider="google"/);
+  assert.match(login, /name="email"/);
+  googleEnabled = true;
+  const enabledBuild = spawn(process.execPath, [astro, 'build', '--outDir', outDir], { env, stdio: 'inherit' });
+  const enabledCode = await new Promise((resolve, reject) => {
+    enabledBuild.on('error', reject);
+    enabledBuild.on('exit', resolve);
+  });
+  assert.equal(enabledCode, 0, 'enabled provider build failed');
+  const enabledLogin = await readFile(join(outDir, 'login', 'index.html'), 'utf8');
+  assert.match(enabledLogin, /data-provider="google"/);
   assert.match(safespace, /data-app-download/);
   assert.doesNotMatch(safespace, /storage\/v1\/object\/public/);
   console.log('Catalogue product access checks passed.');

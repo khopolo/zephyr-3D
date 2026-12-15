@@ -12,9 +12,11 @@ no server to run. Until those are set, the page still shows, and submitting tell
 2. **Authentication → Sign In / Providers → Email**: keep it on. Leave "Confirm email" on, so new customers
    confirm their address before they can sign in. Set the minimum password length to **12** to match the form.
 3. **Social sign-in (optional)**: enable Google (and any others) under Providers with the client ID and secret
-   from Google Cloud. List the ones you enabled in `SUPABASE_AUTH_PROVIDERS` (e.g. `google,facebook`).
+   from the provider. List the ones you enabled in `SUPABASE_AUTH_PROVIDERS` (e.g. `google,facebook`) and
+   rebuild the site. No social providers are shown by default; configured providers that Supabase reports as
+   disabled are hidden at build time.
 4. **Authentication → Emails**: edit the "Confirm signup" and "Reset password" templates with Zephyr branding.
-   For real volume, set up custom SMTP (the built-in sender is rate-limited).
+   Set up custom SMTP for customer emails: the built-in sender is rate-limited and only sends to authorised team addresses.
 5. **Authentication → Rate Limits**: keep the defaults or lower them (sign-in and sign-up per IP, emails per hour).
 6. **Authentication → Attack Protection**: turn on **leaked password protection** (paid plans) and, once a
    Cloudflare Turnstile site key exists, **CAPTCHA** (the login form then needs the Turnstile widget).

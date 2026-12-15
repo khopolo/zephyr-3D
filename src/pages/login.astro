@@ -6,9 +6,25 @@
 import Base from '../layouts/Base.astro';
 
 const env = (k: string): string | undefined => (import.meta.env as Record<string, string | undefined>)[k] ?? process.env[k];
-// Social sign-in buttons to show. Each provider must also be enabled in Supabase → Authentication → Providers.
-const providers = (env('SUPABASE_AUTH_PROVIDERS') ?? 'google')
+// Only show configured social providers that Supabase actually supports.
+const requestedProviders = (env('SUPABASE_AUTH_PROVIDERS') ?? '')
   .split(',').map((p) => p.trim().toLowerCase()).filter((p) => ['google', 'facebook', 'apple', 'github', 'azure'].includes(p));
+let providers: string[] = [];
+if (requestedProviders.length) {
+  const url = env('SUPABASE_URL');
+  const key = env('SUPABASE_PUBLISHABLE_KEY') ?? env('SUPABASE_ANON_KEY');
+  if (!url || !key) {
+    console.warn('[auth] Social sign-in is configured, but Supabase is not configured.');
+  } else {
+    const response = await fetch(new URL('/auth/v1/settings', url), { headers: { apikey: key } });
+    if (!response.ok) throw new Error(`[auth] Could not check sign-in providers: ${response.status} ${response.statusText}`);
+    const settings = await response.json();
+    if (!settings.external || typeof settings.external !== 'object') throw new Error('[auth] Invalid sign-in provider settings');
+    providers = requestedProviders.filter((provider) => settings.external[provider] === true);
+    const unavailable = requestedProviders.filter((provider) => !providers.includes(provider));
+    if (unavailable.length) console.warn(`[auth] Disabled social sign-in providers hidden: ${unavailable.join(', ')}`);
+  }
+}
 
 const icons: Record<string, { label: string; svg: string }> = {
   google: { label: 'Google', svg: '<path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/>' },
