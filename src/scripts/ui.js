@@ -67,7 +67,7 @@ $('#cform')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target, ok = $('#ok'), btn = f.querySelector('button[type=submit]');
   if (btn.disabled) return;
-  const show = (text, bad) => { ok.textContent = text; ok.classList.toggle('bad', !!bad); ok.style.display = 'block'; };
+  const show = (text, bad) => { ok.textContent = text; ok.classList.toggle('bad', !!bad); ok.style.display = 'block'; ok.scrollIntoView({ block: 'nearest' }); };
   const sorry = "We couldn't send your message just now. Please try again, or email info@zephyrconsulting.co.za.";
   btn.disabled = true;
   show('Sending your message…');

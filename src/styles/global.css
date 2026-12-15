@@ -99,7 +99,7 @@ form{display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(11,9,6,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(245,200,76,.2)}
-.ok{display:none;padding:14px;border-radius:12px;background:rgba(245,200,76,.12);border:1px solid var(--cyan)}
+.ok{display:none;scroll-margin-bottom:24px;padding:14px;border-radius:12px;background:rgba(245,200,76,.12);border:1px solid var(--cyan)}
 .ok.bad{background:rgba(255,107,74,.12);border-color:#ff8a6b}
 .btn:disabled{opacity:.6;cursor:progress}
 /* footer */
