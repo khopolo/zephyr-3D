@@ -1,0 +1,27 @@
+---
+// The sample websites (pages/samples/), shown on the web design page. Pictures: public/images/samples/.
+const samples = [
+  { href: '/samples/restaurant/', img: '/images/samples/restaurant.webp', name: 'Saltbush & Ember', text: 'A restaurant website with menus you can switch between and a table-booking form.' },
+  { href: '/samples/plumber/', img: '/images/samples/plumber.webp', name: 'Drip & Daughters', text: 'A plumber’s website that gives first steps for each problem, then takes a call-back request.' },
+];
+---
+<section class="band" style="padding-top:0" id="samples">
+  <div class="wrap">
+    <h2 class="sec-t">Sample websites</h2>
+    <p class="intro">We designed these to show what we can do. The businesses are invented, but the pages work, so click around.</p>
+    <ul class="samples">{samples.map((s) => (
+      <li><a href={s.href}><img src={s.img} width="1120" height="700" loading="lazy" decoding="async" alt={`Home page of the ${s.name} sample website`} /><b>{s.name}</b></a><p>{s.text}</p></li>
+    ))}</ul>
+  </div>
+</section>
+<style>
+  #samples{scroll-margin-top:90px}
+  .sec-t{margin-bottom:8px}
+  .intro{max-width:36em;margin:0 auto 32px;text-align:center;color:#e6dac2;font-size:17px}
+  .samples{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .samples img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);transition:border-color .2s}
+  .samples a:hover img{border-color:var(--gold2)}
+  .samples b{display:block;margin-top:14px;font-size:20px;color:var(--gold2);text-decoration:underline;text-underline-offset:4px}
+  .samples p{margin:4px 0 0;color:#d8cab0}
+  @media(max-width:700px){.samples{grid-template-columns:minmax(0,1fr)}}
+</style>

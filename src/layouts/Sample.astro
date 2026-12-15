@@ -1,0 +1,44 @@
+---
+// Bare page for the sample websites (pages/samples/). They show our design range, so they share nothing with the Zephyr
+// look except this strip. The businesses are invented: always keep the strip and noindex.
+interface Props { title: string; description: string; fonts: string; business: string; theme: string }
+const { title, description, fonts, business, theme } = Astro.props;
+---
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{`${title} (sample website)`}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content={theme} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href={`https://fonts.googleapis.com/css2?${fonts}&display=swap`} rel="stylesheet" />
+</head>
+<body>
+  <aside class="zs" aria-label="About this sample">
+    <p><b>Sample website by Zephyr Consulting.</b> {business} is an invented business.</p>
+    <p><a href="/services/website-development/#samples">Back to web design</a><a href="/contact/?topic=Website%20Development">Ask for a quotation</a></p>
+  </aside>
+  <slot />
+</body>
+</html>
+<style is:global>
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0}
+  h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0}
+  ul,ol{list-style:none}
+  fieldset{border:0;min-width:0}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  h1,h2,h3{text-wrap:balance}
+  [hidden]{display:none!important}
+  .zs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:10px max(4vw,16px);background:#14110c;color:#f3ead8;font:14px/1.5 system-ui,sans-serif}
+  .zs p{display:flex;flex-wrap:wrap;gap:0 18px}
+  .zs a{color:#f5c84c;padding:2px 0}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>

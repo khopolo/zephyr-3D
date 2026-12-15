@@ -1,0 +1,155 @@
+---
+// Sample website 1: an invented Karoo restaurant that cooks over coals.
+import Sample from '../../layouts/Sample.astro';
+type Dish = [name: string, text: string, price: string];
+const menus: { id: string; label: string; note: string; dishes: Dish[] }[] = [
+  { id: 'dinner', label: 'Dinner', note: 'Wednesday to Saturday, from 18:30', dishes: [
+    ['Ash-baked beetroot', 'Goat’s curd, pickled spekboom, toasted seeds', 'R95'],
+    ['Roosterkoek and farm butter', 'Straight off the grid, with apricot and chilli jam', 'R60'],
+    ['Karoo lamb shoulder', 'Six hours beside the coals, wild rosemary, its own gravy', 'R245'],
+    ['Whole trout in vine leaves', 'Smoked butter, lemon, young potatoes', 'R220'],
+    ['Coal-roasted pumpkin', 'Brown butter, sage, aged cheese', 'R150'],
+    ['Burnt-milk tart', 'Cinnamon, sour cherries', 'R85'],
+  ] },
+  { id: 'lunch', label: 'Sunday lunch', note: 'One sitting at 12:30. Shared plates, R340 a person', dishes: [
+    ['To start', 'Roosterkoek, snoek pâté, green-fig preserve', ''],
+    ['From the fire', 'Lamb rib, boerewors made in the kitchen, charred cabbage', ''],
+    ['On the side', 'Samp and beans, tomato salad, potatoes in dripping', ''],
+    ['To finish', 'Malva pudding and cold custard', ''],
+  ] },
+  { id: 'wine', label: 'Wine', note: 'A short list, all South African', dishes: [
+    ['Chenin blanc', 'Old vines, unwooded. Good with the trout', 'R75 / R290'],
+    ['Cinsault', 'Light and served cool. Good with nearly everything', 'R80 / R310'],
+    ['Shiraz', 'Peppery. Ask for it with the lamb', 'R90 / R350'],
+    ['Muscadel', 'A small glass, with the tart', 'R55'],
+  ] },
+];
+const evening = [
+  ['14:00', 'The fire is lit', 'Rooikrans first, for a long, steady heat.'],
+  ['15:00', 'The lamb goes in', 'It sits beside the flames, never over them.'],
+  ['17:30', 'Coals are raked', 'Hot side for bread and fish, cool side for pumpkin.'],
+  ['18:30', 'Doors open', 'The first roosterkoek comes off the grid.'],
+];
+---
+<Sample title="Saltbush & Ember" business="Saltbush & Ember" theme="#b9bfd4" fonts="family=Young+Serif&family=Figtree:wght@400;500;600" description="Sample restaurant website designed by Zephyr Consulting.">
+  <div class="se">
+    <header class="top">
+      <a class="name" href="#main">Saltbush &amp; Ember</a>
+      <nav aria-label="Main"><a href="#menu">Menu</a><a href="#fire">The fire</a><a href="#book">Book a table</a></nav>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="say">
+          <h1>Karoo food, cooked slowly over coals</h1>
+          <p>Dinner from Wednesday to Saturday, and one long lunch on Sunday.</p>
+          <a class="go" href="#book">Book a table</a>
+        </div>
+        <svg class="land" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <circle cx="1060" cy="196" r="86" fill="#e8552d"/>
+          <path d="M0 250h190l46-58h250l40 58h190l34-34h170l40 34h480v270H0z" fill="#9a8fae"/>
+          <path d="M0 322c150-40 280-34 420 4s270 30 420-12 350-48 600 6v200H0z" fill="#66557c"/>
+          <path d="M0 400c200-46 420-40 640 0s520 34 800-16v136H0z" fill="#3b2a4d"/>
+          <g fill="#241733"><path d="M1010 372v-62l58-34 58 34v62z"/><path d="M1096 296v-44h16v54z"/></g>
+          <path d="M1038 372v-28h20v28zM1078 332h24v20h-24z" fill="#ffb36b"/>
+          <path class="smoke" d="M1104 246c-16-26 18-40 4-70s16-42 4-72" fill="none" stroke="#f4ecef" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+          <g fill="#8fa08d"><path d="M120 452c8-34 34-40 46-18 16-26 44-14 46 18z"/><path d="M420 474c8-30 30-36 42-16 14-24 40-12 42 16z"/><path d="M760 462c10-38 38-44 52-20 18-28 48-14 50 20z"/><path d="M1260 466c8-30 30-36 42-16 14-24 40-12 42 16z"/></g>
+        </svg>
+      </section>
+
+      <section class="menu" id="menu">
+        <div class="pick">
+          <h2>The menu</h2>
+          <p>It’s short, and it changes with what the farms bring in.</p>
+          <div class="tabs" data-menu-tabs hidden>{menus.map((m, i) => <button type="button" data-menu={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.label}</button>)}</div>
+        </div>
+        <div>
+          {menus.map((m) => (
+            <div class="card" data-menu-panel={m.id}>
+              <h3>{m.label}</h3>
+              <p class="when">{m.note}</p>
+              <ul>{m.dishes.map(([n, t, p]) => <li><b>{n}</b><span class="cost">{p}</span><span class="what">{t}</span></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="fire" id="fire">
+        <h2>Dinner starts at two in the afternoon</h2>
+        <ol>{evening.map(([t, h, d]) => <li><time>{t}</time><h3>{h}</h3><p>{d}</p></li>)}</ol>
+      </section>
+
+      <section class="book" id="book">
+        <div>
+          <h2>Book a table</h2>
+          <p>We keep the evening small, so please book. For more than eight people, send us a message first.</p>
+          <dl><dt>Dinner</dt><dd>Wednesday to Saturday, 18:30 to 22:00</dd><dt>Lunch</dt><dd>Sunday, 12:30</dd><dt>Closed</dt><dd>Monday and Tuesday</dd></dl>
+        </div>
+        <form data-book novalidate>
+          <label>Date<input type="date" name="date" required /></label>
+          <label>People<select name="people">{[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <option selected={n === 2}>{n}</option>)}</select></label>
+          <label class="full">Your name<input type="text" name="name" autocomplete="off" required /></label>
+          <button class="go" type="submit">Book the table</button>
+          <p class="msg" role="status" data-msg></p>
+        </form>
+      </section>
+    </main>
+    <footer><p class="name">Saltbush &amp; Ember</p><p>On the main road of a small Karoo town that doesn’t exist.</p></footer>
+  </div>
+</Sample>
+<script>import '../../scripts/samples.js';</script>
+<style is:global>
+  .se{--plum:#2b1c3b;--mid:#66557c;--pale:#f3f0f5;--ember:#c9401b;font:400 18px/1.6 Figtree,system-ui,sans-serif;color:var(--plum);background:var(--pale)}
+  .se h1,.se h2,.se .name{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+  .se a{color:inherit}
+  .se :focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+  .se section,.se .top,.se footer{padding-inline:max(5vw,20px)}
+  .se .top{position:absolute;z-index:2;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 28px;padding-block:22px}
+  .se .top .name{font-size:24px;text-decoration:none}
+  .se nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+  .se nav a{font-weight:500;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:transparent;padding:8px 0}
+  .se nav a:hover{text-decoration-color:var(--ember)}
+  .se .hero{position:relative;min-height:min(860px,92vh);padding-top:clamp(130px,17vh,180px);padding-bottom:300px;background:linear-gradient(#b9bfd4,#e9d3d3 62%,#f3c6ae);overflow:hidden}
+  .se .land{position:absolute;inset:auto 0 0;width:100%;height:min(56vh,480px)}
+  .se .say{position:relative;max-width:720px}
+  .se h1{font-size:clamp(42px,6.4vw,84px)}
+  .se .say p{font-size:clamp(18px,1.8vw,22px);margin:20px 0 26px;max-width:32em}
+  .se .go{display:inline-block;border:0;background:var(--ember);color:#fff;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:6px;transition:background .2s}
+  .se .go:hover{background:var(--plum)}
+  .se .smoke{stroke-dasharray:26 14;animation:rise 5s linear infinite}
+  @keyframes rise{to{stroke-dashoffset:-120}}
+  .se h2{font-size:clamp(32px,4vw,52px)}
+  .se .menu{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 7vw;padding-block:clamp(72px,10vw,130px)}
+  .se .pick{align-self:start;position:sticky;top:40px}
+  .se .pick p{margin:16px 0 26px;max-width:26em}
+  .se .tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .se .tabs button{background:none;border:2px solid var(--mid);border-radius:6px;padding:9px 18px;font-weight:600}
+  .se .tabs button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+  .se .card+.card{margin-top:56px}
+  .se .card h3{font-size:22px;font-weight:600}
+  .se .when{color:var(--mid);margin-bottom:14px}
+  .se .card li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:18px 0;border-top:1px solid #cfc6d8}
+  .se .card b{font:400 24px/1.25 "Young Serif",Georgia,serif}
+  .se .cost{font-weight:600;font-variant-numeric:tabular-nums;padding-top:4px}
+  .se .what{grid-column:1/-1;color:#55456a}
+  .se .fire{background:var(--plum);color:#f3ecf6;padding-block:clamp(72px,9vw,120px)}
+  .se .fire h2{max-width:15em}
+  .se .fire ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:4px solid var(--ember)}
+  .se .fire li{position:relative;padding:26px 28px 0 0}
+  .se .fire li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:#ffb36b}
+  .se time{font:400 30px/1 "Young Serif",Georgia,serif;color:#ffb36b}
+  .se .fire h3{font-size:19px;font-weight:600;margin:12px 0 4px}
+  .se .fire li p{color:#d3c6dd;font-size:17px}
+  .se .book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 7vw;padding-block:clamp(72px,10vw,130px)}
+  .se .book p{margin-top:16px;max-width:30em}
+  .se dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin-top:26px}
+  .se dt{font-weight:600}
+  .se form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start}
+  .se label{display:grid;gap:6px;font-weight:600;font-size:16px}
+  .se .full,.se form .go,.se .msg{grid-column:1/-1}
+  .se form .go{justify-self:start}
+  .se input,.se select{width:100%;min-height:50px;padding:10px 14px;border:2px solid #a99bb8;border-radius:6px;background:#fff;font-weight:400}
+  .se .msg{margin:0!important;min-height:3.2em}
+  .se footer{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;padding-block:36px;background:#9a8fae}
+  .se footer .name{font-size:22px}
+  @media(max-width:860px){.se .menu,.se .book{grid-template-columns:minmax(0,1fr)}.se .pick{position:static}.se .fire ol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--ember);margin-left:9px;gap:34px}.se .fire li{padding:0 0 0 28px}.se .fire li::before{top:6px;left:-11px}.se .hero{padding-top:150px;min-height:780px}.se .land{height:300px;left:auto;width:200%}}
+</style>
