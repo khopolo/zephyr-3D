@@ -11,6 +11,7 @@ export const ICONS = {
   notes: '<rect x="12" y="8" width="28" height="38" rx="3"/><path d="M18 18h16M18 25h16M18 32h10"/><path d="M40 12v30" stroke-width="5"/>',
   // services
   consulting: '<path d="M8 12h38v22H24l-10 8v-8H8z"/><path d="M18 23l5 5 10-10"/>',
+  website: '<circle cx="27" cy="27" r="20"/><path d="M7 27h40M27 7c7 6 10 12 10 20s-3 14-10 20c-7-6-10-12-10-20S20 13 27 7z"/>',
   code: '<path d="M20 16L8 27l12 11M34 16l12 11-12 11M30 12l-6 30"/>',
   software: '<rect x="6" y="9" width="42" height="34" rx="4"/><path d="M6 18h42M12 13.5h2M17 13.5h2M14 27h12M14 33h20"/>',
   automation: '<circle cx="15" cy="15" r="6"/><circle cx="39" cy="39" r="6"/><path d="M21 15h10a8 8 0 0 1 8 8v10M33 39H23a8 8 0 0 1-8-8V21"/>',

@@ -77,7 +77,7 @@ const invalidPath = await err(q(`insert into public.catalog_items (kind, slug, n
   values ('product', 'invalid-download', 'Invalid download', 'download')`));
 check(!!invalidPath, "download products require a valid file name");
 const item = (await q(`select c.slug from public.catalog_items c
-  where c.published and c.slug not in ('safespace','shiftmate','cvforge','patrolmate','echolock') limit 1`).catch(async () => ({ rows: [] }))).rows[0]?.slug;
+  where c.published and c.kind = 'product' and c.slug not in ('safespace','shiftmate','cvforge','patrolmate','echolock') limit 1`).catch(async () => ({ rows: [] }))).rows[0]?.slug;
 let slug = item;
 if (!slug) {
   const cols = (await q(`select column_name from information_schema.columns where table_schema='public' and table_name='catalog_items' and is_nullable='NO' and column_default is null`)).rows.map((r) => r.column_name);

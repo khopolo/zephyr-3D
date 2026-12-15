@@ -233,6 +233,15 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.005em}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .ticks li{display:flex;gap:10px;align-items:flex-start}
 .ticks li svg{color:var(--gold2);flex:none;margin-top:1px}
+/* Long service lists read as two columns */
+@media(min-width:700px){.ticks.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}}
+/* Service cards: roomier than the six-across product grid */
+.prods.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.prods.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.prods.four .pc,.prods.three .pc{padding:28px 22px 20px}
+@media(max-width:1000px){.prods.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.prods.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.prods.four{grid-template-columns:minmax(0,1fr)}}
 .side{position:sticky;top:96px;display:grid;gap:14px}
 .side .ctas{flex-direction:column;align-items:stretch}
 .side .btn{justify-content:center}

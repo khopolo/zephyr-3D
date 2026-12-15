@@ -38,13 +38,13 @@ const signIn = `/login/?next=${encodeURIComponent(`/products/${item.slug}/#downl
       {item.features.length > 0 && (
         <>
           <h2>{isProduct ? 'Features' : "What's included"}</h2>
-          <ul class="ticks">{item.features.map((f) => <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg>{f}</li>)}</ul>
+          <ul class:list={['ticks', { cols: item.features.length > 6 }]}>{item.features.map((f) => <li><svg width="22" height="22" aria-hidden="true"><use href="#chk"/></svg>{f}</li>)}</ul>
         </>
       )}
     </article>
     <aside class="panel side" id={download ? 'download' : undefined}>
       {soon && <div class="soon-tag">COMING SOON</div>}
-      {item.price_label && (<><div class="tag">{soon ? 'PLANNED PRICING' : 'PRICING'}</div><p class="price">{item.price_label}</p></>)}
+      {isProduct && item.price_label && (<><div class="tag">{soon ? 'PLANNED PRICING' : 'PRICING'}</div><p class="price">{item.price_label}</p></>)}
       <div class="ctas">
         {saas && <a class="btn p" href={demoEmail(item.name)}>Request a demo <svg aria-hidden="true"><use href="#arr"/></svg></a>}
         {download
@@ -53,15 +53,15 @@ const signIn = `/login/?next=${encodeURIComponent(`/products/${item.slug}/#downl
           ? <a class={saas ? 'btn' : 'btn p'} href={go.url} {...(offsite ? { rel: 'noopener', target: '_blank' } : {})}>{go.label} <svg aria-hidden="true"><use href="#arr"/></svg></a>
           : soon
             ? !saas && <a class="btn p" href={enquire}>Ask about {item.name} <svg aria-hidden="true"><use href="#arr"/></svg></a>
-            : !saas && <a class="btn p" href={enquire}>{item.cta_label ?? 'Request this service'} <svg aria-hidden="true"><use href="#arr"/></svg></a>}
-        {!soon && <a class="btn" href={enquire}>Ask a question</a>}
+            : !saas && <a class="btn p" href={enquire}>{item.cta_label ?? 'Request a quotation'} <svg aria-hidden="true"><use href="#arr"/></svg></a>}
+        {isProduct && !soon && <a class="btn" href={enquire}>Ask a question</a>}
       </div>
       {download && <p class="fine" data-download-account>A free Zephyr account is needed to download. <a href={signIn}>Sign in</a> or create an account to continue.</p>}
       {go
         ? <p class="fine">{go.note}</p>
         : soon
           ? <p class="fine">{item.name} isn't available yet. Ask us and we'll let you know when it launches. Payments will be made inside the app, not on this website.</p>
-          : !download && <p class="fine">{access?.status === 'enquire' && access.note ? access.note : 'We reply within one business day.'}</p>}
+          : !download && <p class="fine">{access?.status === 'enquire' && access.note ? access.note : isProduct ? 'We reply within one business day.' : 'Tell us what you need and we\'ll assess it and send you a written quotation. We reply within one business day.'}</p>}
     </aside>
   </div>
 </section>
@@ -76,7 +76,7 @@ const signIn = `/login/?next=${encodeURIComponent(`/products/${item.slug}/#downl
     <div class="wrap">
       <div class="eyebrow">{isProduct ? 'MORE PRODUCTS' : 'MORE SERVICES'}</div>
       <h2 class="sec-t">You might also like</h2>
-      <div class="prods">{related.map((r) => <ItemCard item={r} uid={`r-${r.slug}`} />)}</div>
+      <div class:list={['prods', { three: !isProduct }]}>{related.map((r) => <ItemCard item={r} uid={`r-${r.slug}`} />)}</div>
     </div>
   </section>
 )}

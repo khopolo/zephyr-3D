@@ -56,7 +56,7 @@ $('#sbtn')?.addEventListener('click', () => { open($('#sov')); render(''); });
 $('#q')?.addEventListener('input', (e) => render(e.target.value));
 $('#q')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = $('#res a'); if (a) location.href = a.href; } });
 
-// ---- contact form: ?topic= preselect; demo submit until Phase 3 wires email ----
+// ---- contact form: ?topic= preselect; submitting opens the visitor's email app with the message filled in ----
 const topic = new URLSearchParams(location.search).get('topic');
 const sel = $('#topic');
 if (sel && topic) {
@@ -65,11 +65,16 @@ if (sel && topic) {
 }
 $('#cform')?.addEventListener('submit', (e) => {
   e.preventDefault();
-  const n = e.target.n.value.trim().split(' ')[0];
-  const ok = $('#ok');
-  ok.textContent = `Thanks, ${n}. This demo form isn't connected to an inbox yet — once it's live, messages will go to info@zephyrconsulting.co.za.`;
+  const f = e.target, to = 'info@zephyrconsulting.co.za';
+  const name = f.n.value.trim();
+  const body = `${f.m.value.trim()}\n\nName: ${name}\nEmail: ${f.e.value.trim()}\nInterested in: ${f.t.value}`;
+  const href = `mailto:${to}?subject=${encodeURIComponent(`Website request: ${f.t.value}`)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
+  // The message isn't sent until the visitor sends the email, so say so and keep what they typed.
+  const ok = $('#ok'), link = document.createElement('a');
+  link.href = href; link.textContent = to; link.style.textDecoration = 'underline';
+  ok.replaceChildren(`Thanks, ${name.split(' ')[0]}. Please press Send in your email app to finish. If it didn't open, email us at `, link, '.');
   ok.style.display = 'block';
-  e.target.reset();
+  location.href = href;
 });
 
 // ---- card tilt (fine pointer + motion allowed) ----

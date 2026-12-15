@@ -16,7 +16,7 @@ Add, edit or hide items there and the site updates by itself.
 | `tagline` | One short line, shown on cards and at the top of the page | `Find the gaps before attackers do.` |
 | `description` | Main text. Leave a blank line between paragraphs. | |
 | `features` | Bullet points (click the field and add one per item) | `{"Vulnerability scan","Prioritised fix list"}` |
-| `price_label` | Optional free text | `From R4,500` |
+| `price_label` | Optional free text (products only; services never show a price, customers request a quotation) | `From R4,500` |
 | `category` | Groups items on the listing pages. Special values below. | `IT Services` |
 | `icon` | Optional built-in icon (list below) | `shield-star` |
 | `image_url` | Optional picture (must start with `https://`). Replaces the icon. | Supabase Storage public URL |
@@ -56,7 +56,7 @@ control their standard pages.
   pages include a Request a demo email button.
 
 ### Built-in icons
-`shield-star` · `calendar-clock` · `doc-ai` · `cv` · `gamepad` · `notes` · `consulting` · `code` · `software` ·
+`shield-star` · `calendar-clock` · `doc-ai` · `cv` · `gamepad` · `notes` · `consulting` · `website` · `code` · `software` ·
 `automation` · `transform` · `support` · `spark` (default)
 
 ### Pictures

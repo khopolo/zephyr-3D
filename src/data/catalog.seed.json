@@ -56,10 +56,17 @@
     "price_label": null, "featured": true, "sort_order": 10
   },
   {
+    "kind": "service", "slug": "website-development", "name": "Website Development", "category": "IT Services", "icon": "website", "accent": "gold",
+    "tagline": "A professional home for your business online.",
+    "description": "We design and develop professional, responsive websites that help businesses establish and grow their online presence.",
+    "features": ["Business and company websites", "Landing pages", "Mobile-responsive layouts", "Contact and customer enquiry forms", "Website redesign and modernisation", "Domain and hosting setup assistance", "Website maintenance and updates"],
+    "price_label": null, "featured": true, "sort_order": 15
+  },
+  {
     "kind": "service", "slug": "custom-development", "name": "Custom Development", "category": "IT Services", "icon": "code", "accent": "gold",
     "tagline": "Software built around the way you work.",
     "description": "Web apps, mobile apps and integrations designed for your exact needs, from first sketch to launch and beyond.",
-    "features": ["Web and mobile apps", "APIs and integrations", "Design, build and launch"],
+    "features": ["Web and mobile apps", "APIs and integrations", "Design, build and launch", "Business management systems", "Workforce management applications", "Booking and appointment systems", "Customer management portals", "Internal business applications", "Reporting and analytics dashboards", "Modernising existing software"],
     "price_label": null, "featured": true, "sort_order": 20
   },
   {
@@ -73,7 +80,7 @@
     "kind": "service", "slug": "workflow-automation", "name": "Workflow Automation", "category": "Business Solutions", "icon": "automation", "accent": "gold",
     "tagline": "Let repetitive tasks run themselves.",
     "description": "We find the manual, repetitive steps in your day and automate them — invoices, reports, reminders, approvals.",
-    "features": ["Process mapping", "Automated documents and reports", "Notifications and approvals"],
+    "features": ["Process mapping", "Automated documents and reports", "Notifications and approvals", "Digital customer registration", "Employee administration workflows", "Digital forms", "Automated quotation requests", "Business document management"],
     "price_label": null, "featured": true, "sort_order": 40
   },
   {
@@ -86,8 +93,8 @@
   {
     "kind": "service", "slug": "ongoing-support", "name": "Ongoing Support", "category": "IT Services", "icon": "support", "accent": "gold",
     "tagline": "Real people, real support.",
-    "description": "Dependable help when you need it — maintenance, updates and a team that already knows your setup.",
-    "features": ["Help desk", "Maintenance and updates", "Monitoring and backups"],
+    "description": "Dependable help when you need it — maintenance, updates and a team that already knows your setup.\n\nAvailable to individuals and businesses, once-off or through a monthly agreement that sets out your support hours, response times and included services.",
+    "features": ["Help desk", "Maintenance and updates", "Monitoring and backups", "Remote technical support", "Software installation and configuration", "Computer troubleshooting", "System optimisation"],
     "price_label": null, "featured": true, "sort_order": 60
   }
 ]

@@ -12,7 +12,7 @@ const products = await getProducts();
 const services = await getServices();
 const pick = <T extends { featured: boolean }>(xs: T[], n: number) => (xs.some((x) => x.featured) ? xs.filter((x) => x.featured) : xs).slice(0, n);
 const homeProducts = pick(products, 6);
-const homeServices = pick(services, 6);
+const homeServices = pick(services, 8);
 const game = products.find((p) => p.category?.toLowerCase() === 'game');
 ---
 <Base>
