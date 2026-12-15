@@ -34,9 +34,10 @@ Add, edit or hide items there and the site updates by itself.
 
 ### Choose how customers access a new product
 
-- **SaaS:** set `access_type` to `enquire` for a Request a demo email button. Use category `Business Software`
-  to include it on the Business Solutions page. If it also has a web app, use `open`, enter its `cta_url`
-  and `cta_label`, and keep the `Business Software` category; it will have both demo and open buttons.
+- **SaaS:** set `access_type` to `enquire` for a Request a demo email button; offer trials after the demo,
+  not through a trial signup button. Use category `Business Software` to include it on the Business Solutions page.
+  If it also needs an existing-customer web app link, use `open`, enter its `cta_url` and `cta_label`, and keep
+  the `Business Software` category; it will have both demo and open buttons.
 - **Downloadable app:** upload the file to the private `zephyr-app-downloads` bucket in the website's Supabase
   project, set `access_type` to `download`, and enter its exact file name in `download_path`. Use a simple
   filename with letters, numbers, dots, underscores or hyphens, starting with a letter or number; no folders.

@@ -85,7 +85,7 @@ export const DOCUFLOW_PLANS = [
 
 export const DOCUFLOW_FAQ: { q: string; a: string }[] = [
   { q: 'How do I get started?', a: `<a href="${demoEmail('DocuFlow AI')}">Request a demo</a>. We’ll show you DocuFlow, talk through what your team needs and agree the next steps with you. There is no online sign-up on this website.` },
-  { q: 'Is there a free trial?', a: 'Yes. Every new account gets a 14-day free trial with Business features. No payment details are needed for the trial.' },
+  { q: 'Is there a free trial?', a: 'Yes. After your demo, new accounts get a 14-day free trial with Business features. No payment details are needed for the trial.' },
   { q: 'Where is my data kept, and who can see it?', a: 'Each workspace is private to its members, with access enforced on the server. Documents are only sent to an outside text-recognition service if you choose high-accuracy OCR for an upload. You can export or delete everything at any time.' },
   { q: 'Is Contract Guard legal advice?', a: 'No. It points out clauses that often need attention and quotes them, so you can ask the right questions. For important contracts, speak to a qualified legal adviser.' },
   { q: 'Do signatures in DocuFlow count as electronic signatures?', a: 'They are images of your signature placed on documents, each batch authorised by you. They are not advanced electronic signatures; where the law requires one, use a service that provides it.' },

@@ -48,7 +48,11 @@ try {
   assert.match(game, /Play now/);
   assert.match(soon, /COMING SOON/);
   assert.match(patrolmate, /mailto:info@zephyrconsulting\.co\.za\?subject=Demo%20request%3A%20PatrolMate%20SA/);
+  assert.doesNotMatch(patrolmate, /Start free trial/i);
+  assert.match(patrolmate, /After your demo, the whole firm gets a 30-day free trial/);
   assert.match(docuflow, /mailto:info@zephyrconsulting\.co\.za\?subject=Demo%20request%3A%20DocuFlow%20AI/);
+  assert.doesNotMatch(docuflow, /Start free trial/i);
+  assert.match(docuflow, /free trial after your demo/);
   assert.match(safespace, /data-app-download/);
   assert.doesNotMatch(safespace, /storage\/v1\/object\/public/);
   console.log('Catalogue product access checks passed.');
