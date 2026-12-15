@@ -20,14 +20,16 @@ function html(m: Mail): string {
 
 const text = (m: Mail) => [m.heading, '', ...m.lines.map((l) => l.replace(/\*\*/g, '')), m.cta ? `\n${m.cta.label}: ${m.cta.url}` : ''].join('\n');
 
-export async function sendMail(m: Mail): Promise<void> {
+/** Resolves true only when Resend accepted the email. */
+export async function sendMail(m: Mail): Promise<boolean> {
   const key = await secret('RESEND_API_KEY', 'resend_api_key');
   const from = env('MAIL_FROM', 'Zephyr Consulting <noreply@zephyrconsulting.co.za>');
-  if (!key) { console.log(`[mail] RESEND_API_KEY not set; would send "${m.subject}" to ${m.to}`); return; }
+  if (!key) { console.log(`[mail] RESEND_API_KEY not set; would send "${m.subject}" to ${m.to}`); return false; }
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from, to: m.to, subject: m.subject, html: html(m), text: text(m), ...(m.replyTo ? { reply_to: m.replyTo } : {}) }),
   });
   if (!res.ok) console.error(`[mail] send failed (${res.status}): ${(await res.text()).slice(0, 300)}`);
+  return res.ok;
 }

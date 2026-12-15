@@ -2,7 +2,7 @@
 // Detail page body shared by /products/[slug] and /services/[slug].
 import type { CatalogItem } from '../lib/catalog';
 import { paragraphs } from '../lib/catalog';
-import { appAccess, demoEmail } from '../data/apps';
+import { appAccess, demoLink } from '../data/apps';
 import PageHero from './PageHero.astro';
 import ItemIcon from './ItemIcon.astro';
 import ItemCard from './ItemCard.astro';
@@ -46,7 +46,7 @@ const signIn = `/login/?next=${encodeURIComponent(`/products/${item.slug}/#downl
       {soon && <div class="soon-tag">COMING SOON</div>}
       {isProduct && item.price_label && (<><div class="tag">{soon ? 'PLANNED PRICING' : 'PRICING'}</div><p class="price">{item.price_label}</p></>)}
       <div class="ctas">
-        {saas && <a class="btn p" href={demoEmail(item.name)}>Request a demo <svg aria-hidden="true"><use href="#arr"/></svg></a>}
+        {saas && <a class="btn p" href={demoLink(item.name)}>Request a demo <svg aria-hidden="true"><use href="#arr"/></svg></a>}
         {download
           ? <a class={saas ? 'btn' : 'btn p'} data-app-download data-file={download.path} href={signIn}><span>Sign in to download</span> <svg aria-hidden="true"><use href="#arr"/></svg></a>
           : go

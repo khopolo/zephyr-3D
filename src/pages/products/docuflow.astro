@@ -8,7 +8,7 @@ import ItemCard from '../../components/ItemCard.astro';
 import { getProducts, relatedTo, type CatalogItem } from '../../lib/catalog';
 import { PRODUCT_LOGOS } from '../../data/logos';
 import { DOCUFLOW, DOCUFLOW_FEATURE_GROUPS, DOCUFLOW_PLANS, DOCUFLOW_FAQ } from '../../data/docuflow';
-import { demoEmail } from '../../data/apps';
+import { demoLink } from '../../data/apps';
 
 const products = await getProducts();
 const fromCatalog = products.find((p) => p.slug === DOCUFLOW.slug);
@@ -18,7 +18,7 @@ const item: CatalogItem = fromCatalog ?? {
   image_url: PRODUCT_LOGOS.docuflow, accent: 'gold', cta_label: null, cta_url: null, featured: true, sort_order: 30,
 };
 const related = relatedTo(item, products);
-const enquire = demoEmail('DocuFlow AI');
+const enquire = demoLink('DocuFlow AI');
 ---
 <Base
   title="DocuFlow AI: document processing for South African businesses — Zephyr Consulting"

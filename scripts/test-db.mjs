@@ -9,7 +9,7 @@ const db = new PGlite();
 const q = (sql, params) => db.query(sql, params);
 
 await db.exec(`
-  create role anon; create role authenticated; create role service_role; create role postgres_admin;
+  create role anon; create role authenticated; create role service_role bypassrls; create role postgres_admin;
   create schema auth; create schema extensions; create schema net; create schema cron; create schema vault; create schema storage;
   create table auth.users (id uuid primary key default gen_random_uuid(), email text, raw_user_meta_data jsonb default '{}');
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
@@ -112,6 +112,14 @@ for (let i = 0; i < 31; i++) {
 }
 check(msgs === 30 && /30 per hour/.test(mErr || ""), `ticket replies: 30 allowed, 31st refused (${msgs}; "${(mErr || "").slice(0, 60)}")`);
 check(!(await err(q(`insert into public.ticket_messages (ticket_id, body, author) values ($1, 'staff reply', 'staff')`, [ticketId]))), "ticket replies: staff replies are not limited");
+
+// Contact form messages: only the Edge Function (service role) can touch them.
+for (const [who, role] of [[null, "anon"], [u1, "authenticated"]]) {
+  const rd = await err(as(who, role, () => q("select * from public.contact_messages")));
+  const wr = await err(as(who, role, () => q("insert into public.contact_messages (name, email, topic, message) values ('a', 'a@b.co', 't', 'm')")));
+  check(/permission denied/i.test(rd || "") && /permission denied/i.test(wr || ""), `contact messages: ${role} cannot read or write`);
+}
+check(!(await err(as(null, "service_role", () => q("insert into public.contact_messages (name, email, topic, message) values ('a', 'a@b.co', 't', 'm')")))), "contact messages: service role can save");
 
 // Account deletion.
 await as(u2, "authenticated", () => q("insert into public.support_tickets (category, subject, message) values ('account', 'Help me', 'Please help with my account')"));

@@ -34,7 +34,7 @@ Add, edit or hide items there and the site updates by itself.
 
 ### Choose how customers access a new product
 
-- **SaaS:** set `access_type` to `enquire` for a Request a demo email button; offer trials after the demo,
+- **SaaS:** set `access_type` to `enquire` for a Request a demo button (opens the contact form); offer trials after the demo,
   not through a trial signup button. Use category `Business Software` to include it on the Business Solutions page.
   If it also needs an existing-customer web app link, use `open`, enter its `cta_url` and `cta_label`, and keep
   the `Business Software` category; it will have both demo and open buttons.
@@ -53,7 +53,7 @@ control their standard pages.
 - **`Game`** (products): also listed on **Game Studio**. The first one is featured there.
 - **`Business Solutions`** (services): also listed on **Business Solutions**.
 - **`Business Software`** (products): also listed on **Business Solutions** under "Our business software"; product
-  pages include a Request a demo email button.
+  pages include a Request a demo button (opens the contact form).
 
 ### Built-in icons
 `shield-star` · `calendar-clock` · `doc-ai` · `cv` · `gamepad` · `notes` · `consulting` · `website` · `code` · `software` ·

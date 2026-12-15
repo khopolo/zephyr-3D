@@ -56,25 +56,39 @@ $('#sbtn')?.addEventListener('click', () => { open($('#sov')); render(''); });
 $('#q')?.addEventListener('input', (e) => render(e.target.value));
 $('#q')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = $('#res a'); if (a) location.href = a.href; } });
 
-// ---- contact form: ?topic= preselect; submitting opens the visitor's email app with the message filled in ----
+// ---- contact form: ?topic= preselect; sends through the `contact` Edge Function, without leaving the page ----
 const topic = new URLSearchParams(location.search).get('topic');
 const sel = $('#topic');
 if (sel && topic) {
   if (![...sel.options].some((o) => o.text === topic)) sel.add(new Option(topic));
   sel.value = topic;
 }
-$('#cform')?.addEventListener('submit', (e) => {
+$('#cform')?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const f = e.target, to = 'info@zephyrconsulting.co.za';
-  const name = f.n.value.trim();
-  const body = `${f.m.value.trim()}\n\nName: ${name}\nEmail: ${f.e.value.trim()}\nInterested in: ${f.t.value}`;
-  const href = `mailto:${to}?subject=${encodeURIComponent(`Website request: ${f.t.value}`)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
-  // The message isn't sent until the visitor sends the email, so say so and keep what they typed.
-  const ok = $('#ok'), link = document.createElement('a');
-  link.href = href; link.textContent = to; link.style.textDecoration = 'underline';
-  ok.replaceChildren(`Thanks, ${name.split(' ')[0]}. Please press Send in your email app to finish. If it didn't open, email us at `, link, '.');
-  ok.style.display = 'block';
-  location.href = href;
+  const f = e.target, ok = $('#ok'), btn = f.querySelector('button[type=submit]');
+  if (btn.disabled) return;
+  const show = (text, bad) => { ok.textContent = text; ok.classList.toggle('bad', !!bad); ok.style.display = 'block'; };
+  const sorry = "We couldn't send your message just now. Please try again, or email info@zephyrconsulting.co.za.";
+  btn.disabled = true;
+  show('Sending your message…');
+  try {
+    const cfg = JSON.parse($('#sb-config')?.textContent || '{}');
+    if (!cfg.url || !cfg.key) throw new Error(sorry);
+    const res = await fetch(`${cfg.url}/functions/v1/contact`, {
+      method: 'POST',
+      headers: { apikey: cfg.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: f.n.value, email: f.e.value, topic: f.t.value, message: f.m.value, extra: f.extra.value }),
+    }).catch(() => { throw new Error(sorry); });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.ok) throw new Error(out.error || sorry);
+    const first = f.n.value.trim().split(' ')[0];
+    f.reset();
+    show(`Thanks, ${first}. Your message has been sent. We'll reply within one business day.`);
+  } catch (err) {
+    show(err.message || sorry, true); // keep what they typed
+  } finally {
+    btn.disabled = false;
+  }
 });
 
 // ---- card tilt (fine pointer + motion allowed) ----

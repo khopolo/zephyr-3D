@@ -7,15 +7,15 @@ const topics = ['General enquiry', ...items.map((i) => i.name)];
 ---
 <form id="cform" class="panel">
   <div class="row">
-    <label>Full name<input name="n" required autocomplete="name" /></label>
-    <label>Email<input name="e" type="email" required autocomplete="email" /></label>
+    <label>Full name<input name="n" maxlength="100" required autocomplete="name" /></label>
+    <label>Email<input name="e" type="email" maxlength="254" required autocomplete="email" /></label>
   </div>
   <label>I'm interested in
     <select name="t" id="topic">{[...new Set(topics)].map((t) => <option>{t}</option>)}</select>
   </label>
-  <label>Message<textarea name="m" rows="5" required></textarea></label>
+  <label>Message<textarea name="m" rows="5" maxlength="5000" required></textarea></label>
+  <div hidden aria-hidden="true"><input name="extra" tabindex="-1" autocomplete="off" /></div>
   <button class="btn p" type="submit" style="justify-self:start">Send message <svg aria-hidden="true"><use href="#arr"/></svg></button>
-  <p class="fine">This opens your email app with your message ready to send.</p>
   <p class="fine">Need help with something you bought? <a href="/support/ticket/">Log a support ticket</a> (sign-in required) so we can track it for you.</p>
   <div class="ok" id="ok" role="status"></div>
 </form>

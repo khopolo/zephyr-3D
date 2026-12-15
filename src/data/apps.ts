@@ -36,4 +36,5 @@ APP_ACCESS.docuflow = { status: 'enquire', priceLabel: 'Plans from R399/month ·
 export const appAccess = (item: { slug: string; access?: AppAccess }): AppAccess =>
   APP_ACCESS[item.slug] ?? item.access ?? { status: 'coming-soon' };
 export const isComingSoon = (item: { slug: string; access?: AppAccess }) => appAccess(item).status === 'coming-soon';
-export const demoEmail = (name: string) => `mailto:info@zephyrconsulting.co.za?subject=${encodeURIComponent(`Demo request: ${name}`)}`;
+/** Demo requests go through the contact form, with the topic already filled in. */
+export const demoLink = (name: string) => `/contact/?topic=${encodeURIComponent(`Demo request: ${name}`)}`;

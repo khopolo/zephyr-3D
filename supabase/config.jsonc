@@ -456,6 +456,7 @@
     "payfast-itn": { "verify_jwt": false },
     "subscription-cancel": { "verify_jwt": true },
     "notify": { "verify_jwt": false },
+    "contact": { "verify_jwt": false }, // public contact form: validates and rate-limits itself
     "documents": { "verify_jwt": true },
     "delete-account": { "verify_jwt": true }
   },
