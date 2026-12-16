@@ -36,7 +36,7 @@ SafeSpace is an Android app that is downloaded from our website and used with it
 - **Kept on your phone only (encrypted):** your medical details and everything in the Vault (photos, videos, voice recordings and notes). A short medical summary is included in an alert only if you leave medical sharing switched on.
 - **Alert messages:** our server sends alert SMS to South African numbers only, within daily limits that stop abuse of the SMS service. When the server can't send one, the phone sends it itself; an alert is never stopped by a limit.
 - **Nearby-help assistant:** your question, the conversation's recent messages (at most 20) and your approximate location are sent to Anthropic to write the answer; the conversation isn't saved.
-- **Service providers:** Supabase (database, Ireland), Google (sign-in and notifications), PayFast (in-app subscription payments), Twilio and Meta/WhatsApp (sending alerts, when enabled), map and place-search providers, Anthropic (the assistant), Netlify (the live-tracking page) and GitHub (encrypted backups).
+- **Service providers:** Supabase (database, Ireland), Google (sign-in and notifications), PayFast (in-app subscription payments), Clickatell (sending alert SMS), map and place-search providers, Anthropic (the assistant), Netlify (the live-tracking page) and GitHub (encrypted backups).
 - **Deleting your data:** in the app under Profile → Delete account & erase data, or by emailing [info@zephyrconsulting.co.za](mailto:info@zephyrconsulting.co.za) from the Google address you signed in with.
 
 SafeSpace does not show ads and we do not sell SafeSpace users' information. Users should only add emergency contacts they are authorised to provide, and should let those contacts know they may receive alerts.
