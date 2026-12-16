@@ -90,19 +90,29 @@ const enquire = `/contact/?topic=${encodeURIComponent('SafeSpace')}`;
       <aside class="panel side" id="download">
         <div class="tag">PRICING</div>
         <p class="price">{SAFESPACE.priceLabel}</p>
+        <!-- Signed-out visitors go to sign in / sign up first; the script swaps in the file link once signed in. -->
         <div class="ctas">
-          <!-- Signed-out visitors go to sign in / sign up first; the script swaps in the file link once signed in. -->
-          <a class="btn p" id="ss-download" data-app-download href={signIn} data-file={access.path}>
-            <span>Sign in to download</span> <svg aria-hidden="true"><use href="#arr"/></svg>
-          </a>
-          <a class="btn" href="#install">How to install</a>
+          {SAFESPACE.downloadPaused ? (
+            <span class="btn p" id="ss-download" role="link" aria-disabled="true">New version coming soon</span>
+          ) : (
+            <a class="btn p" id="ss-download" data-app-download href={signIn} data-file={access.path}>
+              <span>Sign in to download</span> <svg aria-hidden="true"><use href="#arr"/></svg>
+            </a>
+          )}
+          {!SAFESPACE.downloadPaused && <a class="btn" href="#install">How to install</a>}
           <a class="btn" href={enquire}>Ask a question</a>
         </div>
-        <p class="fine" data-download-account>A free Zephyr account is needed to download. <a href={signIn}>Sign in</a> or <a href={`/login/?next=${encodeURIComponent('/products/safespace/#download')}#signup`}>create an account</a> – you'll come straight back here.</p>
-        <p class="fine ss-desktop" hidden>You're not on an Android phone. Open <b>zephyrconsulting.co.za/products/safespace/</b> on your Android phone to download and install SafeSpace.</p>
-        <p class="fine">Android 8.0 or newer · {SAFESPACE.apkSizeMb} MB download · version {SAFESPACE.version} ({SAFESPACE.releaseDate}). Inside the app you sign in with Google.</p>
+        {SAFESPACE.downloadPaused ? (
+          <p class="fine">We're finishing a new version of SafeSpace, so the download is paused for now. For Android 8.0 or newer.</p>
+        ) : (<>
+          <p class="fine" data-download-account>A free Zephyr account is needed to download. <a href={signIn}>Sign in</a> or <a href={`/login/?next=${encodeURIComponent('/products/safespace/#download')}#signup`}>create an account</a> – you'll come straight back here.</p>
+          <p class="fine ss-desktop" hidden>You're not on an Android phone. Open <b>zephyrconsulting.co.za/products/safespace/</b> on your Android phone to download and install SafeSpace.</p>
+          <p class="fine">Android 8.0 or newer · {SAFESPACE.apkSizeMb} MB download · version {SAFESPACE.version} ({SAFESPACE.releaseDate}). Inside the app you sign in with Google.</p>
+        </>)}
         <p class="fine">Not available for iPhone or on the Google Play Store.</p>
-        <details class="fine ss-hash"><summary>File check (SHA-256)</summary><code>{SAFESPACE.sha256}</code></details>
+        {!SAFESPACE.downloadPaused && (
+          <details class="fine ss-hash"><summary>File check (SHA-256)</summary><code>{SAFESPACE.sha256}</code></details>
+        )}
       </aside>
     </div>
   </section>

@@ -13,6 +13,10 @@ export const SAFESPACE = {
   name: 'SafeSpace',
   tagline: 'One press. Five seconds. Your trusted contacts are alerted.',
 
+  // true = the download box says "New version coming soon" instead of offering the file.
+  // Paused 16 December 2026: version 1.0.1 has no Google sign-in button. Set to false when 1.0.2 is uploaded.
+  downloadPaused: true as boolean,
+
   // Download (always the latest version; the file name stays the same for every release).
   version: '1.0.1',
   releaseDate: '30 November 2026',
