@@ -1,4 +1,5 @@
 import { sb, displayName } from './sb.js';
+import { track } from './analytics.js';
 
 export function initAppDownloads() {
   document.querySelectorAll('[data-app-download]').forEach((btn) => {
@@ -37,6 +38,7 @@ export function initAppDownloads() {
         const { data, error } = await sb.storage.from('zephyr-app-downloads')
           .createSignedUrl(btn.dataset.file, 60, { download: btn.dataset.file });
         if (error) throw error;
+        track('app_download');
         window.location.assign(data.signedUrl);
       } catch (error) {
         console.error('App download failed:', error);
