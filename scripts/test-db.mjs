@@ -172,5 +172,54 @@ await q(`delete from public.site_pageview`);
 for (let i = 0; i < 61; i++) await ingest(KEY, hit({ ip: "6.6.6.6" }));
 check((await q(`select count(*)::int n from public.site_pageview`)).rows[0].n === 60, "analytics: one visitor is capped at 60 hits a minute");
 
+// Traffic report (Zephyr Control): known data in, hand-worked numbers out.
+await db.exec(`delete from public.site_pageview; delete from public.site_event`);
+const T0 = "2026-12-10 08:00:00+02";
+const pvRow = (hash, minutes, path, extra = {}) => q(
+  `insert into public.site_pageview (occurred_at, site, path, source_group, device_class, country, region, city, referrer_host, visitor_hash)
+   values ($1::timestamptz + make_interval(mins => $2), 'zephyrconsulting.co.za', $3, $4, $5, $6, $7, $8, $9, decode($10, 'hex'))`,
+  [T0, minutes, path, extra.source ?? "direct", extra.device ?? "mobile", extra.country ?? "ZA", extra.region ?? "GP",
+   extra.city ?? "Johannesburg", extra.ref ?? null, hash]);
+// Visitor aa: 3 pages in one visit (0, 5, 10 min), then a second visit 2 hours later (1 page). Gauteng, via Google.
+await pvRow("aa", 0, "/", { source: "search", ref: "google.com" }); await pvRow("aa", 5, "/products/"); await pvRow("aa", 10, "/contact/");
+await pvRow("aa", 130, "/");
+// Visitor bb: 1 page, Western Cape, desktop. Visitor cc: Kenya, 1 page. Visitor dd: Kenya, 2 pages 1 minute apart.
+await pvRow("bb", 20, "/about/", { region: "WC", city: "Cape Town", device: "desktop" });
+await pvRow("cc", 30, "/", { country: "KE", region: "30", city: "Nairobi" });
+await pvRow("dd", 40, "/", { country: "KE", region: "30", city: "Nairobi" }); await pvRow("dd", 41, "/products/", { country: "KE", region: "30", city: "Nairobi" });
+// Previous period (the day before): one ZA visitor.
+await pvRow("ee", -24 * 60, "/");
+await q(`insert into public.site_event (occurred_at, site, name, path, country, region, visitor_hash)
+         values ($1, 'zephyrconsulting.co.za', 'contact_submit', '/contact/', 'ZA', 'GP', decode('aa', 'hex'))`, [T0]);
+
+const report = async (country = null, role = "service_role") => (await as(null, role, () =>
+  q(`select public.analytics_report('2026-12-10 00:00+02', '2026-12-11 00:00+02', $1) r`, [country]))).rows[0].r;
+const r = await report();
+check(r.totals.visitors === 4 && r.totals.pageviews === 8, `report: 4 visitors, 8 page views (${r.totals.visitors}, ${r.totals.pageviews})`);
+check(r.totals.visits === 5, `report: a 2-hour gap starts a new visit, so 5 visits (${r.totals.visits})`);
+check(Number(r.totals.bounce_rate) === 0.6, `report: 3 of 5 visits are one page, bounce rate 0.6 (${r.totals.bounce_rate})`);
+check(Number(r.totals.avg_visit_seconds) === 132, `report: average visit length (600s + 60s + 0s×3) / 5 = 132s (${r.totals.avg_visit_seconds})`);
+check(r.previous.visitors === 1, `report: previous period has 1 visitor (${r.previous.visitors})`);
+check(r.range.bucket === "hour" && r.series.length === 24, `report: a one-day range is shown hour by hour (${r.series.length} buckets)`);
+check(r.series.reduce((s, b) => s + b.pageviews, 0) === 8, "report: the hourly series adds up to all page views");
+const za = r.countries.find((c) => c.country === "ZA"), ke = r.countries.find((c) => c.country === "KE");
+check(r.countries[0].country === "ZA" && za.visitors === 2 && ke.visitors === 2 && za.previous_visitors === 1, "report: countries with visitors and the previous period");
+check(za.converted_visitors === 1 && ke.converted_visitors === 0, "report: conversions by country");
+check(r.home_split.home === 2 && r.home_split.rest === 2, "report: South Africa vs rest of world");
+check(r.regions.country === "ZA" && r.regions.rows.map((x) => x.region).join() === "GP,WC", "report: SA provinces by default");
+check(r.regions.cities.every((c) => c.city === "Other"), "report: cities with fewer than 5 visitors are shown as Other");
+check(r.pages[0].path === "/" && r.pages[0].visitors === 3, "report: top page is / with 3 visitors");
+check(r.sources.find((s) => s.source === "search")?.visits === 1 && r.referrers[0].host === "google.com", "report: sources and referrers come from each visit's first page");
+check(r.entry_pages[0].path === "/" && r.exit_pages.some((p) => p.path === "/contact/"), "report: entry and exit pages");
+check(r.devices.find((d) => d.device === "desktop")?.visitors === 1, "report: device split");
+check(r.goals[0].name === "contact_submit" && r.goals[0].visitors === 1, "report: goal events");
+const k = await report("KE");
+check(k.totals.visitors === 2 && k.regions.country === "KE" && k.regions.rows[0].region === "30" && k.home_split === null, "report: drilling into Kenya filters everything to Kenya");
+for (const role of ["anon", "authenticated"]) {
+  check(/permission denied/i.test((await err(report(null, role))) || ""), `report: ${role} cannot run the traffic report`);
+}
+check(/400 days/.test((await err(as(null, "service_role", () => q(`select public.analytics_report(now() - interval '2 years', now())`)))) || ""), "report: ranges over 400 days are refused");
+check(/ISO code/.test((await err(report("Kenya"))) || ""), "report: country filter must be an ISO code");
+
 console.log(failures ? `\n${failures} FAILURE(S)` : "\nall database checks passed");
 process.exit(failures ? 1 : 0);
