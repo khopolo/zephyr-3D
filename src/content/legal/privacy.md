@@ -87,7 +87,9 @@ This includes the product and plan purchased, the amount paid, payment and subsc
 
 Payfast handles payment processing. Customers enter their card or payment details on Payfast's own payment page; Zephyr Consulting does not receive or store full payment card details.
 
-Our website does not use advertising cookies or analytics or tracking tools. The browser storage it does use is described in section 10. Our service providers process technical information, such as IP addresses and browser details, as needed to deliver and secure the website (see section 8).
+Our website does not use advertising cookies or third-party analytics or tracking tools. The browser storage it does use is described in section 10. Our service providers process technical information, such as IP addresses and browser details, as needed to deliver and secure the website (see section 8).
+
+**Visit statistics.** To understand how many people visit our website and from where, the website counts visits itself, without cookies and without sending anything to an analytics company. For each page you open we record the page address (without anything after a "?"), the website that linked you to us, any campaign tags in the link, your approximate location (country, region or province, and city) as worked out by our hosting provider from your network address, the type of device, and your browser and operating-system names. We also record when the contact form is sent or an app is downloaded. We do **not** store your IP address or your full browser details. To count each visitor once a day, we combine them with a random value that changes every day and is then deleted, and keep only the scrambled result, so the records cannot be linked to you or across days. We do not use these statistics to identify anyone, build profiles or advertise. If your browser sends a Global Privacy Control or Do Not Track signal, your visits are not counted.
 
 ## 6. IT services and customer communications
 
@@ -124,11 +126,11 @@ We use the following service providers (operators) to run our website and servic
 | Provider | What they do for us | Information involved |
 |---|---|---|
 | **Payfast** (South Africa) | Card and Instant EFT payments and recurring subscription billing inside our apps (not used by the website) | Name, email address, payment details, amounts and payment references |
-| **Supabase** (United States; our website database is stored in Ireland) | Database, customer accounts and sign-in, and the server functions that handle the contact form and send our emails | Account, profile and ticket information, contact-form messages, and the payment and subscription records of apps that use Supabase |
+| **Supabase** (United States; our website database is stored in Ireland) | Database, customer accounts and sign-in, and the server functions that handle the contact form and send our emails | Account, profile and ticket information, contact-form messages, website visit statistics (section 5), and the payment and subscription records of apps that use Supabase |
 | **Resend** (United States) | Sending account and ticket emails, and delivering contact-form messages to our staff | Name, email address and the content of the email |
 | **CyberCircuit** (mail server in Germany) | Our company mailboxes and domain name | Emails you send to us and our replies, including contact-form messages and ticket alerts delivered to our staff |
 | **Google** (United States) | Web fonts used on our website | Your IP address and browser details when the page loads |
-| **Vercel** (United States) | Hosting the website and the ECHOLOCK game | IP address and technical request information |
+| **Vercel** (United States) | Hosting the website and the ECHOLOCK game, and working out the approximate location of website visits for our visit statistics | IP address and technical request information |
 | **GitHub** (United States) | Storing encrypted backups, used only to recover from a failure. The website's database is backed up weekly; where we back up an app's database or uploaded files, the same protection applies | Everything in the backed-up databases and files, encrypted with a key controlled by Zephyr Consulting |
 
 Some of these providers are located in, or store information in, countries outside South Africa (for example, the United States, Ireland and Germany). Where personal information is transferred outside South Africa, we do so in accordance with section 72 of POPIA: either the recipient is subject to a law, binding corporate rules or a binding agreement that provides an adequate level of protection, or the transfer is necessary to perform our agreement with you.
@@ -151,7 +153,7 @@ Our website uses your browser's local storage, not advertising cookies, for the 
 - **Remembering your "Remember me" choice.**
 - **Saving your ECHOLOCK game**, as described in section 3.
 
-Signing out removes the session from your browser. Other websites we link to, such as our LinkedIn and TikTok pages, and the Payfast and Google pages used by our apps, set their own cookies under their own policies. If we introduce analytics or other tracking tools in future, we will update this policy first and ask for consent where required.
+Signing out removes the session from your browser. Other websites we link to, such as our LinkedIn and TikTok pages, and the Payfast and Google pages used by our apps, set their own cookies under their own policies. Our visit statistics (section 5) use no cookies or browser storage. If we introduce other analytics or tracking tools in future, we will update this policy first and ask for consent where required.
 
 ## 11. Direct marketing
 
@@ -183,6 +185,7 @@ Specifically:
 - **Account and profile information** is kept while your account is open and is deleted when you delete your account.
 - **Support tickets and messages** are kept while your account is open and are deleted when you delete your account.
 - **Payment and subscription records** must be kept for the periods required by tax and company law (currently five years under the Tax Administration Act 28 of 2011, and up to seven years for accounting records under the Companies Act 71 of 2008). Where such records are linked to a website account that is deleted, your name and email address are removed from them so that they no longer identify you.
+- **Website visit statistics** (section 5) are kept for 13 months and then deleted. Totals that contain no information about individual visitors may be kept for longer. The daily random value used to count visitors is deleted after one day.
 - **Contact-form messages and emails** are kept for as long as needed to deal with the enquiry and any follow-up. They are separate from your website account, so deleting the account does not delete them; email us if you would like them removed.
 - **Backups:** encrypted backup copies of databases are kept for up to 90 days, and of uploaded files, where backed up, for up to 4 weeks. Information you delete therefore disappears from backups within that time. Backups are used only to recover from a failure.
 - **App-specific periods** (for example SafeSpace emergency locations after 7 days, PatrolMate locations and photos after 90 days) are set out in section 3 and in each app's privacy notice.

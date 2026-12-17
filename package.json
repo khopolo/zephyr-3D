@@ -13,7 +13,8 @@
     "build:echolock": "node scripts/build-echolock.mjs",
     "test:db": "node scripts/test-db.mjs",
     "test:subscriptions": "node --test scripts/test-subscriptions.mjs",
-    "test:catalog": "node scripts/test-catalog.mjs"
+    "test:catalog": "node scripts/test-catalog.mjs",
+    "test:analytics": "node --test scripts/test-analytics.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

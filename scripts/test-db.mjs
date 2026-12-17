@@ -133,5 +133,44 @@ check(!asService, `service role deletes the account${asService ? " (" + asServic
 check((await q(`select count(*)::int n from auth.users where id = $1`, [u2])).rows[0].n === 0, "the user row is gone");
 check((await q("select count(*)::int n from public.support_tickets where user_id = $"+"1", [u2])).rows[0].n === 0, "their tickets are deleted with the account");
 
+// Website analytics: only analytics_ingest() with the right key can write; nobody outside it sees the salt.
+const KEY = "k".repeat(40);
+await q(`select vault.create_secret($1, 'analytics_ingest_key')`, [KEY]);
+const hit = (extra = {}) => ({ kind: "pageview", site: "zephyrconsulting.co.za", path: "/", country: "ZA", region: "GP",
+  city: "Johannesburg", device_class: "mobile", source_group: "direct", ip: "41.13.2.9", ua: "Mozilla/5.0 Phone", ...extra });
+const ingest = (key, p, role = "anon") => as(null, role, () => q(`select public.analytics_ingest($1, $2::jsonb) r`, [key, JSON.stringify(p)]));
+check((await ingest("wrong", hit())).rows[0].r === "denied", "analytics: a wrong ingest key is refused");
+check((await ingest(KEY, hit())).rows[0].r === "ok", "analytics: anon with the ingest key records a page view");
+for (let i = 0; i < 9; i++) await ingest(KEY, hit({ path: `/p${i}/` }));
+const pv = (await q(`select count(*)::int n, count(distinct visitor_hash)::int v from public.site_pageview`)).rows[0];
+check(pv.n === 10 && pv.v === 1, `analytics: one visitor, ten pages = 1 visitor and 10 page views (${pv.v}, ${pv.n})`);
+await ingest(KEY, hit({ ip: "102.66.1.1" }));
+check((await q(`select count(distinct visitor_hash)::int v from public.site_pageview`)).rows[0].v === 2, "analytics: a second visitor gets a different hash");
+const cols = (await q(`select column_name from information_schema.columns where table_schema = 'public' and table_name in ('site_pageview', 'site_event')`)).rows.map((r) => r.column_name);
+check(!cols.some((c) => /^(ip|ip_address|user_agent|ua)$/.test(c)), "analytics: no column holds an IP address or user agent");
+check((await ingest(KEY, { ...hit(), kind: "event", name: "contact_submit", path: "/contact/" })).rows[0].r === "ok", "analytics: goal events are recorded");
+check(/check constraint/i.test((await err(ingest(KEY, { ...hit(), kind: "event", name: "nope" }))) || ""), "analytics: unknown event names are rejected");
+check(/check constraint|too long/i.test((await err(ingest(KEY, hit({ country: "South Africa" })))) || ""),"analytics: country must be an ISO code");
+for (const role of ["anon", "authenticated"]) {
+  const rd = await err(as(u1, role, () => q("select * from public.site_pageview")));
+  const wr = await err(as(u1, role, () => q("insert into public.site_pageview (site, path, source_group, device_class, visitor_hash) values ('s', '/', 'direct', 'mobile', '\\x00')")));
+  const salt = await err(as(u1, role, () => q("select * from public.analytics_salt")));
+  check([rd, wr, salt].every((m) => /permission denied/i.test(m || "")), `analytics: ${role} cannot read, write directly, or see the salt`);
+}
+check(/permission denied/i.test((await err(as(null, "service_role", () => q("select * from public.analytics_salt")))) || ""), "analytics: even the service role cannot read the salt");
+check(!(await err(as(null, "service_role", () => q("select count(*) from public.site_pageview")))), "analytics: service role (staff, Zephyr Control) can read traffic");
+await q(`update public.analytics_salt set day = day - 1`); // pretend midnight passed
+const before = (await q(`select visitor_hash from public.site_pageview order by id limit 1`)).rows[0].visitor_hash;
+await ingest(KEY, hit());
+const after = (await q(`select visitor_hash from public.site_pageview order by id desc limit 1`)).rows[0].visitor_hash;
+check(Buffer.compare(Buffer.from(before), Buffer.from(after)) !== 0, "analytics: the same visitor gets a new, unlinkable hash the next day");
+check((await q(`select count(*)::int n from public.analytics_salt`)).rows[0].n === 1, "analytics: yesterday's salt is deleted");
+await q(`update public.site_pageview set occurred_at = now() - interval '14 months' where path = '/p0/'`);
+await q(`select public.purge_site_analytics()`);
+check((await q(`select count(*)::int n from public.site_pageview where path = '/p0/'`)).rows[0].n === 0, "analytics: rows older than 13 months are purged");
+await q(`delete from public.site_pageview`);
+for (let i = 0; i < 61; i++) await ingest(KEY, hit({ ip: "6.6.6.6" }));
+check((await q(`select count(*)::int n from public.site_pageview`)).rows[0].n === 60, "analytics: one visitor is capped at 60 hits a minute");
+
 console.log(failures ? `\n${failures} FAILURE(S)` : "\nall database checks passed");
 process.exit(failures ? 1 : 0);

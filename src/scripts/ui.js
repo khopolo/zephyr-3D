@@ -1,6 +1,8 @@
 // Site-wide interactions: dropdown nav, mobile menu, search, contact form, card tilt.
 // Pages are real routes now, so there's no product modal. Catalogue data for search is embedded by Base.astro.
 
+import { track } from './analytics.js';
+
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -83,6 +85,7 @@ $('#cform')?.addEventListener('submit', async (e) => {
     if (!res.ok || !out.ok) throw new Error(out.error || sorry);
     const first = f.n.value.trim().split(' ')[0];
     f.reset();
+    track('contact_submit');
     show(`Thanks, ${first}. Your message has been sent. We'll reply within one business day.`);
   } catch (err) {
     show(err.message || sorry, true); // keep what they typed
