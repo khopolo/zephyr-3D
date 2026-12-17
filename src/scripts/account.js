@@ -1,7 +1,8 @@
 // My account dashboard. Everything is read/written with the customer's own session; the database (RLS + the
 // self-service functions in the accounts migration) decides what they may see and change.
-// There are no orders, payments or subscriptions here: every app takes payment inside the app.
+// Subscriptions are read-only: every app takes payment inside the app, and the my-subscriptions function asks each app.
 import { sb, requireUser, displayName, esc, callJson, emailNotice, NOTICES } from './sb.js';
+import { renderSubscriptions } from './subscriptions-view.js';
 import { gateNotLive, date, statusLabel } from './account-ui.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -15,7 +16,7 @@ let user = null;
 const data = { tickets: [] };
 
 // ---------- tabs (hash based, so links like /account/#support work) ----------
-const TABS = ['overview', 'support', 'profile', 'security'];
+const TABS = ['overview', 'subscriptions', 'support', 'profile', 'security'];
 function showTab() {
   const id = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
   $$('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== id; });
@@ -28,6 +29,22 @@ addEventListener('hashchange', showTab);
 async function load() {
   const k = await sb.from('support_tickets').select('id,ref,subject,category,product,status,message,created_at,updated_at').order('updated_at', { ascending: false });
   renderTickets(k); renderOverview();
+}
+
+async function loadSubscriptions() {
+  const el = $('[data-list="subs"]'), stat = $('[data-stat="subs"]'), label = $('[data-stat-label="subs"]');
+  el.innerHTML = empty('Checking your apps…');
+  try {
+    const { html, current, complete } = renderSubscriptions(await callJson('my-subscriptions'));
+    el.innerHTML = html;
+    // Never show a bare "0" when an app couldn't be checked.
+    stat.textContent = complete || current ? current : '–';
+    label.textContent = complete ? 'Current subscriptions' : 'Current subscriptions (some apps not checked)';
+  } catch (err) {
+    console.error(err);
+    stat.textContent = '–';
+    el.innerHTML = `<p class="auth-msg" data-kind="err">We couldn't load your subscriptions just now. <button type="button" class="linkish" data-subs-retry>Try again</button></p>`;
+  }
 }
 
 function renderTickets({ data: rows, error }) {
@@ -53,6 +70,7 @@ function renderOverview() {
 document.addEventListener('click', async (e) => {
   const tk = e.target.closest('[data-ticket]');
   if (tk) return openTicket(tk.dataset.ticket);
+  if (e.target.closest('[data-subs-retry]')) return loadSubscriptions();
   if (e.target.closest('[data-ticket-back]')) return closeTicket();
   if (e.target.closest('[data-signout]')) { await sb.auth.signOut(); location.assign('/'); }
 });
@@ -190,7 +208,7 @@ del.addEventListener('submit', async (e) => {
 // ---------- start ----------
 function greet() {
   const h = $('#hello'); h.textContent = `Welcome back, ${displayName(user).split(' ')[0]}.`; h.hidden = false;
-  $('[data-email]').textContent = user.email;
+  $$('[data-email]').forEach((el) => { el.textContent = user.email; });
 }
 
 requireUser().then((u) => {
@@ -202,7 +220,7 @@ requireUser().then((u) => {
   if (!hasPassword()) { $('[data-current]').hidden = true; $('h2', pw).textContent = 'Set a password'; }
   if (emailNotice) showEmailNotice();
   showTab();
-  load();
+  load(); loadSubscriptions();
 });
 
 /** Signed in and just followed a change-of-email link: say what happened, next to the email form. */

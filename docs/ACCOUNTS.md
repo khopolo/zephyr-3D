@@ -67,12 +67,31 @@ Google Play) still link to the store, because the purchase happens there.
 |---|---|
 | **Overview** | Counts of active subscriptions, orders and open tickets, plus recent activity |
 | **Orders & payments** | Every order with its status; cancel an order that isn't paid yet. Every payment and refund. |
-| **Subscriptions** | Plan, price, status and renewal date; turn auto-renew off (plan runs to the end of the period) or back on |
+| **Subscriptions** | View only: each app's plan, price, status, renewal or end date and recent payments, and where to change it (see below) |
 | **Support** | All tickets; open one to read the conversation, reply, or close it. "Log a ticket" for a new one. |
 | **Profile** | Name, phone, company (for invoices), marketing emails on/off |
 | **Security** | Change password (asks for the current one), change email (confirmed by link), sign out of all devices, **delete account** |
 
 Links like `/account/#support` open a tab directly.
+
+### Where the Subscriptions tab gets its information
+
+Each app bills inside the app and keeps its own records. The `my-subscriptions` Edge Function sends the customer's
+confirmed email address to each app's server and shows the answer; nothing is stored here. Rows in this database's own
+`subscriptions` table are shown too. To connect an app:
+
+1. In the app: apply its `website_user_id` migration, set `WEBSITE_LOOKUP_SECRET` (a new random value of at least 32
+   characters for each app) and deploy.
+2. Here, in Vault: `lookup_url_<app>` and `lookup_secret_<app>` (the same secret), where `<app>` is `safespace`,
+   `docuflow` or `patrolmate`.
+
+| App | Address to put in `lookup_url_<app>` |
+|---|---|
+| SafeSpace | `https://<project>.supabase.co/functions/v1/website-subscriptions` |
+| DocuFlow | `https://<app address>/api/website/subscriptions` |
+| PatrolMate | `https://<app address>/api/website/subscriptions` |
+
+Until then the tab tells customers to check inside that app. It never says "no subscription" for an app it couldn't ask.
 
 ## Database setup (once)
 

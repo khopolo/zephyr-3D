@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy and Personal Information Protection
 short: Privacy Policy (POPIA)
-effective: 15/12/2026
+effective: 17/12/2026
 status: approved
 order: 1
 summary: How Zephyr Consulting handles personal information under the Protection of Personal Information Act (POPIA).
@@ -109,6 +109,8 @@ A free customer account is needed to log and follow support tickets on our websi
 
 **Account information.** When you create an account we collect your full name, email address and password. Your password is stored by our authentication provider in a protected (hashed) form; we cannot see it. In your profile you may also add a phone number and company name, and choose whether to receive marketing emails. Website accounts use an email address and password; sign-in with Google is not currently offered on the website.
 
+**Subscriptions.** When you open My account, our website server asks the servers of SafeSpace, DocuFlow AI and PatrolMate SA whether your confirmed email address has a subscription there, so that we can show you its plan, price, status, dates and recent payments. Only your email address is sent. The answer is shown to you and is not stored by the website, and it never includes your card details or what you keep in those apps.
+
 **Support tickets.** When you log a ticket we store its category, the product concerned, the subject, your messages, our replies, and the ticket status, so that we can help you and you can follow the conversation in your account.
 
 **Emails we send.** The website sends only the emails needed for your account and tickets: links to confirm your email address, change it or reset your password, and ticket confirmations and replies. Emails about payments and subscriptions come from the app concerned or from Payfast. Our staff also receive an email alert containing the relevant ticket details when you log or reply to a ticket.
@@ -163,6 +165,7 @@ Signed-in customers can exercise many of these rights themselves under My accoun
 
 - **Profile:** view and correct your name, phone number and company, and change your marketing preference.
 - **Security:** change your email address or password, sign out of all devices, and delete your account. Deleting your website account does not cancel a subscription bought inside an app or delete that app's account; do that inside the app (see section 3).
+- **Subscriptions:** view your app subscriptions, their status and recent payments.
 - **Support:** view your support tickets and our replies.
 
 For anything else, contact our Information Officer (section 16).

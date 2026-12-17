@@ -1,17 +1,18 @@
 ---
-// My account dashboard (account required). Tabs: overview, support, profile, security.
-// There are no orders or subscriptions here: every app takes payment inside the app. Behaviour lives in src/scripts/account.js; data comes from Supabase (see the accounts migration).
+// My account dashboard (account required). Tabs: overview, subscriptions, support, profile, security.
+// Subscriptions are shown, not sold or changed, here: every app takes payment inside the app. Behaviour lives in src/scripts/account.js; data comes from Supabase (see the accounts migration).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 
 const tabs = [
   ['overview', 'Overview', '<path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/>'],
+  ['subscriptions', 'Subscriptions', '<path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/>'],
   ['support', 'Support', '<path d="M4 5h16v11H8l-4 4z"/>'],
   ['profile', 'Profile', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'],
   ['security', 'Security', '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'],
 ];
 ---
-<Base title="My account — Zephyr Consulting" description="Manage your Zephyr Consulting account: support tickets, profile and settings." noindex>
+<Base title="My account — Zephyr Consulting" description="Manage your Zephyr Consulting account: subscriptions, support tickets, profile and settings." noindex>
   <PageHero eyebrow="MY ACCOUNT" title="Your account" crumbs={[{ href: '', label: 'My account' }]}>
     <p class="lead" id="hello" hidden></p>
   </PageHero>
@@ -31,6 +32,7 @@ const tabs = [
           <!-- Overview -->
           <section data-pane="overview">
             <div class="stat-row">
+              <a class="panel stat" href="#subscriptions"><b data-stat="subs">–</b><span data-stat-label="subs">Current subscriptions</span></a>
               <a class="panel stat" href="#support"><b data-stat="tickets">–</b><span>Open tickets</span></a>
             </div>
             <div class="panel">
@@ -41,6 +43,24 @@ const tabs = [
               <a class="btn p" href="/products/">Browse products <svg aria-hidden="true"><use href="#arr"/></svg></a>
               <a class="btn" href="/support/ticket/">Request support</a>
               <a class="btn" href="#profile">Edit profile</a>
+            </div>
+          </section>
+
+          <!-- Subscriptions (filled by subscriptions-view.js) -->
+          <section data-pane="subscriptions" hidden>
+            <div class="panel">
+              <div class="acct-head"><h2 class="cat-h">Your subscriptions</h2></div>
+              <div class="sub-list" data-list="subs" aria-live="polite"><p class="fine">Checking your apps…</p></div>
+            </div>
+            <div class="panel">
+              <h2 class="cat-h">Good to know</h2>
+              <ul class="sub-notes">
+                <li>We look for subscriptions under your email address, <b data-email></b>. If you use a different address in an app, it won't show here.</li>
+                <li>You pay, change and cancel inside each app. Payments are handled by PayFast, and we never see your full card details.</li>
+                <li>When you cancel, future payments stop and you keep the paid features until the end of the period you've paid for.</li>
+                <li>Deleting your website account does not cancel an app subscription.</li>
+              </ul>
+              <p class="fine">Read the <a href="/legal/refunds/">Refund, Cancellation and Subscription Policy</a>.</p>
             </div>
           </section>
 

@@ -12,6 +12,7 @@
     "seed:sql": "node scripts/seed-sql.mjs",
     "build:echolock": "node scripts/build-echolock.mjs",
     "test:db": "node scripts/test-db.mjs",
+    "test:subscriptions": "node --test scripts/test-subscriptions.mjs",
     "test:catalog": "node scripts/test-catalog.mjs"
   },
   "dependencies": {
